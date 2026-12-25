@@ -30,7 +30,6 @@
 <meta name="apple-mobile-web-app-title" content="Dr. Wren">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <title>Dr. Wren — Harm Reduction &amp; Overdose Help</title>
@@ -152,11 +151,12 @@ html[data-hatch-target="display_glasses"] main{max-width:600px;padding:8px 10px}
 html[data-hatch-target="display_glasses"] .topbar{padding:6px 10px}
 html[data-hatch-target="display_glasses"] .voicebtn{padding:8px 10px;font-size:15px}
 html[data-hatch-target="display_glasses"] .tiles{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-html[data-hatch-target="display_glasses"] .navgrid{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-html[data-hatch-target="display_glasses"] .tile{padding:10px 12px;min-height:52px}
+html[data-hatch-target="display_glasses"] .navgrid{grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+html[data-hatch-target="display_glasses"] .tile{padding:8px 12px;min-height:48px}
 html[data-hatch-target="display_glasses"] .tile .t{font-size:20px}
 html[data-hatch-target="display_glasses"] .tile .s{display:none}
-html[data-hatch-target="display_glasses"] .navbtn{padding:10px;min-height:52px}
+html[data-hatch-target="display_glasses"] .navbtn{padding:8px 10px;min-height:48px}
+html[data-hatch-target="display_glasses"] #s-home h3{display:none}
 html[data-hatch-target="display_glasses"] .navbtn .t{font-size:18px}
 html[data-hatch-target="display_glasses"] .navbtn .s{display:none}
 html[data-hatch-target="display_glasses"] h1{font-size:28px;margin:4px 0}
@@ -199,13 +199,15 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
 
   <h3>Everything else</h3>
   <div class="navgrid">
+    <button class="navbtn" data-go="s-narcan"><span class="t">Using Narcan</span><span class="s">Say &ldquo;Using Narcan&rdquo; — step-by-step: nasal spray &amp; injectable naloxone</span></button>
+    <button class="navbtn" data-go="s-getnarcan"><span class="t">Get Narcan &amp; test strips free</span><span class="s">Say &ldquo;Get Narcan free&rdquo; — free by mail, free near you, fentanyl test strips</span></button>
     <button class="navbtn" data-go="s-check"><span class="t">Check a mix</span><span class="s">Say &ldquo;Check a mix&rdquo; — do up to four substances go together?</span></button>
     <button class="navbtn" data-go="s-stop"><span class="t">Stop a bad trip</span><span class="s">Say &ldquo;Stop a bad trip&rdquo; — calm a trip or come down</span></button>
     <button class="navbtn" data-go="s-numbers"><span class="t">Numbers to call</span><span class="s">Say &ldquo;Numbers to call&rdquo; — 911, Poison Control, helplines</span></button>
     <button class="navbtn" data-go="s-after"><span class="t">After it&rsquo;s over</span><span class="s">Say &ldquo;Aftercare&rdquo; — what to watch for, staying safer</span></button>
     <button class="navbtn" data-go="s-install"><span class="t">Install this app</span><span class="s">Say &ldquo;Install this app&rdquo; — free, on your home screen like any other app</span></button>
   </div>
-  <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo; On glasses, each heading is the voice command that opens it.</p>
+  <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;using Narcan,&rdquo; &ldquo;get Narcan free,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo; On glasses, each heading is the voice command that opens it.</p>
 </section>
 
 <!-- ============ OPIOID ============ -->
@@ -232,7 +234,8 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
     </ol>
   </div>
   <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
-  <div class="note"><strong>No naloxone?</strong> Rescue breathing alone can keep someone alive until medics arrive. Don&rsquo;t leave them to &ldquo;sleep it off.&rdquo; Cold showers, slapping, and injecting other drugs do not work and waste time.</div>
+  <div class="note"><strong>Full Narcan directions:</strong> the step-by-step for the nasal spray — and for the vial-and-syringe kits programs hand out — is on its own screen. <button class="voicebtn" data-go="s-narcan" style="min-height:44px">Using Narcan</button></div>
+  <div class="note"><strong>No naloxone?</strong> Rescue breathing alone can keep someone alive until medics arrive. Don&rsquo;t leave them to &ldquo;sleep it off.&rdquo; Cold showers, slapping, and injecting other drugs do not work and waste time. To get some free before you need it: <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></div>
 </section>
 
 <!-- ============ STIMULANT ============ -->
@@ -440,11 +443,89 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   </ul>
   <h3>Prevention kit</h3>
   <ul class="big">
-    <li><strong>Carry naloxone.</strong> Free or cheap at most California pharmacies without a prescription; two doses minimum.</li>
+    <li><strong>Carry naloxone.</strong> Free by mail, free near you, and sold over the counter without a prescription; two doses minimum. <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></li>
     <li><strong>Fentanyl test strips:</strong> test a small dissolved sample before use — fentanyl shows up in cocaine, pills, and powder sold as something else. Xylazine (&ldquo;tranq&rdquo;) strips exist too; xylazine wounds need medical care.</li>
     <li><strong>Never use alone</strong> — or call Never Use Alone <a href="tel:18776961996">1-877-696-1996</a> so someone can dispatch help.</li>
     <li>Use with a sober person present, start low with a new supply, and don&rsquo;t mix depressants.</li>
   </ul>
+</section>
+
+<!-- ============ USING NARCAN ============ -->
+<section class="screen" id="s-narcan" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Using Narcan&rdquo;</p>
+  <h2>Using Narcan (naloxone)</h2>
+  <p class="lede">Narcan is a brand name for naloxone. It reverses an opioid overdose. It cannot harm someone who is not overdosing on opioids — if in doubt, give it.</p>
+  <div class="steps"><h3>Nasal spray — the kind most people have</h3>
+    <ol>
+      <li>Peel the package open. Take the spray out.</li>
+      <li>Hold it with your <strong>thumb on the bottom of the plunger</strong> and two fingers on either side of the nozzle.</li>
+      <li><strong>Tilt the person&rsquo;s head back.</strong> Support the back of their neck with your hand.</li>
+      <li>Put the tip of the nozzle into <strong>one nostril</strong>, until your fingers touch their nose.</li>
+      <li><strong>Press the plunger firmly.</strong> That is one full dose.</li>
+      <li>No response in <strong>2–3 minutes? Give a second dose</strong> — a new spray, in the other nostril.</li>
+      <li>Keep giving a dose <strong>every 2–3 minutes</strong> until they respond or help arrives.</li>
+    </ol>
+  </div>
+  <div class="steps"><h3>Injectable naloxone — the vial-and-syringe kits programs hand out</h3>
+    <ol>
+      <li>Pop the cap off the vial. Push the needle through the rubber top.</li>
+      <li>Draw up <strong>1 mL</strong> — the whole vial if it is a single-dose vial.</li>
+      <li>Push the needle straight into the <strong>outer thigh or the upper arm</strong>, at a right angle. It can go through clothing.</li>
+      <li>Push the plunger all the way down. Pull the needle out.</li>
+      <li>No response in <strong>2–3 minutes? Give another dose</strong> the same way.</li>
+    </ol>
+  </div>
+  <h3>After you give it</h3>
+  <ul class="big">
+    <li><strong>Stay with them.</strong> Naloxone wears off in 30–90 minutes and the overdose can come back.</li>
+    <li>They may wake up agitated or in withdrawal. That is normal and it passes.</li>
+    <li><strong>Call 911 if you haven&rsquo;t already</strong> — naloxone is a bridge, not the whole rescue.</li>
+  </ul>
+  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="note"><strong>Don&rsquo;t have Narcan?</strong> It&rsquo;s free by mail and free near you — and no prescription is needed anywhere. <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></div>
+</section>
+
+<!-- ============ GET NARCAN FREE ============ -->
+<section class="screen" id="s-getnarcan" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Get Narcan free&rdquo;</p>
+  <h2>Get Narcan &amp; test strips free</h2>
+  <p class="lede">Free by mail, free near you, and no prescription needed anywhere. Get it before you need it.</p>
+
+  <h3>Free naloxone by mail</h3>
+  <div class="note"><strong>NEXT Distro</strong> mails free naloxone, discreetly, to people who use drugs and to friends, family, and partners of someone at risk. In California the packages are packed and shipped by the SANE team in Sacramento. Some of their mail programs include fentanyl test strips too.<br><a href="https://nextdistro.org/naloxone"><strong>nextdistro.org/naloxone</strong></a></div>
+
+  <h3>Free near you</h3>
+  <ul class="big">
+    <li><strong>Syringe services programs</strong> and local overdose-prevention coalitions hand out free naloxone and fentanyl test strips — every California county has received state stock.</li>
+    <li>The <strong>Naloxone Finder</strong> (from the National Harm Reduction Coalition) shows what is near you.</li>
+    <li>Many <strong>libraries, schools, and community groups</strong> stock free naloxone — ask at the front desk.</li>
+  </ul>
+
+  <h3>No prescription needed, anywhere</h3>
+  <ul class="big">
+    <li>Naloxone nasal spray is sold <strong>over the counter in every state</strong> — pharmacies, grocery stores, convenience stores, and online. No prescription, no questions.</li>
+    <li>California&rsquo;s own <strong>CalRx</strong> program sells a two-pack online to California residents for <strong>$19</strong>.</li>
+  </ul>
+
+  <h3>For organizations</h3>
+  <div class="note">Groups — venues, sober living homes, churches, schools, businesses — can get <strong>free naloxone and free fentanyl test strips in bulk</strong> from California&rsquo;s <strong>Naloxone Distribution Project</strong>, run by the Department of Health Care Services. Apply on the DHCS website.</div>
+
+  <h3>Fentanyl test strips</h3>
+  <ul class="big">
+    <li><strong>Free</strong> from syringe services programs, many local coalitions, and some NEXT Distro mail packages. Organizations can get them free through the Naloxone Distribution Project above.</li>
+    <li><strong>Legal in California</strong> — since January 1, 2023, testing equipment for fentanyl is not drug paraphernalia under state law.</li>
+  </ul>
+  <div class="steps"><h3>How to use a test strip</h3>
+    <ol>
+      <li>Dissolve a <strong>tiny sample</strong> — or the residue in the cooker or baggie — in a small amount of water.</li>
+      <li>Dip the strip for about <strong>15 seconds</strong>, lay it flat, and read it after about <strong>5 minutes</strong>.</li>
+      <li><strong>One line = fentanyl detected. Two lines = none detected.</strong></li>
+    </ol>
+  </div>
+  <div class="warnbox">A negative strip is not a guarantee — strips can miss some analogs, and fentanyl is not mixed evenly. Treat every supply as if it could contain fentanyl.</div>
+  <div class="note"><strong>Have Narcan but not sure how to use it?</strong> The step-by-step is one tap away. <button class="voicebtn" data-go="s-narcan" style="min-height:44px">Using Narcan</button></div>
 </section>
 
 <!-- ============ INSTALL ============ -->
@@ -460,7 +541,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
       <li>Open this page in <strong>Safari</strong>.</li>
       <li>Tap <strong>Share</strong> — the square with an arrow pointing up, at the bottom of the screen.</li>
       <li>Tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
-      <li>Look for <strong>Dr. Wren</strong> on your home screen.</li>
+      <li>Look for <strong>Overdose Help</strong> on your home screen.</li>
     </ol>
   </div>
   <div class="steps"><h3>On Android</h3>
@@ -468,7 +549,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
       <li>Open this page in <strong>Chrome</strong>.</li>
       <li>Tap the <strong>menu</strong> — the three dots in the top corner.</li>
       <li>Tap <strong>Install app</strong> (on some phones it says <strong>Add to Home screen</strong>), then tap <strong>Install</strong>.</li>
-      <li>Look for <strong>Dr. Wren</strong> on your home screen.</li>
+      <li>Look for <strong>Overdose Help</strong> on your home screen.</li>
     </ol>
   </div>
   <div class="note"><strong>Made for no signal:</strong> everything here — the emergency steps, the numbers, and the full mix checker — lives in this one page, not fetched piece by piece. On a phone and browser that support offline web apps, installing it keeps it working with no signal or Wi-Fi after the first load. Calls still need signal, as with any call.</div>
@@ -478,10 +559,11 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
 <footer>
   <p><strong style="color:#fff">Not medical advice.</strong> This is harm-reduction information drawn from TripSit, DanceSafe, SAMHSA, and Erowid. It does not replace emergency care — in any emergency, call 911. Drug laws and Good Samaritan protections vary by state; the protection noted here is California&rsquo;s.</p>
   <p>Combination data cross-checked against TripSit (tripsit.me) and Erowid. Chart source: <a href="https://wiki.tripsit.me/wiki/Drug_combinations">TripSit — Drug combinations</a> (wiki.tripsit.me). TripSit&rsquo;s chart is intended as a quick overview and reference only — it is necessary to do more individual research before making a decision.</p>
+  <p>Narcan administration steps and the free naloxone &amp; test strip sources follow CDC/CDPH guidance and were checked against the California Department of Public Health (CDPH), the Department of Health Care Services (DHCS), and NEXT Distro on Dec 24, 2026.</p>
 </footer>
 
 <script>
-var SCREENS=['s-home','s-opioid','s-stim','s-sedative','s-psych','s-dissoc','s-unknown','s-check','s-stop','s-numbers','s-after','s-install'];
+var SCREENS=['s-home','s-opioid','s-stim','s-sedative','s-psych','s-dissoc','s-unknown','s-check','s-stop','s-numbers','s-after','s-narcan','s-getnarcan','s-install'];
 function go(id){
   SCREENS.forEach(function(s){document.getElementById(s).classList.toggle('active',s===id);});
   var el=document.getElementById(id); window.scrollTo(0,0); el.focus({preventScroll:true});
@@ -752,7 +834,7 @@ document.getElementById('checkBtn').addEventListener('click',function(){
 });
 
 /* ---------- Voice navigation ---------- */
-var VOICE_MAP=[['install','s-install'],['opioid','s-opioid'],['fentanyl','s-opioid'],['narcan','s-opioid'],['naloxone','s-opioid'],['stimulant','s-stim'],['cocaine','s-stim'],['meth','s-stim'],['mdma','s-stim'],['overheat','s-stim'],['alcohol','s-sedative'],['sedative','s-sedative'],['benzo','s-sedative'],['ghb','s-sedative'],['psychedelic','s-psych'],['bad trip','s-stop'],['stop a','s-stop'],['come down','s-stop'],['dissociat','s-dissoc'],['ketamine','s-dissoc'],['dxm','s-dissoc'],['don\'t know','s-unknown'],['dont know','s-unknown'],['not sure','s-unknown'],['check','s-check'],['mix','s-check'],['combin','s-check'],['number','s-numbers'],['call','s-numbers'],['poison','s-numbers'],['after','s-after'],['home','s-home']];
+var VOICE_MAP=[['install','s-install'],['using narcan','s-narcan'],['get narcan','s-getnarcan'],['free narcan','s-getnarcan'],['test strip','s-getnarcan'],['opioid','s-opioid'],['fentanyl','s-opioid'],['narcan','s-narcan'],['naloxone','s-narcan'],['stimulant','s-stim'],['cocaine','s-stim'],['meth','s-stim'],['mdma','s-stim'],['overheat','s-stim'],['alcohol','s-sedative'],['sedative','s-sedative'],['benzo','s-sedative'],['ghb','s-sedative'],['psychedelic','s-psych'],['bad trip','s-stop'],['stop a','s-stop'],['come down','s-stop'],['dissociat','s-dissoc'],['ketamine','s-dissoc'],['dxm','s-dissoc'],['don\'t know','s-unknown'],['dont know','s-unknown'],['not sure','s-unknown'],['check','s-check'],['mix','s-check'],['combin','s-check'],['number','s-numbers'],['call','s-numbers'],['poison','s-numbers'],['after','s-after'],['home','s-home']];
 var vBtn=document.getElementById('voiceBtn');
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){vBtn.textContent='🎙 Voice n/a';}
@@ -797,9 +879,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdvdmVyZG9zZS1oZWxwLXYxJzsKdmFyIENPUkUgPSBbCiAgJy4uLycsCiAgJy4uL2luZGV4Lmh0bWwnLAogICcuL21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnLi9pY29uLTE5Mi5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdvdmVyZG9zZS1oZWxwLXYyJzsKdmFyIENPUkUgPSBbCiAgJy4uLycsCiAgJy4uL2luZGV4Lmh0bWwnLAogICcuL21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnLi9pY29uLTE5Mi5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdvdmVyZG9zZS1oZWxwLXYxJzsKdmFyIENPUkUgPSBbCiAgJy4uLycsCiAgJy4uL2luZGV4Lmh0bWwnLAogICcuL21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnLi9pY29uLTE5Mi5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdvdmVyZG9zZS1oZWxwLXYyJzsKdmFyIENPUkUgPSBbCiAgJy4uLycsCiAgJy4uL2luZGV4Lmh0bWwnLAogICcuL21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnLi9pY29uLTE5Mi5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==');
     }).catch(function(){ /* page still works online; install via manifest remains */ });
   });
 }
