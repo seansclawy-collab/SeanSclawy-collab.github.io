@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="mrbd-web-app-capable" content="yes">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dr. Wren">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<title>Dr. Wren — Harm Reduction &amp; Overdose Help</title>
+<style>
+:root{
+  --bg:#07070d; --panel:#12121e; --panel2:#1a1a2c; --line:#2e2e4a;
+  --text:#ffffff; --muted:#c9c9e0; --dim:#9a9ab8;
+  --red:#ff3b30; --red-bg:#3d0a08; --amber:#ffb340; --amber-bg:#3a2803;
+  --green:#34e07a; --green-bg:#07331a; --blue:#4db8ff; --blue-bg:#082f4d;
+  --purple:#c77dff; --purple-bg:#2d1245;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,a.btn{min-height:52px}
+a{color:var(--blue)}
+:focus-visible{outline:4px solid var(--amber);outline-offset:2px;border-radius:8px}
+
+/* sticky emergency bar */
+.topbar{position:sticky;top:0;z-index:50;background:#000;border-bottom:3px solid var(--red);display:flex;gap:10px;align-items:center;padding:10px 14px}
+.topbar .brand{font-weight:800;font-size:17px;line-height:1.15;flex:1}
+.topbar .brand small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.voicebtn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer}
+
+main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.screen.active{animation:none} html{scroll-behavior:auto}}
+
+h1{font-size:clamp(30px,7vw,44px);line-height:1.08;margin:10px 0 8px;font-weight:900}
+h2{font-size:clamp(26px,6vw,36px);line-height:1.12;margin:6px 0 10px;font-weight:900}
+h3{font-size:22px;margin:22px 0 8px;font-weight:800}
+.lede{font-size:21px;color:var(--muted);margin:0 0 16px}
+.say{font-size:15px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+.say::before{content:"🎙 Say: "}
+.disclaimer{background:var(--amber-bg);border:2px solid var(--amber);border-radius:var(--radius);padding:14px 16px;font-size:17px;margin:16px 0}
+.disclaimer strong{color:var(--amber)}
+
+/* big tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{display:block;width:100%;text-align:left;border:none;cursor:pointer;border-radius:var(--radius);padding:22px 20px;color:#fff;font-family:inherit}
+.tile .t{font-size:27px;font-weight:900;line-height:1.1;display:block}
+.tile .s{font-size:17px;font-weight:600;opacity:.92;display:block;margin-top:6px;line-height:1.3}
+.tile.red{background:#8f120c;border:3px solid var(--red)}
+.tile.orange{background:#7a3a00;border:3px solid #ff8a3d}
+.tile.purple{background:#3d1470;border:3px solid var(--purple)}
+.tile.blue{background:#0b3d66;border:3px solid var(--blue)}
+.tile.teal{background:#06473e;border:3px solid #2dd4bf}
+.tile.grey{background:var(--panel2);border:3px solid var(--line)}
+.tile:active{transform:scale(.985)}
+
+.navgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:560px){.navgrid{grid-template-columns:1fr}}
+.navbtn{display:block;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:20px;color:#fff;cursor:pointer;font-family:inherit}
+.navbtn .t{font-size:24px;font-weight:900;display:block;line-height:1.15}
+.navbtn .s{font-size:16px;color:var(--muted);display:block;margin-top:5px}
+
+.backbtn{background:none;border:2px solid var(--line);color:#fff;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:800;cursor:pointer;margin-bottom:14px;font-family:inherit}
+.backbtn::before{content:"← "}
+
+/* protocol */
+.signs{background:var(--red-bg);border:2px solid var(--red);border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.signs h3{margin-top:0;color:#ffb3ae}
+.steps{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:8px 18px 16px;margin:14px 0}
+.steps ol{margin:8px 0 0;padding-left:30px}
+.steps li{font-size:21px;font-weight:600;margin:14px 0;line-height:1.35}
+.steps li strong{color:var(--amber)}
+ul.big{padding-left:24px;margin:8px 0}
+ul.big li{font-size:20px;font-weight:600;margin:9px 0}
+.note{background:var(--blue-bg);border:2px solid var(--blue);border-radius:var(--radius);padding:14px 16px;margin:14px 0;font-size:18px}
+.warnbox{background:var(--red-bg);border:3px solid var(--red);border-radius:var(--radius);padding:16px 18px;margin:14px 0;font-size:20px;font-weight:700}
+.bigcall{display:block;background:var(--red);color:#fff;text-align:center;font-size:26px;font-weight:900;border-radius:16px;padding:20px;text-decoration:none;margin:14px 0}
+
+/* numbers */
+.numrow{display:flex;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0;flex-wrap:wrap}
+.numrow .info{flex:1;min-width:200px}
+.numrow .info .n{font-size:23px;font-weight:900}
+.numrow .info .d{font-size:16px;color:var(--muted)}
+.numrow a.call{background:var(--green);color:#04150a;font-weight:900;font-size:19px;border-radius:12px;padding:14px 20px;text-decoration:none;white-space:nowrap}
+
+/* checker */
+.checker{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:18px}
+.checker label{font-weight:800;font-size:18px;display:block;margin:14px 0 6px}
+.checker select{width:100%;font-size:21px;padding:16px;border-radius:12px;background:var(--panel2);color:#fff;border:2px solid var(--line);font-family:inherit;min-height:60px}
+.checkbtn{width:100%;background:var(--amber);color:#1a1000;font-size:23px;font-weight:900;border:none;border-radius:14px;padding:18px;margin-top:18px;cursor:pointer;font-family:inherit}
+.addbtn{width:100%;background:var(--panel2);color:#fff;font-size:19px;font-weight:800;border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;cursor:pointer;font-family:inherit}
+.removebtn{background:none;border:2px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;font-family:inherit;min-height:48px}
+.pairlist{margin-top:16px;display:grid;gap:10px}
+.pairrow{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.28);border-radius:12px;padding:12px 14px}
+.pairrow .pairnames{font-weight:800;font-size:18px}
+.pairrow .why{font-size:17px;margin-top:2px}
+.chip{display:inline-block;border:2px solid;border-radius:10px;padding:5px 9px;font-weight:900;font-size:13px;letter-spacing:.03em;white-space:nowrap;margin-top:2px}
+.chip.v-danger{color:#ff8a84}.chip.v-unsafe{color:#ffb27a}.chip.v-caution{color:var(--amber)}
+.chip.v-lowsyn,.chip.v-lowno,.chip.v-lowdec{color:var(--green)}
+.pairnote{border-top:2px solid var(--line);padding-top:12px;margin-top:14px}
+@media(max-width:560px){.pairrow{flex-direction:column;gap:6px}}
+.verdict{border-radius:var(--radius);padding:20px;margin-top:18px;border:3px solid;display:none}
+.verdict.show{display:block}
+.verdict .v{font-size:30px;font-weight:900;line-height:1.1}
+.verdict .why{font-size:19px;margin-top:8px}
+.v-danger{background:var(--red-bg);border-color:var(--red)} .v-danger .v{color:#ff8a84}
+.v-unsafe{background:#3d1e03;border-color:#ff8a3d} .v-unsafe .v{color:#ffb27a}
+.v-caution{background:var(--amber-bg);border-color:var(--amber)} .v-caution .v{color:var(--amber)}
+.v-lowsyn,.v-lowno,.v-lowdec{background:var(--green-bg);border-color:var(--green)} .v-lowsyn .v,.v-lowno .v,.v-lowdec .v{color:var(--green)}
+.legend{display:grid;gap:8px;margin:14px 0}
+.legend div{border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;border:2px solid}
+details{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin:10px 0}
+summary{font-size:21px;font-weight:800;cursor:pointer;padding:12px 0;min-height:48px}
+details p,details li{font-size:18px}
+footer{max-width:860px;margin:0 auto;padding:0 14px 30px;color:var(--dim);font-size:15px}
+footer a{color:var(--dim)}
+
+/* glasses: 600x600, one idea per screen, fits without scrolling on home */
+html[data-hatch-target="display_glasses"] body{font-size:19px;background:#000}
+html[data-hatch-target="display_glasses"] main{max-width:600px;padding:8px 10px}
+html[data-hatch-target="display_glasses"] .topbar{padding:6px 10px}
+html[data-hatch-target="display_glasses"] .voicebtn{padding:8px 10px;font-size:15px}
+html[data-hatch-target="display_glasses"] .tiles{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+html[data-hatch-target="display_glasses"] .navgrid{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+html[data-hatch-target="display_glasses"] .tile{padding:10px 12px;min-height:52px}
+html[data-hatch-target="display_glasses"] .tile .t{font-size:20px}
+html[data-hatch-target="display_glasses"] .tile .s{display:none}
+html[data-hatch-target="display_glasses"] .navbtn{padding:10px;min-height:52px}
+html[data-hatch-target="display_glasses"] .navbtn .t{font-size:18px}
+html[data-hatch-target="display_glasses"] .navbtn .s{display:none}
+html[data-hatch-target="display_glasses"] h1{font-size:28px;margin:4px 0}
+html[data-hatch-target="display_glasses"] h2{font-size:26px}
+html[data-hatch-target="display_glasses"] h3{font-size:18px;margin:10px 0 4px}
+html[data-hatch-target="display_glasses"] .lede{font-size:16px;margin-bottom:6px}
+html[data-hatch-target="display_glasses"] .say{font-size:12px}
+html[data-hatch-target="display_glasses"] .disclaimer{display:none}
+html[data-hatch-target="display_glasses"] .lede{display:none}
+html[data-hatch-target="display_glasses"] #s-home p:last-child{display:none}
+html[data-hatch-target="display_glasses"] footer{display:none}
+html[data-hatch-target="display_glasses"] .topbar .brand{font-size:15px}
+html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Harm Reduction<small>Overdose help — fast</small></div>
+  <button class="voicebtn" id="voiceBtn" type="button" aria-label="Use voice command">🎙 Voice</button>
+</div>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="screen active" id="s-home" tabindex="-1">
+  <p class="say">&ldquo;Someone is in trouble&rdquo;</p>
+  <h1>Someone is in trouble?</h1>
+  <p class="lede">Tap what they took. You get signs to check and steps to follow — one action at a time.</p>
+  <div class="tiles">
+    <button class="tile red" data-go="s-opioid"><span class="t">Opioids</span><span class="s">Heroin, fentanyl, oxycodone, morphine, pills</span></button>
+    <button class="tile orange" data-go="s-stim"><span class="t">Stimulants</span><span class="s">Cocaine, meth, MDMA / ecstasy, amphetamines</span></button>
+    <button class="tile purple" data-go="s-sedative"><span class="t">Alcohol &amp; sedatives</span><span class="s">Alcohol, benzos (Xanax, Valium), GHB, sleep meds</span></button>
+    <button class="tile blue" data-go="s-psych"><span class="t">Psychedelics</span><span class="s">LSD, mushrooms, DMT — panic or bad trip</span></button>
+    <button class="tile teal" data-go="s-dissoc"><span class="t">Dissociatives</span><span class="s">Ketamine, DXM, PCP — out cold or detached</span></button>
+    <button class="tile grey" data-go="s-unknown"><span class="t">Don&rsquo;t know</span><span class="s">Not sure what they took — start here</span></button>
+  </div>
+
+  <div class="disclaimer"><strong>If someone is unresponsive, not breathing, seizing, or turning blue: call 911 first, then act.</strong> In California, Good Samaritan laws protect people who call for help in an overdose — you and the person overdosing are protected from drug-possession charges when you seek help.</div>
+
+  <h3>Everything else</h3>
+  <div class="navgrid">
+    <button class="navbtn" data-go="s-check"><span class="t">Check a mix</span><span class="s">Say &ldquo;Check a mix&rdquo; — do up to four substances go together?</span></button>
+    <button class="navbtn" data-go="s-stop"><span class="t">Stop a bad trip</span><span class="s">Say &ldquo;Stop a bad trip&rdquo; — calm a trip or come down</span></button>
+    <button class="navbtn" data-go="s-numbers"><span class="t">Numbers to call</span><span class="s">Say &ldquo;Numbers to call&rdquo; — 911, Poison Control, helplines</span></button>
+    <button class="navbtn" data-go="s-after"><span class="t">After it&rsquo;s over</span><span class="s">Say &ldquo;Aftercare&rdquo; — what to watch for, staying safer</span></button>
+    <button class="navbtn" data-go="s-install"><span class="t">Install this app</span><span class="s">Say &ldquo;Install this app&rdquo; — free, on your home screen like any other app</span></button>
+  </div>
+  <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo; On glasses, each heading is the voice command that opens it.</p>
+</section>
+
+<!-- ============ OPIOID ============ -->
+<section class="screen" id="s-opioid" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Opioid overdose&rdquo;</p>
+  <h2>Opioid overdose</h2>
+  <div class="signs"><h3>Signs to look for</h3>
+    <ul class="big">
+      <li>Unresponsive — won&rsquo;t wake to shouting or a hard sternum rub</li>
+      <li>Slow, shallow, or stopped breathing; gurgling sounds</li>
+      <li>Pinpoint pupils (tiny, like pinheads)</li>
+      <li>Blue or grey lips and fingernails; pale, clammy skin</li>
+    </ul>
+  </div>
+  <div class="steps"><h3>What to do</h3>
+    <ol>
+      <li><strong>Call 911.</strong> Say someone is unresponsive and not breathing well.</li>
+      <li><strong>Give naloxone (Narcan).</strong> Peel the package, spray once into one nostril. It is safe — it cannot harm someone who isn&rsquo;t on opioids.</li>
+      <li><strong>Rescue breathing:</strong> tilt head back, lift chin, pinch nose. One breath every 5 seconds — just enough to make the chest rise.</li>
+      <li><strong>No response in 2–3 minutes? Give a second dose</strong> in the other nostril. Fentanyl often needs multiple doses — keep giving every 2–3 minutes.</li>
+      <li>If they start breathing on their own but stay groggy, <strong>roll them onto their side</strong> (recovery position) so they can&rsquo;t choke.</li>
+      <li><strong>Stay until help arrives.</strong> Naloxone wears off in 30–90 minutes and the overdose can come back.</li>
+    </ol>
+  </div>
+  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="note"><strong>No naloxone?</strong> Rescue breathing alone can keep someone alive until medics arrive. Don&rsquo;t leave them to &ldquo;sleep it off.&rdquo; Cold showers, slapping, and injecting other drugs do not work and waste time.</div>
+</section>
+
+<!-- ============ STIMULANT ============ -->
+<section class="screen" id="s-stim" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Stimulant emergency&rdquo;</p>
+  <h2>Stimulant toxicity</h2>
+  <p class="lede">Cocaine, methamphetamine, MDMA. The danger is overheating, heart strain, and seizures.</p>
+  <div class="signs"><h3>Signs to look for</h3>
+    <ul class="big">
+      <li>Very hot, flushed skin — feels like a fever</li>
+      <li>Severe agitation, panic, aggression, confusion</li>
+      <li>Chest pain or pressure, racing or pounding heart</li>
+      <li>Seizure, severe headache, trouble breathing</li>
+    </ul>
+  </div>
+  <div class="steps"><h3>What to do</h3>
+    <ol>
+      <li><strong>Call 911</strong> for chest pain, seizure, very high temperature, or severe agitation.</li>
+      <li><strong>Cool them down:</strong> move to a cool place, loosen clothing, fan them, sponge with cool water, ice packs to neck, armpits, and groin.</li>
+      <li><strong>Small sips of water</strong> if they can swallow — don&rsquo;t force large amounts (MDMA + too much water is also dangerous).</li>
+      <li><strong>No more stimulants.</strong> No alcohol to &ldquo;calm down&rdquo; — it adds heart and dehydration risk.</li>
+      <li>Seizure: clear the area, cushion the head, time it, nothing in the mouth. Over 5 minutes = 911 emergency.</li>
+      <li>Keep them calm and seated; physical restraint raises overheating and heart risk.</li>
+    </ol>
+  </div>
+  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="note">Benzodiazepines are what medical professionals use for severe stimulant agitation — that&rsquo;s a reason to get to emergency care, not to self-medicate. When in doubt, call Poison Control: <a href="tel:18002221222">1-800-222-1222</a>.</div>
+</section>
+
+<!-- ============ SEDATIVE ============ -->
+<section class="screen" id="s-sedative" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Alcohol and sedative emergency&rdquo;</p>
+  <h2>Alcohol &amp; sedatives</h2>
+  <p class="lede">Alcohol, benzos (Xanax, Valium, Klonopin), GHB, sleep meds. The danger is breathing that slows and stops.</p>
+  <div class="signs"><h3>Signs to look for</h3>
+    <ul class="big">
+      <li>Can&rsquo;t be woken up; slow, irregular, or stopped breathing</li>
+      <li>Vomiting while unconscious or semi-conscious</li>
+      <li>Seizures; very slow pulse</li>
+      <li>Pale, bluish, or clammy skin; low body temperature</li>
+      <li>GHB: sudden deep sleep they can&rsquo;t be roused from</li>
+    </ul>
+  </div>
+  <div class="steps"><h3>What to do</h3>
+    <ol>
+      <li><strong>Call 911</strong> if they can&rsquo;t be woken or breathing is slow/irregular.</li>
+      <li><strong>Roll them onto their side</strong> (recovery position) — this keeps vomit out of the airway.</li>
+      <li><strong>Stay with them and keep checking breathing.</strong> If breathing stops, start rescue breathing / CPR.</li>
+      <li><strong>Give naloxone too if opioids might be involved</strong> — mixed overdoses are common and naloxone is safe to give.</li>
+      <li>Keep them warm with a blanket. Nothing by mouth if they&rsquo;re drowsy.</li>
+    </ol>
+  </div>
+  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="warnbox">There is no home &ldquo;wake-up&rdquo; drug for alcohol, benzos, or GHB. Coffee, cold showers, and walking it off do not prevent alcohol poisoning. Flumazenil (the benzo reversal drug) is hospital-only — it can cause seizures in dependent users.</div>
+</section>
+
+<!-- ============ PSYCHEDELIC ============ -->
+<section class="screen" id="s-psych" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Bad trip help&rdquo;</p>
+  <h2>Psychedelic crisis</h2>
+  <p class="lede">LSD, mushrooms, DMT. A bad trip is terrifying but rarely physically dangerous. Your calm is the treatment.</p>
+  <div class="steps"><h3>What to do</h3>
+    <ol>
+      <li><strong>Calm, quiet space:</strong> lower lights and music, fewer people.</li>
+      <li><strong>One trusted sober person</strong> stays with them. Speak slowly and simply.</li>
+      <li><strong>Reassure, on repeat:</strong> &ldquo;You are safe. This is the drug. It will pass.&rdquo;</li>
+      <li><strong>No restraints</strong> and no arguments about what&rsquo;s real. Keep them away from heights, water, and traffic.</li>
+      <li>Offer small sips of water. Sit with them until it passes — hours, for LSD.</li>
+    </ol>
+  </div>
+  <div class="warnbox">Call 911 immediately for serotonin syndrome signs: very high temperature, muscle rigidity or twitching/clonus, severe confusion — especially if they also take SSRIs, MAOIs, tramadol, or DXM.</div>
+  <div class="note"><strong>Medications:</strong> benzodiazepines are what medics use to soften or end a trip; antipsychotics like quetiapine (Seroquel) are sometimes used by experienced sitters. That is information, not a dosing guide — when in doubt, call Poison Control <a href="tel:18002221222">1-800-222-1222</a> or 911. More in <button class="voicebtn" data-go="s-stop" style="min-height:44px">Stop a bad trip</button></div>
+</section>
+
+<!-- ============ DISSOCIATIVE ============ -->
+<section class="screen" id="s-dissoc" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Dissociative emergency&rdquo;</p>
+  <h2>Dissociatives</h2>
+  <p class="lede">Ketamine, DXM, PCP. The dangers are injury while detached, vomiting while unconscious, and — with DXM — serotonin syndrome.</p>
+  <div class="signs"><h3>Signs to look for</h3>
+    <ul class="big">
+      <li>Unresponsive or in a &ldquo;K-hole&rdquo; — limp, eyes open, not reacting</li>
+      <li>Slow or shallow breathing; vomiting risk</li>
+      <li>DXM: very hot, rigid, twitching, racing heart (serotonin syndrome)</li>
+      <li>PCP: extreme agitation, overheating, no pain response</li>
+    </ul>
+  </div>
+  <div class="steps"><h3>What to do</h3>
+    <ol>
+      <li><strong>Call 911</strong> if breathing is slow, they can&rsquo;t be roused, or they&rsquo;re overheating.</li>
+      <li><strong>Recovery position</strong> (on their side) if unconscious but breathing.</li>
+      <li>Quiet, dim, safe space; one calm person nearby; protect from falls.</li>
+      <li>Cool them if hot: fanning, cool water, ice to neck/armpits/groin.</li>
+      <li>Stay until they&rsquo;re clearly back — ketamine usually clears in 30–90 minutes.</li>
+    </ol>
+  </div>
+  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+</section>
+
+<!-- ============ UNKNOWN ============ -->
+<section class="screen" id="s-unknown" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;I don&rsquo;t know what they took&rdquo;</p>
+  <h2>Don&rsquo;t know what they took</h2>
+  <div class="steps"><h3>What to do — works for any overdose</h3>
+    <ol>
+      <li><strong>Try to wake them:</strong> shout, shake shoulders, hard sternum rub.</li>
+      <li><strong>No response? Call 911.</strong> Tell the dispatcher what you see, not what you guess.</li>
+      <li><strong>Check breathing.</strong> Not breathing or only gasping? Start rescue breathing / CPR.</li>
+      <li><strong>Give naloxone</strong> if you have it — opioid involvement is common even when the drug was sold as something else, and naloxone is safe either way.</li>
+      <li><strong>Breathing but unconscious?</strong> Recovery position, on their side.</li>
+      <li><strong>Hot and rigid or seizing?</strong> Cool them, clear the area, tell 911.</li>
+      <li>Save any packaging, pills, or powder to show medics — it helps them treat.</li>
+    </ol>
+  </div>
+  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="note">Not sure it&rsquo;s an emergency? Call Poison Control free, 24/7: <a href="tel:18002221222"><strong>1-800-222-1222</strong></a> — they advise on any drug or mix, no judgement.</div>
+</section>
+
+<!-- ============ CHECKER ============ -->
+<section class="screen" id="s-check" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Check a mix&rdquo;</p>
+  <h2>Check a mix</h2>
+  <p class="lede">Pick two, three, or four substances — every pair in the mix gets checked, and the worst pair sets the headline verdict. Verdicts follow the TripSit combination chart categories.</p>
+  <div class="checker">
+    <div id="slotWrap"></div>
+    <button class="addbtn" id="addBtn" type="button">+ Add another substance (up to 4)</button>
+    <button class="checkbtn" id="checkBtn" type="button">Check this mix</button>
+    <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+  </div>
+  <h3>What the verdicts mean</h3>
+  <div class="legend">
+    <div class="v-danger" style="border-radius:12px">DANGEROUS — do not combine; serious harm or death is a real risk</div>
+    <div class="v-unsafe" style="border-radius:12px">UNSAFE — strong added risk; avoid</div>
+    <div class="v-caution" style="border-radius:12px">CAUTION — effects can intensify unpredictably; lower doses, sober sitter</div>
+    <div style="background:var(--green-bg);border-color:var(--green);color:var(--green);border-radius:12px;padding:12px 14px;border:2px solid">LOW RISK — little added risk beyond each drug alone (each drug still has its own risks). Includes TripSit&rsquo;s Low Risk &amp; Decrease, where one drug dulls the other.</div>
+  </div>
+  <p style="color:var(--muted);font-size:16px">Street drugs are often cut with fentanyl or other substances — a &ldquo;low risk&rdquo; verdict never covers what&rsquo;s actually in an untested supply. Test strips and a sober sitter still matter. Combination data cross-checked against TripSit (tripsit.me) and Erowid; also DanceSafe. TripSit&rsquo;s chart is a quick overview only — always do more individual research before making a decision.</p>
+</section>
+
+<!-- ============ STOP A TRIP ============ -->
+<section class="screen" id="s-stop" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Stop a bad trip&rdquo;</p>
+  <h2>Stop a trip / come down</h2>
+
+  <details open><summary>Psychedelics (LSD, mushrooms, DMT)</summary>
+    <p><strong>Benzodiazepines are the standard trip-killer used medically</strong> — medics use them to sedate and end a difficult trip. Antipsychotics such as quetiapine (Seroquel) are sometimes used by experienced sitters to induce sleep. This page doesn&rsquo;t give doses: if someone is a danger to themselves or others, that&rsquo;s a 911 / Poison Control call.</p>
+    <p>Without medication: time is the cure. Quiet room, one calm sober person, reassurance on repeat, water, and waiting it out. Trips end. Nobody stays there.</p>
+  </details>
+
+  <details><summary>Stimulants (cocaine, meth, MDMA high)</summary>
+    <p>Benzodiazepines are also what medics use to bring down dangerous stimulant agitation. At home: stop taking more, cool and quiet room, small sips of water or electrolytes, a light snack if they can eat, rest.</p>
+    <p><strong>Myth:</strong> vitamin C does <em>not</em> cancel amphetamines or end a stimulant high — it&rsquo;s a persistent rumour with no reliable effect. Food, water, sleep, and time are what work.</p>
+  </details>
+
+  <details><summary>MDMA comedown care</summary>
+    <p>After the peak: rest, water with electrolytes (not litres of plain water), real food when appetite returns, sleep. Low mood and fog for a few days after is common — plan quiet days, avoid redosing or stacking more serotonergic drugs, and give it a week or more between rolls. Seek help for chest pain, overheating, or confusion at any point — that&rsquo;s 911, not a comedown.</p>
+  </details>
+
+  <details><summary>Alcohol</summary>
+    <p><strong>Nothing speeds up sobering</strong> — not coffee, food, fresh air, or a cold shower. Only time lowers blood alcohol. Someone who is &ldquo;just drunk&rdquo; but can&rsquo;t be woken, vomits while passed out, breathes slowly, or has pale/bluish skin has alcohol poisoning: recovery position and 911. See the <button class="voicebtn" data-go="s-sedative" style="min-height:44px">Alcohol &amp; sedatives</button> protocol.</p>
+  </details>
+
+  <details><summary>Cannabis (too high)</summary>
+    <p>Rest somewhere quiet, water, a snack, and time — most over-intoxication fades in 1–3 hours (edibles last much longer). Some people find black pepper or CBD helps them feel calmer; evidence is anecdotal. Call Poison Control if there&rsquo;s vomiting that won&rsquo;t stop, chest pain, or a child ate an edible — that one is an ER call.</p>
+  </details>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="screen" id="s-numbers" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Numbers to call&rdquo;</p>
+  <h2>Numbers to call</h2>
+  <div class="numrow"><div class="info"><div class="n">911 — Emergency</div><div class="d">Overdose, not breathing, seizure, chest pain. California Good Samaritan law protects you when you call.</div></div><a class="call" href="tel:911">Call 911</a></div>
+  <div class="numrow"><div class="info"><div class="n">Poison Control</div><div class="d">1-800-222-1222 — free, 24/7, any drug or mix, no judgement.</div></div><a class="call" href="tel:18002221222">Call now</a></div>
+  <div class="numrow"><div class="info"><div class="n">Never Use Alone</div><div class="d">1-877-696-1996 — using alone? They stay on the line and dispatch help if you stop responding.</div></div><a class="call" href="tel:18776961996">Call now</a></div>
+  <div class="numrow"><div class="info"><div class="n">SAMHSA Helpline</div><div class="d">1-800-662-4357 — free, confidential treatment referrals and info, 24/7.</div></div><a class="call" href="tel:18006624357">Call now</a></div>
+  <div class="numrow"><div class="info"><div class="n">988 — Crisis Line</div><div class="d">Suicide &amp; crisis lifeline, call or text 988, 24/7.</div></div><a class="call" href="tel:988">Call 988</a></div>
+  <div class="note"><strong>Good Samaritan protection (California):</strong> Health &amp; Safety Code §11376.5 protects you and the person overdosing from arrest and prosecution for low-level drug possession when you call for help in good faith. Don&rsquo;t let fear of police delay the call — medics are the priority, and the law is on your side.</div>
+</section>
+
+<!-- ============ AFTERCARE ============ -->
+<section class="screen" id="s-after" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Aftercare&rdquo;</p>
+  <h2>After it&rsquo;s over</h2>
+  <h3>After an opioid overdose</h3>
+  <ul class="big">
+    <li><strong>Re-sedation is real:</strong> naloxone wears off in 30–90 minutes but opioids (especially fentanyl analogues and methadone) can outlast it — the overdose can return. Watch them for at least 2 hours; 24 hours of someone checking in is better.</li>
+    <li>They may wake up in withdrawal — agitated, aching, desperate to use again. Using again right away is how second overdoses happen.</li>
+    <li><strong>Go to the ER even if they seem fine</strong> if: it took more than one naloxone dose, breathing was stopped for a while, they hit their head, they&rsquo;re pregnant, or it was a child.</li>
+  </ul>
+  <h3>Go to the ER even if they seem fine when…</h3>
+  <ul class="big">
+    <li>Any stimulant chest pain, seizure, or temperature over 103°F / 39.4°C</li>
+    <li>Serotonin syndrome signs appeared at any point (rigidity, clonus, high fever)</li>
+    <li>Alcohol/sedative: they were unconscious, or vomited while unconscious</li>
+    <li>Anyone is still confused, unusually sleepy, or breathing oddly hours later</li>
+  </ul>
+  <h3>Prevention kit</h3>
+  <ul class="big">
+    <li><strong>Carry naloxone.</strong> Free or cheap at most California pharmacies without a prescription; two doses minimum.</li>
+    <li><strong>Fentanyl test strips:</strong> test a small dissolved sample before use — fentanyl shows up in cocaine, pills, and powder sold as something else. Xylazine (&ldquo;tranq&rdquo;) strips exist too; xylazine wounds need medical care.</li>
+    <li><strong>Never use alone</strong> — or call Never Use Alone <a href="tel:18776961996">1-877-696-1996</a> so someone can dispatch help.</li>
+    <li>Use with a sober person present, start low with a new supply, and don&rsquo;t mix depressants.</li>
+  </ul>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section class="screen" id="s-install" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Install this app&rdquo;</p>
+  <h2>Install this app</h2>
+  <p class="lede">Free. No account, no sign-up. Put it on your home screen like any other app.</p>
+  <button class="checkbtn" id="pwaInstallBtn" type="button" style="display:none;margin:0 0 14px">Install app</button>
+  <p id="installState" style="color:var(--muted);font-size:17px;margin:0 0 6px" role="status" aria-live="polite"></p>
+  <div class="steps"><h3>On iPhone</h3>
+    <ol>
+      <li>Open this page in <strong>Safari</strong>.</li>
+      <li>Tap <strong>Share</strong> — the square with an arrow pointing up, at the bottom of the screen.</li>
+      <li>Tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+      <li>Look for <strong>Dr. Wren</strong> on your home screen.</li>
+    </ol>
+  </div>
+  <div class="steps"><h3>On Android</h3>
+    <ol>
+      <li>Open this page in <strong>Chrome</strong>.</li>
+      <li>Tap the <strong>menu</strong> — the three dots in the top corner.</li>
+      <li>Tap <strong>Install app</strong> (on some phones it says <strong>Add to Home screen</strong>), then tap <strong>Install</strong>.</li>
+      <li>Look for <strong>Dr. Wren</strong> on your home screen.</li>
+    </ol>
+  </div>
+  <div class="note"><strong>Made for no signal:</strong> everything here — the emergency steps, the numbers, and the full mix checker — lives in this one page, not fetched piece by piece. On a phone and browser that support offline web apps, installing it keeps it working with no signal or Wi-Fi after the first load. Calls still need signal, as with any call.</div>
+</section>
+
+</main>
+<footer>
+  <p><strong style="color:#fff">Not medical advice.</strong> This is harm-reduction information drawn from TripSit, DanceSafe, SAMHSA, and Erowid. It does not replace emergency care — in any emergency, call 911. Drug laws and Good Samaritan protections vary by state; the protection noted here is California&rsquo;s.</p>
+  <p>Combination data cross-checked against TripSit (tripsit.me) and Erowid. Chart source: <a href="https://wiki.tripsit.me/wiki/Drug_combinations">TripSit — Drug combinations</a> (wiki.tripsit.me). TripSit&rsquo;s chart is intended as a quick overview and reference only — it is necessary to do more individual research before making a decision.</p>
+</footer>
+
+<script>
+var SCREENS=['s-home','s-opioid','s-stim','s-sedative','s-psych','s-dissoc','s-unknown','s-check','s-stop','s-numbers','s-after','s-install'];
+function go(id){
+  SCREENS.forEach(function(s){document.getElementById(s).classList.toggle('active',s===id);});
+  var el=document.getElementById(id); window.scrollTo(0,0); el.focus({preventScroll:true});
+  try{history.pushState({screen:id},'');}catch(e){}
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});
+if(document.documentElement.dataset.hatchTarget==='display_glasses'){var firstTile=document.querySelector('#s-home .tile'); if(firstTile){firstTile.focus();}}
+window.addEventListener('popstate',function(e){ if(e.state&&e.state.screen) go(e.state.screen); else go('s-home'); });
+
+/* ---------- Interaction checker (TripSit categories) ---------- */
+var SUBS=['Alcohol','Benzodiazepines','Opioids','Cocaine','Amphetamines','MDMA','LSD','Psilocybin','Mescaline','DMT','5-MeO-DMT','Ketamine','Cannabis','GHB','Tramadol','SSRIs / Antidepressants','MAOIs (incl. Syrian rue / harmala)','DXM','Nitrous Oxide','Caffeine'];
+var slotWrap=document.getElementById('slotWrap');
+var addBtn=document.getElementById('addBtn');
+var ORDINALS=['First','Second','Third','Fourth'];
+var slots=[];
+function relabelSlots(){
+  var wraps=slotWrap.children;
+  for(var i=0;i<wraps.length;i++){
+    var lab=wraps[i].querySelector('label'),sel=wraps[i].querySelector('select');
+    lab.textContent=ORDINALS[i]+' substance'; sel.id='subSlot'+i; lab.htmlFor='subSlot'+i;
+  }
+}
+function updateAddBtn(){ addBtn.style.display=(slots.length>=4)?'none':'block'; }
+function makeSlot(preset){
+  var idx=slots.length;
+  var wrap=document.createElement('div'); wrap.className='slot';
+  var lab=document.createElement('label'); lab.textContent=ORDINALS[idx]+' substance';
+  var sel=document.createElement('select'); sel.id='subSlot'+idx; lab.htmlFor=sel.id;
+  SUBS.forEach(function(s){ sel.add(new Option(s,s)); });
+  if(preset) sel.value=preset;
+  wrap.appendChild(lab); wrap.appendChild(sel);
+  if(idx>=2){
+    var rm=document.createElement('button'); rm.type='button'; rm.className='removebtn'; rm.textContent='✕ Remove this substance';
+    rm.addEventListener('click',function(){
+      slots.splice(slots.indexOf(sel),1);
+      slotWrap.removeChild(wrap);
+      relabelSlots(); updateAddBtn();
+    });
+    wrap.appendChild(rm);
+  }
+  slotWrap.appendChild(wrap); slots.push(sel); updateAddBtn();
+}
+makeSlot('Opioids'); makeSlot('Benzodiazepines'); // default demo pair
+addBtn.addEventListener('click',function(){ if(slots.length<4) makeSlot(); });
+
+/* verdicts: D=dangerous U=unsafe C=caution S=low risk+synergy N=low risk no synergy */
+var PAIRS={
+'Alcohol|Benzodiazepines':['D','Both shut down breathing and consciousness — the classic fatal combination.'],
+'Alcohol|Opioids':['D','Both suppress breathing; together they stop it. A leading cause of overdose death.'],
+'Alcohol|GHB':['D','Two depressants with steep dose curves — respiratory failure risk is extreme.'],
+'Alcohol|Ketamine':['D','TripSit rates this Dangerous: both cause ataxia with a very high risk of vomiting and unconsciousness — severe risk of vomit aspiration if not placed in the recovery position.'],
+'Alcohol|Cocaine':['U','The liver makes cocaethylene — longer-lasting and more toxic to the heart than cocaine alone.'],
+'Alcohol|Tramadol':['D','Tramadol lowers the seizure threshold and alcohol adds respiratory depression.'],
+'Alcohol|DXM':['D','TripSit rates this Dangerous: both potentiate the ataxia and sedation caused by the other and can lead to unexpected loss of consciousness; CNS depression can lead to difficulty breathing. Recovery position to prevent vomit aspiration. Avoid on anything higher than 1st plateau DXM.'],
+'Alcohol|Amphetamines':['C','You feel less drunk than you are — people drink far more and overheat.'],
+'Alcohol|MDMA':['C','Alcohol dehydrates and masks MDMA overheating; MDMA dulls how drunk you feel.'],
+'Alcohol|Cannabis':['C','Alcohol raises THC absorption — "greening out": spins, nausea, vomiting.'],
+'Alcohol|LSD':['C','Alcohol dulls and dirties the trip and removes judgement at peak intensity.'],
+'Alcohol|Psilocybin':['C','Nausea and dizziness stack; judgement drops while the trip peaks.'],
+'Alcohol|Caffeine':['C','Caffeine masks drunkenness without lowering blood alcohol — riskier decisions.'],
+'Alcohol|Nitrous Oxide':['N','Little direct interaction; main risks are falls and vomiting — sit down.'],
+'Alcohol|DMT':['C','Nausea and loss of body control stack badly at breakthrough intensity.'],
+'Alcohol|5-MeO-DMT':['U','Loss of consciousness plus alcohol sedation and vomiting risk.'],
+'Alcohol|SSRIs / Antidepressants':['C','Alcohol worsens depression and sedation on SSRIs; heavier intoxication than expected.'],
+'Alcohol|MAOIs (incl. Syrian rue / harmala)':['U','Some alcoholic drinks (tap beer, red wine) are high in tyramine — blood-pressure crisis risk with MAOIs.'],
+'Benzodiazepines|Opioids':['D','The deadliest common pair: both suppress breathing. Many fatal overdoses involve both.'],
+'Benzodiazepines|GHB':['D','Two potent depressants — breathing can stop with little warning.'],
+'Benzodiazepines|Ketamine':['U','Deep sedation and suppressed breathing; high blackout and airway risk.'],
+'Benzodiazepines|Tramadol':['D','Sedation plus a lowered seizure threshold — a genuinely dangerous mix.'],
+'Benzodiazepines|DXM':['U','Heavy sedation layered on dissociation; breathing and airway risk.'],
+'Benzodiazepines|Cocaine':['C','The benzo masks cocaine wearing off and vice versa — redose spirals are common. Medics use benzos for stimulant toxicity; that is different from mixing recreationally.'],
+'Benzodiazepines|Amphetamines':['C','Each masks the other ending — rebound agitation and redosing are the pattern.'],
+'Benzodiazepines|MDMA':['C','Benzos blunt the roll; rebound anxiety as they wear off first tempts redosing.'],
+'Benzodiazepines|Cannabis':['N','Mostly added sedation and memory loss; low doses are commonly tolerated.'],
+'Benzodiazepines|LSD':['S','Benzos are the standard trip-softener — they reduce anxiety and intensity.'],
+'Benzodiazepines|Psilocybin':['S','Benzos reliably soften a mushroom trip — the classic "landing gear."'],
+'Benzodiazepines|DMT':['C','Benzos can blunt or end the experience; usually taken after, not before.'],
+'Benzodiazepines|5-MeO-DMT':['C','Can soften the experience but adds sedation during a total-loss-of-control state.'],
+'Benzodiazepines|Nitrous Oxide':['C','Added sedation — fall and blackout risk; sit or lie down.'],
+'Benzodiazepines|Caffeine':['N','They oppose each other; little added physical risk.'],
+'Benzodiazepines|SSRIs / Antidepressants':['C','Prescribed together commonly, but expect extra sedation — prescriber territory.'],
+'Benzodiazepines|MAOIs (incl. Syrian rue / harmala)':['C','Extra sedation; MAOIs can raise levels of some benzos.'],
+'Opioids|GHB':['D','Two breathing suppressants — overdose risk multiplies.'],
+'Opioids|Ketamine':['D','TripSit rates this Dangerous: both bring a risk of vomiting and unconsciousness, with severe risk of vomit aspiration if not placed in the recovery position; sedation and suppressed breathing stack.'],
+'Opioids|Cocaine':['D','TripSit rates this Dangerous — the speedball pattern: stimulants increase respiration rate, allowing a higher dose of opioids; if the stimulant wears off first, the opioid can overcome the person and cause respiratory arrest.'],
+'Opioids|Amphetamines':['U','Same masking trap as cocaine — the opioid outlasts the stimulant.'],
+'Opioids|MDMA':['N','TripSit rates this Low Risk & No Synergy — no unexpected interactions documented. Each drug keeps its own risks: never redose opioids to chase an effect, and treat any sedation as an opioid warning sign.'],
+'Opioids|Tramadol':['D','Two opioids, plus tramadol seizure risk — respiratory depression stacks.'],
+'Opioids|Cannabis':['S','Cannabis is commonly paired and can ease nausea; expect stronger sedation.'],
+'Opioids|LSD':['C','Opioids dull the trip; sedation hides how intoxicated you are.'],
+'Opioids|Psilocybin':['C','Opioids dull the trip; nausea and sedation stack.'],
+'Opioids|DXM':['D','DXM is itself opioid-like at high doses — sedation, serotonin and breathing risks stack.'],
+'Opioids|Nitrous Oxide':['C','Both sedate — blackout and fall risk; never standing.'],
+'Opioids|Caffeine':['N','Little direct interaction.'],
+'Opioids|DMT':['C','Sedation during a total-immersion experience — sitter essential.'],
+'Opioids|5-MeO-DMT':['U','Complete loss of control plus suppressed breathing.'],
+'Opioids|SSRIs / Antidepressants':['C','Some opioids + SSRIs add mild serotonin risk (tramadol is the dangerous one — see its row).'],
+'Opioids|MAOIs (incl. Syrian rue / harmala)':['C','TripSit rates this Caution: coadministration of MAOIs with certain opioids has been associated with rare reports of severe and fatal adverse reactions — excitatory (agitation, rigidity, seizures, coma) and depressive types. Prescriber territory, never casual.'],
+'Cocaine|Amphetamines':['U','Two stimulants: heart strain, overheating, and agitation stack hard.'],
+'Cocaine|MDMA':['U','Heart and temperature risks stack; cocaine also blocks and shortens the MDMA effect, tempting redoses.'],
+'Cocaine|Tramadol':['D','Both lower the seizure threshold while straining the heart.'],
+'Cocaine|Caffeine':['C','More heart strain and anxiety; easy to overshoot total stimulant load.'],
+'Cocaine|Cannabis':['C','Racing heart plus paranoia is a common bad time.'],
+'Cocaine|LSD':['C','Jittery, paranoid edge on the trip; heart strain.'],
+'Cocaine|Psilocybin':['C','Anxious, wired edge; heart strain during the peak.'],
+'Cocaine|Ketamine':['C','"CK" is a known combo — heart strain plus dissociation and injury risk.'],
+'Cocaine|GHB':['U','Stimulant masks GHB sedation; when cocaine fades, GHB can drop you suddenly.'],
+'Cocaine|DXM':['U','Serotonin and heart risks stack; DXM is stimulant-like at high doses.'],
+'Cocaine|Nitrous Oxide':['N','Brief and little direct interaction; sit down, heart is already working hard.'],
+'Cocaine|DMT':['C','Heart strain at breakthrough intensity; sitter essential.'],
+'Cocaine|5-MeO-DMT':['U','Severe heart and blood-pressure strain during total ego loss.'],
+'Cocaine|SSRIs / Antidepressants':['C','Added serotonin and heart load; effects can be blunted or erratic.'],
+'Cocaine|MAOIs (incl. Syrian rue / harmala)':['D','MAOIs massively amplify stimulants — hypertensive crisis and stroke risk.'],
+'Amphetamines|MDMA':['U','Temperature, heart, and serotonin load stack — overheating risk climbs fast.'],
+'Amphetamines|Tramadol':['D','Both lower the seizure threshold and raise serotonin — seizures and serotonin syndrome.'],
+'Amphetamines|Caffeine':['C','Total stimulant load, anxiety, and heart strain add up.'],
+'Amphetamines|Cannabis':['C','Anxiety and paranoia commonly spike.'],
+'Amphetamines|LSD':['C','Speedier, more anxious trip; harder comedown.'],
+'Amphetamines|Psilocybin':['C','More anxious, wired trip.'],
+'Amphetamines|Ketamine':['C','Conflicting body signals — injury and heart-strain risk.'],
+'Amphetamines|GHB':['U','Stimulant masks GHB; sudden collapse when the stimulant dips.'],
+'Amphetamines|DXM':['U','Serotonin syndrome risk — both are serotonergic.'],
+'Amphetamines|Nitrous Oxide':['N','Little direct interaction; sit down.'],
+'Amphetamines|DMT':['C','Blood-pressure and heart strain at peak intensity.'],
+'Amphetamines|5-MeO-DMT':['U','Severe cardiovascular strain during an overwhelming experience.'],
+'Amphetamines|SSRIs / Antidepressants':['C','Serotonin load rises and effects get erratic; prescriber territory.'],
+'Amphetamines|MAOIs (incl. Syrian rue / harmala)':['D','MAOIs massively amplify amphetamines — hypertensive crisis, hyperthermia, death.'],
+'MDMA|Tramadol':['D','Serotonin syndrome plus seizures — a well-documented dangerous pair.'],
+'MDMA|DXM':['D','Both serotonergic and both raise temperature — serotonin syndrome risk is high. DXM is a common fake-MDMA ingredient.'],
+'MDMA|SSRIs / Antidepressants':['R','TripSit rates this Low Risk & Decrease: SSRIs blunt MDMA. The risk is behavioural — do not redose to chase the effect, and never stop an SSRI in order to roll.'],
+'MDMA|MAOIs (incl. Syrian rue / harmala)':['D','Serotonin syndrome — this combination has killed people. Never combine.'],
+'MDMA|LSD':['S','"Candyflip" — a well-known synergy; also more intense and longer. Lower both doses.'],
+'MDMA|Psilocybin':['S','"Hippieflip" — known synergy; intensity rises, lower both doses.'],
+'MDMA|Ketamine':['C','Common at parties but stacks dehydration, confusion, and injury risk.'],
+'MDMA|Cannabis':['C','Can smooth the comedown or spike anxiety at the peak — varies by person.'],
+'MDMA|GHB':['U','GHB sedation masked by MDMA; collapse risk as MDMA dips.'],
+'MDMA|Caffeine':['C','More overheating and heart strain.'],
+'MDMA|Nitrous Oxide':['N','Brief intensification; sit down, mind overheating.'],
+'MDMA|DMT':['C','Intense cardiovascular load at peak overlap.'],
+'MDMA|5-MeO-DMT':['U','Serotonin and cardiovascular load on top of total ego loss.'],
+'LSD|Psilocybin':['C','Two psychedelics — intensity and duration stack unpredictably.'],
+'LSD|Cannabis':['C','Cannabis can intensify a trip sharply and suddenly — a classic anxiety spiral trigger.'],
+'LSD|Ketamine':['C','Deep, disorienting synergy; experienced users only, sitter required.'],
+'LSD|DXM':['S','TripSit rates this Low Risk & Synergy — the two potentiate each other, so doses that are fine alone can be far too much together. Go slowly, and dose DXM as the pure drug, without other actives such as guaifenesin or doxylamine.'],
+'LSD|Tramadol':['U','Tramadol is well known to lower the seizure threshold, and psychedelics also cause occasional seizures (TripSit).'],
+'LSD|SSRIs / Antidepressants':['C','SSRIs usually blunt psychedelics; stopping SSRIs to trip risks withdrawal and worse.'],
+'LSD|MAOIs (incl. Syrian rue / harmala)':['C','MAOIs can intensify and prolong tryptamine-like effects; dose down heavily.'],
+'LSD|Nitrous Oxide':['S','Classic brief synergy — sit down, it hits fast and hard.'],
+'LSD|DMT':['C','DMT on top of LSD is extremely intense; sitter essential.'],
+'LSD|5-MeO-DMT':['U','Overwhelming intensity; 5-MeO demands a sober sitter on its own.'],
+'LSD|Caffeine':['N','Mild added jitter at most.'],
+'LSD|GHB':['C','Sedation fights the trip and clouds judgement; blackout risk.'],
+'Psilocybin|Cannabis':['C','Can intensify sharply and trigger anxiety — wait until after the peak.'],
+'Psilocybin|MAOIs (incl. Syrian rue / harmala)':['S','Harmala + mushrooms ("psilohuasca") strongly intensifies and prolongs — much lower dose, experienced only.'],
+'Psilocybin|SSRIs / Antidepressants':['C','SSRIs usually blunt mushrooms; don\'t stop medication to trip.'],
+'Psilocybin|Tramadol':['U','Tramadol is well known to lower the seizure threshold, and psychedelics also cause occasional seizures (TripSit).'],
+'Psilocybin|DXM':['S','TripSit rates this Low Risk & Synergy — the two potentiate each other, so doses that are fine alone can be far too much together. Go slowly.'],
+'Psilocybin|Ketamine':['C','Disorienting synergy; sitter and safe space required.'],
+'Psilocybin|Nitrous Oxide':['S','Brief, strong synergy — sit down.'],
+'Psilocybin|DMT':['C','Stacked tryptamines — very intense.'],
+'Psilocybin|5-MeO-DMT':['U','Overwhelming; 5-MeO alone needs a sitter and clear head.'],
+'Psilocybin|Caffeine':['N','Little interaction.'],
+'Psilocybin|GHB':['C','Sedation plus peak confusion — blackout and fall risk.'],
+'DMT|MAOIs (incl. Syrian rue / harmala)':['S','This is ayahuasca/pharmahuasca — the MAOI is what makes oral DMT work. Serotonin-medication rules still apply and dose is everything.'],
+'DMT|SSRIs / Antidepressants':['C','SSRIs blunt DMT for many people; serotonin risk is lower than with ayahuasca but respect it.'],
+'DMT|5-MeO-DMT':['U','Two overwhelming tryptamines — no reason to stack them.'],
+'DMT|Ketamine':['C','Extremely disorienting; sitter essential.'],
+'DMT|Cannabis':['C','Can intensify and add anxiety at breakthrough.'],
+'DMT|Nitrous Oxide':['C','Very intense brief overlap — lying down only.'],
+'DMT|Tramadol':['U','Tramadol is well known to lower the seizure threshold, and psychedelics also cause occasional seizures (TripSit).'],
+'DMT|DXM':['S','TripSit rates this Low Risk & Synergy — the two potentiate each other, so doses that are fine alone can be far too much together. Sitter essential.'],
+'DMT|Caffeine':['N','Little interaction.'],
+'DMT|GHB':['R','TripSit rates this Low Risk & Decrease: GHB/GBL dulls the DMT experience. A sober sitter is still essential — sedation during a total-immersion state carries airway risk if the person is unconscious.'],
+'5-MeO-DMT|MAOIs (incl. Syrian rue / harmala)':['D','Documented near-fatalities: harmala MAOIs massively prolong and intensify 5-MeO-DMT. Never combine.'],
+'5-MeO-DMT|SSRIs / Antidepressants':['U','Serotonin syndrome risk reported; 5-MeO is unforgiving of combinations.'],
+'5-MeO-DMT|Cannabis':['C','Adds confusion to an experience that demands a clear sitter.'],
+'5-MeO-DMT|Ketamine':['U','Total loss of body control from both — airway and injury risk.'],
+'5-MeO-DMT|Tramadol':['D','Serotonin syndrome and seizure risk on the least forgiving psychedelic.'],
+'5-MeO-DMT|DXM':['D','Serotonin syndrome risk is severe.'],
+'5-MeO-DMT|Nitrous Oxide':['C','No added control at total ego loss — skip it.'],
+'5-MeO-DMT|Caffeine':['C','Added heart load; 5-MeO is best taken completely clear-headed.'],
+'5-MeO-DMT|GHB':['D','Loss of consciousness plus a steep-dose depressant — airway catastrophe risk.'],
+'Ketamine|Cannabis':['C','Stronger dissociation and nausea; "k-hole" arrives sooner.'],
+'Ketamine|GHB':['D','Two anaesthetic depressants — breathing and airway failure risk.'],
+'Ketamine|Tramadol':['D','TripSit rates this Dangerous. Sedation stacks, and tramadol lowers the seizure threshold.'],
+'Ketamine|DXM':['S','TripSit rates this Low Risk & Synergy — both act mainly through NMDA antagonism and potentiate each other, with no evidence of a mechanism that reduces their effects. Go slowly; injury risk while dissociated is the main danger.'],
+'Ketamine|Nitrous Oxide':['C','Deep dissociation fast — lying down, sitter nearby.'],
+'Ketamine|Caffeine':['N','Little direct interaction.'],
+'Ketamine|SSRIs / Antidepressants':['N','Generally low interaction at clinical doses; still disclose both to any clinician.'],
+'Ketamine|MAOIs (incl. Syrian rue / harmala)':['C','Blood-pressure effects can add up; caution.'],
+'Cannabis|GHB':['C','Sedation and nausea stack; dose GHB even more carefully.'],
+'Cannabis|Tramadol':['C','Sedation plus tramadol\'s seizure threshold — caution, especially at high doses.'],
+'Cannabis|DXM':['C','More dissociation and nausea; anxiety common.'],
+'Cannabis|Nitrous Oxide':['S','Common, brief synergy — sit down.'],
+'Cannabis|Caffeine':['N','Opposing feels; little physical risk.'],
+'Cannabis|SSRIs / Antidepressants':['N','Low interaction for most people; anxiety possible.'],
+'Cannabis|MAOIs (incl. Syrian rue / harmala)':['C','MAOIs can intensify cannabis and drop blood pressure on standing.'],
+'GHB|Tramadol':['D','Depressant sedation plus seizure risk — avoid entirely.'],
+'GHB|DXM':['D','Deep sedation plus dissociation — airway and breathing risk.'],
+'GHB|Nitrous Oxide':['U','Blackout risk — GHB already has a razor-thin dose margin.'],
+'GHB|Caffeine':['C','Caffeine masks sedation without reducing GHB\'s respiratory effect.'],
+'GHB|SSRIs / Antidepressants':['C','Extra sedation possible; GHB dosing errors are the main danger.'],
+'GHB|MAOIs (incl. Syrian rue / harmala)':['S','TripSit rates this Low Risk & Synergy. GHB&rsquo;s razor-thin dose margin remains the main danger — measure carefully, and never combine GHB with alcohol or other depressants.'],
+'Tramadol|SSRIs / Antidepressants':['D','Seizures plus serotonin syndrome — tramadol is the opioid that must never meet SSRIs casually.'],
+'Tramadol|MAOIs (incl. Syrian rue / harmala)':['D','Serotonin syndrome and seizures — contraindicated.'],
+'Tramadol|DXM':['D','Both serotonergic — serotonin syndrome risk is severe.'],
+'Tramadol|Nitrous Oxide':['C','Added sedation and nausea; seizure threshold still lowered.'],
+'Tramadol|Caffeine':['C','More jitter on a drug that already lowers the seizure threshold.'],
+'SSRIs / Antidepressants|MAOIs (incl. Syrian rue / harmala)':['D','Serotonin syndrome — a classic, potentially fatal interaction. Requires a washout period under medical supervision.'],
+'SSRIs / Antidepressants|DXM':['D','Serotonin syndrome — even OTC cough doses of DXM are risky on SSRIs.'],
+'SSRIs / Antidepressants|Nitrous Oxide':['N','No meaningful interaction.'],
+'SSRIs / Antidepressants|Caffeine':['N','Possible extra jitter or anxiety only.'],
+'MAOIs (incl. Syrian rue / harmala)|DXM':['D','Serotonin syndrome — DXM with any MAOI is contraindicated.'],
+'MAOIs (incl. Syrian rue / harmala)|Nitrous Oxide':['C','Blood-pressure swings possible; sit down.'],
+'MAOIs (incl. Syrian rue / harmala)|Caffeine':['C','MAOIs amplify caffeine — heart and blood-pressure effects last longer.'],
+'DXM|Nitrous Oxide':['C','Deep dissociation — lying down only.'],
+'DXM|Caffeine':['C','Heart strain; DXM products often already contain stimulants.'],
+'Nitrous Oxide|Caffeine':['N','No meaningful interaction.'],
+'Mescaline|Tramadol':['U','Tramadol is well known to lower the seizure threshold, and mescaline can also cause seizures (TripSit).'],
+'Mescaline|LSD':['S','TripSit rates this Low Risk & Synergy — two classic psychedelics potentiate each other; lower both doses.'],
+'Mescaline|Psilocybin':['S','TripSit rates this Low Risk & Synergy — two classic psychedelics potentiate each other; lower both doses.'],
+'Mescaline|DMT':['S','TripSit rates this Low Risk & Synergy — stacked tryptamine/phenethylamine intensity; sitter essential.'],
+'Mescaline|Cannabis':['C','Cannabis has an unexpectedly strong and somewhat unpredictable synergy with psychedelics (TripSit).'],
+'Mescaline|Ketamine':['S','TripSit rates this Low Risk & Synergy — ketamine and psychedelics tend to potentiate each other; go slowly.'],
+'Mescaline|DXM':['S','TripSit rates this Low Risk & Synergy — the two potentiate each other; go slowly.'],
+'Mescaline|Nitrous Oxide':['S','TripSit rates this Low Risk & Synergy — brief, strong intensification; sit down.'],
+'Mescaline|Amphetamines':['C','The focus and anxiety caused by stimulants is magnified by psychedelics and results in an increased risk of thought loops (TripSit).'],
+'Mescaline|MDMA':['S','TripSit rates this Low Risk & Synergy; intensity rises, lower both doses.'],
+'Mescaline|Cocaine':['C','The focus and anxiety caused by stimulants is magnified by psychedelics and results in an increased risk of thought loops (TripSit).'],
+'Mescaline|Caffeine':['N','High doses of caffeine are uncomfortable, and this will be magnified by psychedelics (TripSit).'],
+'Mescaline|Alcohol':['R','TripSit rates this Low Risk & Decrease — alcohol dulls mescaline. Drinking on it still impairs judgement and adds nausea.'],
+'Mescaline|GHB':['R','TripSit rates this Low Risk & Decrease — GHB/GBL dulls the experience. Sedation plus peak confusion still carries blackout and fall risk.'],
+'Mescaline|Opioids':['N','TripSit rates this Low Risk & No Synergy — no unexpected interactions documented. Opioids keep their own overdose risks.'],
+'Mescaline|Benzodiazepines':['R','TripSit rates this Low Risk & Decrease — benzos dull the experience and can soften a difficult peak.'],
+'Mescaline|MAOIs (incl. Syrian rue / harmala)':['C','MAO-B inhibitors can increase the potency and duration of phenethylamines unpredictably (TripSit).'],
+'Mescaline|SSRIs / Antidepressants':['R','TripSit rates this Low Risk & Decrease — SSRIs blunt mescaline. Never stop medication in order to trip.'],
+'Mescaline|5-MeO-DMT':['C','The 5-MeO class of tryptamines can be unpredictable in their interactions (TripSit). Sitter essential.']
+};
+var LABELS={D:['DANGEROUS','v-danger'],U:['UNSAFE','v-unsafe'],C:['CAUTION','v-caution'],S:['LOW RISK & SYNERGY','v-lowsyn'],N:['LOW RISK & NO SYNERGY','v-lowno'],R:['LOW RISK & DECREASE','v-lowdec']};
+function verdictFor(a,b){
+  if(a===b) return ['C','Same substance twice means double dosing — the risks are the drug\'s own, doubled. Wait for it to wear off instead of stacking.'];
+  var hit=PAIRS[a+'|'+b]||PAIRS[b+'|'+a];
+  if(hit) return hit;
+  return ['C','No specific published entry for this exact pair in the TripSit chart — treat unknowns with caution: lower doses, one at a time, sober sitter, and check each drug against everything else in the mix.'];
+}
+var RANK={D:5,U:4,C:3,S:2,N:1,R:1};
+document.getElementById('checkBtn').addEventListener('click',function(){
+  var chosen=slots.map(function(s){return s.value;});
+  var pairs=[];
+  for(var i=0;i<chosen.length;i++){ for(var j=i+1;j<chosen.length;j++){
+    var r=verdictFor(chosen[i],chosen[j]);
+    pairs.push({a:chosen[i],b:chosen[j],code:r[0],why:r[1]});
+  }}
+  pairs.sort(function(x,y){return RANK[y.code]-RANK[x.code];});
+  var top=pairs[0],L=LABELS[top.code],v=document.getElementById('verdict');
+  v.className='verdict show '+L[1];
+  var html='<div class="v">'+L[0]+'</div><div style="font-weight:800;font-size:20px;margin-top:4px">'+chosen.join(' + ')+'</div>';
+  html+='<div class="pairlist">';
+  pairs.forEach(function(p){
+    var pl=LABELS[p.code];
+    html+='<div class="pairrow"><span class="chip '+pl[1]+'">'+pl[0]+'</span><div><div class="pairnames">'+p.a+' + '+p.b+'</div><div class="why">'+p.why+'</div></div></div>';
+  });
+  html+='</div>';
+  if(chosen.length>2) html+='<div class="why pairnote">Ratings are built from pairwise data — there is no direct research on most 3- and 4-way mixes, and more substances means more risk than any single pair shows.</div>';
+  if(top.code==='D'||top.code==='U') html+='<div class="why"><strong>If someone has already taken these and is unwell: call 911 or Poison Control 1-800-222-1222.</strong></div>';
+  v.innerHTML=html;
+  v.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+/* ---------- Voice navigation ---------- */
+var VOICE_MAP=[['install','s-install'],['opioid','s-opioid'],['fentanyl','s-opioid'],['narcan','s-opioid'],['naloxone','s-opioid'],['stimulant','s-stim'],['cocaine','s-stim'],['meth','s-stim'],['mdma','s-stim'],['overheat','s-stim'],['alcohol','s-sedative'],['sedative','s-sedative'],['benzo','s-sedative'],['ghb','s-sedative'],['psychedelic','s-psych'],['bad trip','s-stop'],['stop a','s-stop'],['come down','s-stop'],['dissociat','s-dissoc'],['ketamine','s-dissoc'],['dxm','s-dissoc'],['don\'t know','s-unknown'],['dont know','s-unknown'],['not sure','s-unknown'],['check','s-check'],['mix','s-check'],['combin','s-check'],['number','s-numbers'],['call','s-numbers'],['poison','s-numbers'],['after','s-after'],['home','s-home']];
+var vBtn=document.getElementById('voiceBtn');
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){vBtn.textContent='🎙 Voice n/a';}
+vBtn.addEventListener('click',function(){
+  if(!SR){vBtn.textContent='🎙 Tap headings instead';setTimeout(function(){vBtn.textContent='🎙 Voice n/a';},2500);return;}
+  var rec=new SR(); rec.lang='en-US'; vBtn.textContent='🎙 Listening…';
+  rec.onresult=function(e){
+    var said=e.results[0][0].transcript.toLowerCase(); vBtn.textContent='🎙 Voice';
+    for(var i=0;i<VOICE_MAP.length;i++){ if(said.indexOf(VOICE_MAP[i][0])>-1){ go(VOICE_MAP[i][1]); return; } }
+    vBtn.textContent='🎙 Try again';
+  };
+  rec.onerror=function(){vBtn.textContent='🎙 Voice';};
+  rec.onend=function(){ if(vBtn.textContent==='🎙 Listening…') vBtn.textContent='🎙 Voice'; };
+  rec.start();
+});
+
+/* ---------- PWA: install offer + offline service worker ---------- */
+var deferredOffer=null;
+var showOffer=null;
+var pwaBtn=document.getElementById('pwaInstallBtn');
+var installState=document.getElementById('installState');
+function isStandalone(){
+  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+}
+if(isStandalone()&&installState){ installState.textContent='This app is already installed on this device — it opens from your home screen like any other app.'; }
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredOffer=e; showOffer=e.prompt.bind(e);
+  if(pwaBtn&&!isStandalone()){ pwaBtn.style.display='block'; }
+});
+if(pwaBtn){ pwaBtn.addEventListener('click',function(){
+  if(!showOffer) return;
+  showOffer();
+  if(deferredOffer&&deferredOffer.userChoice){ deferredOffer.userChoice.then(function(){ deferredOffer=null; showOffer=null; pwaBtn.style.display='none'; }); }
+});}
+window.addEventListener('appinstalled',function(){
+  if(installState){ installState.textContent='Installed. Find Dr. Wren on your home screen, like any other app.'; }
+  if(pwaBtn){ pwaBtn.style.display='none'; }
+});
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    /* The worker lives at the app root (sw.js) so its scope covers the
+       whole app. Fall back to the assets/ copy if the root file is not
+       served by this host. */
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdvdmVyZG9zZS1oZWxwLXYxJzsKdmFyIENPUkUgPSBbCiAgJy4uLycsCiAgJy4uL2luZGV4Lmh0bWwnLAogICcuL21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnLi9pY29uLTE5Mi5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==',{scope:'./'});
+    }).catch(function(){
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdvdmVyZG9zZS1oZWxwLXYxJzsKdmFyIENPUkUgPSBbCiAgJy4uLycsCiAgJy4uL2luZGV4Lmh0bWwnLAogICcuL21hbmlmZXN0LndlYm1hbmlmZXN0JywKICAnLi9pY29uLTE5Mi5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==');
+    }).catch(function(){ /* page still works online; install via manifest remains */ });
+  });
+}
+</script>
+</body>
+</html>
