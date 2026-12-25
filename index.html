@@ -142,6 +142,39 @@ ul.big li{font-size:20px;font-weight:600;margin:9px 0}
 details{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin:10px 0}
 summary{font-size:21px;font-weight:800;cursor:pointer;padding:12px 0;min-height:48px}
 details p,details li{font-size:18px}
+.section-block{border:2px solid var(--line);border-radius:20px;padding:18px;margin:22px 0;background:#0d0d1a}
+.section-block.mix{border-color:var(--amber);background:#1a1405}
+.section-block.resources{border-color:var(--blue)}
+.section-block.guide{border-color:#2dd4bf;background:#06201c}
+.section-kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;margin:0}
+.section-block h3{margin:6px 0 6px;font-size:26px}
+.section-block p.desc{color:var(--muted);margin:0 0 12px;font-size:17px;line-height:1.4}
+.textlink{background:none;border:none;color:var(--amber);font:inherit;font-weight:900;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px;display:inline}
+.narcan-inline{background:#2a0f2e;border:2px solid var(--purple);border-radius:16px;padding:4px 16px 12px;margin:12px 0}
+.narcan-inline summary{color:#e9b8ff;font-size:19px}
+.narcan-inline ol{padding-left:24px;margin:6px 0}
+.narcan-inline li{font-size:18px;margin:7px 0;font-weight:600}
+.narcan-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.narcan-cta button{background:var(--purple);color:#fff;border:none;border-radius:12px;padding:12px 16px;font-weight:900;font-size:17px;cursor:pointer;font-family:inherit}
+.narcan-cta button.secondary{background:var(--panel2);border:2px solid var(--line)}
+.drugchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.drugchips button{background:var(--panel2);border:2px solid var(--line);color:#fff;border-radius:999px;padding:10px 14px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+.drug{border-color:#3a3a5e}
+.drug summary{display:flex;flex-direction:column;gap:2px}
+.drug summary .dname{font-size:23px;line-height:1.1}
+.drug summary .dmeta{font-size:15px;color:var(--muted);font-weight:600}
+.drug h4{font-size:18px;margin:18px 0 6px;color:var(--amber);letter-spacing:.02em}
+.drug h4:first-of-type{margin-top:8px}
+.drug ul{padding-left:22px;margin:6px 0}
+.drug li{font-size:17px;margin:6px 0;line-height:1.4}
+.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:560px){.factgrid{grid-template-columns:1fr}}
+.fact{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fact b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.fact span{font-size:17px;font-weight:700;line-height:1.3;display:block}
+.odbox{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin:10px 0}
+.odbox b{color:#ffb3ae}
+.guide-search{width:100%;font-size:19px;padding:14px;border-radius:12px;background:var(--panel2);color:#fff;border:2px solid var(--line);font-family:inherit}
 footer{max-width:860px;margin:0 auto;padding:0 14px 30px;color:var(--dim);font-size:15px}
 footer a{color:var(--dim)}
 
@@ -157,6 +190,8 @@ html[data-hatch-target="display_glasses"] .tile .t{font-size:20px}
 html[data-hatch-target="display_glasses"] .tile .s{display:none}
 html[data-hatch-target="display_glasses"] .navbtn{padding:8px 10px;min-height:48px}
 html[data-hatch-target="display_glasses"] #s-home h3{display:none}
+html[data-hatch-target="display_glasses"] .section-block{display:none}
+html[data-hatch-target="display_glasses"] .drugchips{display:none}
 html[data-hatch-target="display_glasses"] .navbtn .t{font-size:18px}
 html[data-hatch-target="display_glasses"] .navbtn .s{display:none}
 html[data-hatch-target="display_glasses"] h1{font-size:28px;margin:4px 0}
@@ -197,17 +232,55 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
 
   <div class="disclaimer"><strong>If someone is unresponsive, not breathing, seizing, or turning blue: call 911 first, then act.</strong> In California, Good Samaritan laws protect people who call for help in an overdose — you and the person overdosing are protected from drug-possession charges when you seek help.</div>
 
-  <h3>Everything else</h3>
-  <div class="navgrid">
-    <button class="navbtn" data-go="s-narcan"><span class="t">Using Narcan</span><span class="s">Say &ldquo;Using Narcan&rdquo; — step-by-step: nasal spray &amp; injectable naloxone</span></button>
-    <button class="navbtn" data-go="s-getnarcan"><span class="t">Get Narcan &amp; test strips free</span><span class="s">Say &ldquo;Get Narcan free&rdquo; — free by mail, free near you, fentanyl test strips</span></button>
-    <button class="navbtn" data-go="s-check"><span class="t">Check a mix</span><span class="s">Say &ldquo;Check a mix&rdquo; — do up to four substances go together?</span></button>
-    <button class="navbtn" data-go="s-stop"><span class="t">Stop a bad trip</span><span class="s">Say &ldquo;Stop a bad trip&rdquo; — calm a trip or come down</span></button>
-    <button class="navbtn" data-go="s-numbers"><span class="t">Numbers to call</span><span class="s">Say &ldquo;Numbers to call&rdquo; — 911, Poison Control, helplines</span></button>
-    <button class="navbtn" data-go="s-after"><span class="t">After it&rsquo;s over</span><span class="s">Say &ldquo;Aftercare&rdquo; — what to watch for, staying safer</span></button>
-    <button class="navbtn" data-go="s-install"><span class="t">Install this app</span><span class="s">Say &ldquo;Install this app&rdquo; — free, on your home screen like any other app</span></button>
+  <!-- MIX — its own section -->
+  <div class="section-block mix">
+    <p class="section-kicker" style="color:var(--amber)">Section 1 — Mixing</p>
+    <h3>Check a Mix</h3>
+    <p class="desc">Mixing is where most overdoses happen. Check up to 4 substances at once — every pair is rated, and the most dangerous pair sets the verdict.</p>
+    <button class="navbtn" data-go="s-check" style="background:#000;border-color:var(--amber);width:100%"><span class="t">🔀 Open the Mix Checker →</span><span class="s">Say &ldquo;Check a mix&rdquo; — TripSit-based ratings: Dangerous / Unsafe / Caution / Low Risk</span></button>
+    <p style="font-size:15px;color:var(--muted);margin:10px 0 0">In the checker you can also jump to each drug&rsquo;s full guide — effects, how it&rsquo;s taken, how long it lasts, and overdose signs.</p>
   </div>
-  <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;using Narcan,&rdquo; &ldquo;get Narcan free,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo; On glasses, each heading is the voice command that opens it.</p>
+
+  <!-- RESOURCES — its own section -->
+  <div class="section-block resources">
+    <p class="section-kicker" style="color:var(--blue)">Section 2 — Resources</p>
+    <h3>Help, Narcan &amp; Support</h3>
+    <p class="desc">Directions, free supplies, phone numbers, and what to do after. Not the mix checker — that&rsquo;s above.</p>
+    <div class="navgrid" style="margin-bottom:0">
+      <button class="navbtn" data-go="s-narcan"><span class="t">Using Narcan</span><span class="s">Step-by-step nasal spray &amp; injectable — tap any &ldquo;Give Narcan&rdquo; anywhere in this app to jump here</span></button>
+      <button class="navbtn" data-go="s-getnarcan"><span class="t">Get Narcan &amp; test strips free</span><span class="s">Free by mail, free near you, CalRx $19, how to read a strip</span></button>
+      <button class="navbtn" data-go="s-numbers"><span class="t">Numbers to call</span><span class="s">911, Poison Control, Never Use Alone, SAMHSA, 988</span></button>
+      <button class="navbtn" data-go="s-after"><span class="t">After it&rsquo;s over</span><span class="s">Re-sedation watch, when to go to ER, prevention kit</span></button>
+      <button class="navbtn" data-go="s-stop"><span class="t">Stop a bad trip</span><span class="s">Calm a trip or come down — psychedelics, stimulants, MDMA, alcohol, cannabis</span></button>
+      <button class="navbtn" data-go="s-install"><span class="t">Install this app</span><span class="s">Free, on your home screen, works offline</span></button>
+    </div>
+  </div>
+
+  <!-- DRUG GUIDE -->
+  <div class="section-block guide">
+    <p class="section-kicker" style="color:#2dd4bf">Knowledge — Know what you&rsquo;re taking</p>
+    <h3>Drug Guide: Effects, Use, Duration &amp; Overdose Signs</h3>
+    <p class="desc">For each drug: what it feels like, how people take it, how long it lasts, signs of overdose, and how to stay safer. Tap a drug to open its full card.</p>
+    <button class="navbtn" data-go="s-guide" style="background:#000;border-color:#2dd4bf;width:100%"><span class="t">📖 Open the Full Drug Guide →</span><span class="s">Say &ldquo;Drug guide&rdquo; — 14 drugs, each expandable</span></button>
+    <div class="drugchips" aria-label="Quick links to drug guide entries">
+      <button data-guide="guide-opioids">Opioids</button>
+      <button data-guide="guide-cocaine">Cocaine</button>
+      <button data-guide="guide-meth">Meth</button>
+      <button data-guide="guide-mdma">MDMA</button>
+      <button data-guide="guide-alcohol">Alcohol</button>
+      <button data-guide="guide-benzos">Benzos</button>
+      <button data-guide="guide-ghb">GHB</button>
+      <button data-guide="guide-lsd">LSD</button>
+      <button data-guide="guide-shrooms">Mushrooms</button>
+      <button data-guide="guide-dmt">DMT</button>
+      <button data-guide="guide-ketamine">Ketamine</button>
+      <button data-guide="guide-dxm">DXM</button>
+      <button data-guide="guide-cannabis">Cannabis</button>
+      <button data-guide="guide-nitrous">Nitrous</button>
+    </div>
+  </div>
+
+  <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;using Narcan,&rdquo; &ldquo;get Narcan free,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;drug guide,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo;</p>
 </section>
 
 <!-- ============ OPIOID ============ -->
@@ -226,15 +299,19 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   <div class="steps"><h3>What to do</h3>
     <ol>
       <li><strong>Call 911.</strong> Say someone is unresponsive and not breathing well.</li>
-      <li><strong>Give naloxone (Narcan).</strong> Peel the package, spray once into one nostril. It is safe — it cannot harm someone who isn&rsquo;t on opioids.</li>
+      <li><strong>Give naloxone — <button class="textlink" data-go="s-narcan">tap for Narcan directions →</button></strong> Peel the package, spray once into one nostril. It is safe — it cannot harm someone who isn&rsquo;t on opioids.</li>
       <li><strong>Rescue breathing:</strong> tilt head back, lift chin, pinch nose. One breath every 5 seconds — just enough to make the chest rise.</li>
-      <li><strong>No response in 2–3 minutes? Give a second dose</strong> in the other nostril. Fentanyl often needs multiple doses — keep giving every 2–3 minutes.</li>
+      <li><strong>No response in 2–3 minutes? <button class="textlink" data-go="s-narcan">Give a second dose of Narcan →</button></strong> in the other nostril. Fentanyl often needs multiple doses — keep giving every 2–3 minutes.</li>
       <li>If they start breathing on their own but stay groggy, <strong>roll them onto their side</strong> (recovery position) so they can&rsquo;t choke.</li>
       <li><strong>Stay until help arrives.</strong> Naloxone wears off in 30–90 minutes and the overdose can come back.</li>
     </ol>
+    <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps (tap to expand)</summary>
+      <ol><li>Peel package, hold spray with thumb on plunger.</li><li>Tilt head back, support neck.</li><li>Nozzle in one nostril until fingers touch nose.</li><li>Press plunger firmly — one full dose.</li><li>No response in 2–3 min? New spray, other nostril. Repeat every 2–3 min.</li></ol>
+      <div class="narcan-cta"><button data-go="s-narcan">Full directions — nasal + injectable</button><button class="secondary" data-go="s-getnarcan">Get Narcan free</button></div>
+    </details>
   </div>
   <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
-  <div class="note"><strong>Full Narcan directions:</strong> the step-by-step for the nasal spray — and for the vial-and-syringe kits programs hand out — is on its own screen. <button class="voicebtn" data-go="s-narcan" style="min-height:44px">Using Narcan</button></div>
+  <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-opioids">Opioids — effects, how they&rsquo;re taken, how long they last &amp; overdose signs →</button></div>
   <div class="note"><strong>No naloxone?</strong> Rescue breathing alone can keep someone alive until medics arrive. Don&rsquo;t leave them to &ldquo;sleep it off.&rdquo; Cold showers, slapping, and injecting other drugs do not work and waste time. To get some free before you need it: <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></div>
 </section>
 
@@ -263,7 +340,12 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
     </ol>
   </div>
   <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <details class="narcan-inline"><summary>💉 Could opioids also be involved? Give Narcan — tap for directions</summary>
+    <p style="font-size:17px">Stimulants are often cut with fentanyl. If the person is unresponsive or breathing slowly, <button class="textlink" data-go="s-narcan">give Narcan →</button> — it won&rsquo;t harm them if no opioid is present.</p>
+    <div class="narcan-cta"><button data-go="s-narcan">How to give Narcan</button></div>
+  </details>
   <div class="note">Benzodiazepines are what medical professionals use for severe stimulant agitation — that&rsquo;s a reason to get to emergency care, not to self-medicate. When in doubt, call Poison Control: <a href="tel:18002221222">1-800-222-1222</a>.</div>
+  <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-cocaine">Cocaine →</button> <button class="textlink" data-guide="guide-meth">Meth →</button> <button class="textlink" data-guide="guide-mdma">MDMA — effects, duration &amp; overdose signs →</button></div>
 </section>
 
 <!-- ============ SEDATIVE ============ -->
@@ -286,11 +368,16 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
       <li><strong>Call 911</strong> if they can&rsquo;t be woken or breathing is slow/irregular.</li>
       <li><strong>Roll them onto their side</strong> (recovery position) — this keeps vomit out of the airway.</li>
       <li><strong>Stay with them and keep checking breathing.</strong> If breathing stops, start rescue breathing / CPR.</li>
-      <li><strong>Give naloxone too if opioids might be involved</strong> — mixed overdoses are common and naloxone is safe to give.</li>
+      <li><strong><button class="textlink" data-go="s-narcan">Give naloxone (Narcan) too if opioids might be involved →</button></strong> — mixed overdoses are common and naloxone is safe to give.</li>
       <li>Keep them warm with a blanket. Nothing by mouth if they&rsquo;re drowsy.</li>
     </ol>
+    <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps (tap to expand)</summary>
+      <ol><li>Peel package, thumb on plunger.</li><li>Tilt head back, nozzle in one nostril.</li><li>Press firmly — one dose. Repeat in other nostril every 2–3 min if no response.</li></ol>
+      <div class="narcan-cta"><button data-go="s-narcan">Full Narcan directions</button><button class="secondary" data-go="s-getnarcan">Get Narcan free</button></div>
+    </details>
   </div>
   <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-alcohol">Alcohol →</button> <button class="textlink" data-guide="guide-benzos">Benzos →</button> <button class="textlink" data-guide="guide-ghb">GHB — effects, duration &amp; overdose signs →</button></div>
   <div class="warnbox">There is no home &ldquo;wake-up&rdquo; drug for alcohol, benzos, or GHB. Coffee, cold showers, and walking it off do not prevent alcohol poisoning. Flumazenil (the benzo reversal drug) is hospital-only — it can cause seizures in dependent users.</div>
 </section>
 
@@ -311,6 +398,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   </div>
   <div class="warnbox">Call 911 immediately for serotonin syndrome signs: very high temperature, muscle rigidity or twitching/clonus, severe confusion — especially if they also take SSRIs, MAOIs, tramadol, or DXM.</div>
   <div class="note"><strong>Medications:</strong> benzodiazepines are what medics use to soften or end a trip; antipsychotics like quetiapine (Seroquel) are sometimes used by experienced sitters. That is information, not a dosing guide — when in doubt, call Poison Control <a href="tel:18002221222">1-800-222-1222</a> or 911. More in <button class="voicebtn" data-go="s-stop" style="min-height:44px">Stop a bad trip</button></div>
+  <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-lsd">LSD →</button> <button class="textlink" data-guide="guide-shrooms">Mushrooms →</button> <button class="textlink" data-guide="guide-dmt">DMT — effects, duration &amp; overdose signs →</button> &nbsp;•&nbsp; If they become unresponsive with slow breathing, <button class="textlink" data-go="s-narcan">give Narcan →</button></div>
 </section>
 
 <!-- ============ DISSOCIATIVE ============ -->
@@ -334,9 +422,12 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
       <li>Quiet, dim, safe space; one calm person nearby; protect from falls.</li>
       <li>Cool them if hot: fanning, cool water, ice to neck/armpits/groin.</li>
       <li>Stay until they&rsquo;re clearly back — ketamine usually clears in 30–90 minutes.</li>
+      <li>If breathing is slow or they won&rsquo;t wake and opioids could be in the mix, <button class="textlink" data-go="s-narcan">give Narcan →</button> — safe even if it isn&rsquo;t an opioid.</li>
     </ol>
+    <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps (tap to expand)</summary><ol><li>Thumb on plunger, tilt head back.</li><li>Nozzle in nostril, press firmly.</li><li>Repeat every 2–3 min if no response.</li></ol><div class="narcan-cta"><button data-go="s-narcan">Full Narcan directions</button></div></details>
   </div>
   <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-ketamine">Ketamine →</button> <button class="textlink" data-guide="guide-dxm">DXM — effects, duration &amp; overdose signs →</button></div>
 </section>
 
 <!-- ============ UNKNOWN ============ -->
@@ -349,11 +440,15 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
       <li><strong>Try to wake them:</strong> shout, shake shoulders, hard sternum rub.</li>
       <li><strong>No response? Call 911.</strong> Tell the dispatcher what you see, not what you guess.</li>
       <li><strong>Check breathing.</strong> Not breathing or only gasping? Start rescue breathing / CPR.</li>
-      <li><strong>Give naloxone</strong> if you have it — opioid involvement is common even when the drug was sold as something else, and naloxone is safe either way.</li>
+      <li><strong><button class="textlink" data-go="s-narcan">Give naloxone (Narcan) — tap for directions →</button></strong> if you have it — opioid involvement is common even when the drug was sold as something else, and naloxone is safe either way.</li>
       <li><strong>Breathing but unconscious?</strong> Recovery position, on their side.</li>
       <li><strong>Hot and rigid or seizing?</strong> Cool them, clear the area, tell 911.</li>
       <li>Save any packaging, pills, or powder to show medics — it helps them treat.</li>
     </ol>
+    <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps (tap to expand)</summary>
+      <ol><li>Peel package, thumb on plunger, tilt head back.</li><li>Nozzle in one nostril, press firmly.</li><li>No response in 2–3 min? Second spray, other nostril. Keep repeating.</li><li>Start rescue breathing / CPR if not breathing.</li></ol>
+      <div class="narcan-cta"><button data-go="s-narcan">Full directions — nasal + injectable</button><button class="secondary" data-go="s-getnarcan">Get Narcan &amp; test strips free</button></div>
+    </details>
   </div>
   <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
   <div class="note">Not sure it&rsquo;s an emergency? Call Poison Control free, 24/7: <a href="tel:18002221222"><strong>1-800-222-1222</strong></a> — they advise on any drug or mix, no judgement.</div>
@@ -379,6 +474,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
     <div style="background:var(--green-bg);border-color:var(--green);color:var(--green);border-radius:12px;padding:12px 14px;border:2px solid">LOW RISK — little added risk beyond each drug alone (each drug still has its own risks). Includes TripSit&rsquo;s Low Risk &amp; Decrease, where one drug dulls the other.</div>
   </div>
   <p style="color:var(--muted);font-size:16px">Street drugs are often cut with fentanyl or other substances — a &ldquo;low risk&rdquo; verdict never covers what&rsquo;s actually in an untested supply. Test strips and a sober sitter still matter. Combination data cross-checked against TripSit (tripsit.me) and Erowid; also DanceSafe. TripSit&rsquo;s chart is a quick overview only — always do more individual research before making a decision.</p>
+  <div class="note"><strong>Want the full picture for each drug?</strong> Effects, how it&rsquo;s taken, how long it lasts, and overdose signs are in the Drug Guide. <button class="voicebtn" data-go="s-guide" style="min-height:44px">Open Drug Guide</button><br><span style="font-size:16px">If any pair involves opioids and someone is unresponsive: <button class="textlink" data-go="s-narcan">Give Narcan — directions →</button></span></div>
 </section>
 
 <!-- ============ STOP A TRIP ============ -->
@@ -443,7 +539,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   </ul>
   <h3>Prevention kit</h3>
   <ul class="big">
-    <li><strong>Carry naloxone.</strong> Free by mail, free near you, and sold over the counter without a prescription; two doses minimum. <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></li>
+    <li><strong>Carry naloxone — <button class="textlink" data-go="s-narcan">learn how to give Narcan →</button></strong> Free by mail, free near you, and sold over the counter without a prescription; two doses minimum. <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></li>
     <li><strong>Fentanyl test strips:</strong> test a small dissolved sample before use — fentanyl shows up in cocaine, pills, and powder sold as something else. Xylazine (&ldquo;tranq&rdquo;) strips exist too; xylazine wounds need medical care.</li>
     <li><strong>Never use alone</strong> — or call Never Use Alone <a href="tel:18776961996">1-877-696-1996</a> so someone can dispatch help.</li>
     <li>Use with a sober person present, start low with a new supply, and don&rsquo;t mix depressants.</li>
@@ -528,6 +624,131 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   <div class="note"><strong>Have Narcan but not sure how to use it?</strong> The step-by-step is one tap away. <button class="voicebtn" data-go="s-narcan" style="min-height:44px">Using Narcan</button></div>
 </section>
 
+<!-- ============ DRUG GUIDE ============ -->
+<section class="screen" id="s-guide" tabindex="-1">
+  <button class="backbtn" data-go="s-home">Back</button>
+  <p class="say">&ldquo;Drug guide&rdquo;</p>
+  <h2>Drug Guide</h2>
+  <p class="lede">Effects, how it&rsquo;s taken, how long it lasts, overdose signs, and safer use — for each drug. Tap any drug to expand it. In an emergency, use the red tiles on the home screen first.</p>
+  <div class="note"><strong>About Narcan:</strong> Anytime a guide says &ldquo;give Narcan,&rdquo; it links to directions. <button class="textlink" data-go="s-narcan">Open Narcan directions →</button> &nbsp;•&nbsp; <button class="textlink" data-go="s-getnarcan">Get Narcan free →</button> &nbsp;•&nbsp; <button class="textlink" data-go="s-check">Check a mix →</button></div>
+
+  <details class="drug" id="guide-opioids"><summary><span class="dname">Opioids — Heroin, Fentanyl, Oxycodone, Morphine</span><span class="dmeta">Depressant • 30 min – 6 hrs depending on drug &amp; route • Overdose reversed by Narcan</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Smoked/injected: seconds–minutes • Snorted: 5–15 min • Swallowed: 20–45 min</span></div><div class="fact"><b>Duration</b><span>Heroin 4–5 hrs • Oxycodone 4–6 hrs • Fentanyl 30–90 min • Methadone 24+ hrs</span></div></div>
+    <h4>Effects</h4><ul><li>Euphoria, warmth, relaxation, pain relief, drowsiness (&ldquo;nodding&rdquo;), itching, nausea, constipation, slowed breathing.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Smoked / vaporised, snorted, injected (IV/IM), swallowed as pills, skin patches (fentanyl). Injecting carries the highest overdose and infection risk.</li></ul>
+    <div class="odbox"><b>Signs of overdose — act fast:</b> Unresponsive, slow/shallow/stopped breathing, gurgling, pinpoint pupils, blue/grey lips, pale clammy skin.<br><button class="textlink" data-go="s-opioid">Open opioid protocol →</button> • <button class="textlink" data-go="s-narcan">Give Narcan — directions →</button></div>
+    <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps</summary><ol><li>Thumb on plunger, tilt head back.</li><li>Nozzle in one nostril, press firmly.</li><li>Repeat every 2–3 min, alternating nostrils.</li></ol><div class="narcan-cta"><button data-go="s-narcan">Full directions</button></div></details>
+    <h4>Harm reduction</h4><ul><li>Test supply with fentanyl strips — assume pills/powder may contain fentanyl.</li><li>Start low, especially after a break (tolerance drops fast).</li><li>Don&rsquo;t mix with alcohol, benzos, or GHB. Don&rsquo;t use alone — or call Never Use Alone.</li><li>Carry 2+ doses of Narcan.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-cocaine"><summary><span class="dname">Cocaine (incl. crack)</span><span class="dmeta">Stimulant • 15–90 min • Heart &amp; overheating risk</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Smoked: seconds • Injected: seconds • Snorted: 3–5 min • Swallowed: 20–30 min</span></div><div class="fact"><b>Duration</b><span>Smoked 5–15 min • Snorted 30–90 min • Frequent redosing is common</span></div></div>
+    <h4>Effects</h4><ul><li>Euphoria, energy, confidence, talkativeness, alertness, reduced appetite, dilated pupils, fast heart.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Snorted (powder), smoked as crack, injected, rubbed on gums, swallowed.</li></ul>
+    <div class="odbox"><b>Signs of overdose / toxicity:</b> Chest pain, very high temperature, seizure, severe agitation/paranoia, racing heart, trouble breathing.<br><button class="textlink" data-go="s-stim">Open stimulant protocol →</button> • If unresponsive with slow breathing, <button class="textlink" data-go="s-narcan">give Narcan →</button> (fentanyl contamination is common).</div>
+    <h4>Harm reduction</h4><ul><li>Test for fentanyl. Avoid alcohol (creates cocaethylene, harder on heart/liver). Take breaks, cool down, sip water.</li><li>Don&rsquo;t share straws/pipes. Set a limit before starting — redose urge is strong as it wears off.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-meth"><summary><span class="dname">Methamphetamine &amp; Amphetamines</span><span class="dmeta">Stimulant • 8–24 hrs • Long duration, sleep loss</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Smoked/injected: seconds–minutes • Snorted: 3–5 min • Swallowed: 20–40 min</span></div><div class="fact"><b>Duration</b><span>Meth 8–12 hrs (effects), up to 24 hrs in body • Amphetamine 4–6 hrs</span></div></div>
+    <h4>Effects</h4><ul><li>Intense energy, euphoria, focus, confidence, suppressed appetite/sleep, jaw clenching, repetitive tasks. High doses / binges: paranoia, psychosis.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Smoked, snorted, injected, swallowed, hot-railed.</li></ul>
+    <div class="odbox"><b>Signs of overdose:</b> Overheating, chest pain, seizure, stroke signs, severe agitation/psychosis, racing heart.<br><button class="textlink" data-go="s-stim">Open stimulant protocol →</button></div>
+    <h4>Harm reduction</h4><ul><li>Eat, hydrate, and plan sleep — multi-day binges drive psychosis. Cool, quiet breaks. Test for fentanyl and carry <button class="textlink" data-go="s-narcan">Narcan →</button>.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-mdma"><summary><span class="dname">MDMA / Ecstasy / Molly</span><span class="dmeta">Stimulant + empathogen • 3–6 hrs • Overheating &amp; serotonin risk</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>30–60 min swallowed (faster on empty stomach)</span></div><div class="fact"><b>Duration</b><span>Peak 2–3 hrs • Total 3–6 hrs • Comedown / after-effects 1–3 days for some</span></div></div>
+    <h4>Effects</h4><ul><li>Euphoria, empathy, closeness, sensory enhancement, energy, jaw clenching, dilated pupils, raised temperature.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Swallowed as pill/capsule/crystal, snorted (harsher, shorter), rarely other routes.</li></ul>
+    <div class="odbox"><b>Signs of overdose:</b> Temperature over 103°F, rigidity/twitching (serotonin syndrome), seizure, confusion, chest pain, collapse.<br><button class="textlink" data-go="s-stim">Open stimulant protocol →</button></div>
+    <h4>Harm reduction</h4><ul><li>Test it — pills/powder are often other drugs. Sip ~500ml water/hour max, take cool breaks, don&rsquo;t redose repeatedly. Avoid mixing with MAOIs, tramadol, DXM, SSRIs without research — check the <button class="textlink" data-go="s-check">mix checker →</button>.</li><li>Space rolls by weeks, plan rest/food after.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-alcohol"><summary><span class="dname">Alcohol</span><span class="dmeta">Depressant • Hours, dose-dependent • Poisoning can be fatal</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>10–30 min, faster on empty stomach</span></div><div class="fact"><b>Duration</b><span>Body clears ~1 standard drink/hour — no way to speed it up</span></div></div>
+    <h4>Effects</h4><ul><li>Relaxation, lowered inhibition, impaired judgement/coordination, slurred speech; higher doses: vomiting, blackouts, slowed breathing.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Drunk (beer, wine, spirits). Strength varies widely — check % and pour size.</li></ul>
+    <div class="odbox"><b>Signs of poisoning:</b> Can&rsquo;t be woken, slow/irregular breathing, vomiting while unconscious, seizures, pale/bluish clammy skin.<br><button class="textlink" data-go="s-sedative">Open alcohol &amp; sedatives protocol →</button> • If opioids may also be involved, <button class="textlink" data-go="s-narcan">give Narcan →</button></div>
+    <h4>Harm reduction</h4><ul><li>Pace, alternate with water/food, know your pour, don&rsquo;t mix with opioids/benzos/GHB. Never leave a very drunk person alone to &ldquo;sleep it off&rdquo; — recovery position.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-benzos"><summary><span class="dname">Benzodiazepines — Xanax, Valium, Klonopin</span><span class="dmeta">Depressant • 4–12+ hrs • Dangerous with opioids/alcohol</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>15–60 min swallowed</span></div><div class="fact"><b>Duration</b><span>Xanax 4–6 hrs • Valium 8–12+ hrs (long half-life) • Varies by drug</span></div></div>
+    <h4>Effects</h4><ul><li>Calm, reduced anxiety, muscle relaxation, sleepiness, memory gaps, slurred speech, poor coordination.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Swallowed as pills (most common), sometimes snorted (less effective, more harm).</li></ul>
+    <div class="odbox"><b>Signs of overdose:</b> Extreme sleepiness, can&rsquo;t be woken, slow/shallow breathing — especially with opioids/alcohol.<br><button class="textlink" data-go="s-sedative">Open sedatives protocol →</button> • <button class="textlink" data-go="s-narcan">Give Narcan if opioids might be involved →</button></div>
+    <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps</summary><ol><li>Thumb on plunger, tilt head back, nozzle in nostril, press firmly.</li><li>Repeat every 2–3 min if no response.</li></ol><div class="narcan-cta"><button data-go="s-narcan">Full directions</button></div></details>
+    <h4>Harm reduction</h4><ul><li>Pressed counterfeit pills often contain fentanyl — test, start low. Never mix with opioids/alcohol. Don&rsquo;t stop daily benzo use suddenly — withdrawal can cause seizures; taper with medical help.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-ghb"><summary><span class="dname">GHB / GBL</span><span class="dmeta">Depressant • 3–6 hrs • Very steep dose curve</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>15–30 min</span></div><div class="fact"><b>Duration</b><span>3–6 hrs • Small extra amounts can cause sudden unconsciousness</span></div></div>
+    <h4>Effects</h4><ul><li>Euphoria, relaxation, sociability, lowered inhibition; slightly more: dizziness, nausea, deep sleep.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Swallowed as liquid (measured in mL) or powder dissolved in drink. Never from an unlabelled bottle.</li></ul>
+    <div class="odbox"><b>Signs of overdose:</b> Sudden deep sleep they can&rsquo;t be roused from, slow breathing, vomiting, seizures.<br><button class="textlink" data-go="s-sedative">Open sedatives protocol →</button></div>
+    <h4>Harm reduction</h4><ul><li>Measure precisely, write down dose + time, wait 2 hrs before any redose. Never mix with alcohol/benzos/opioids/ketamine. Never drink from someone else&rsquo;s bottle.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-lsd"><summary><span class="dname">LSD (Acid)</span><span class="dmeta">Psychedelic • 8–12 hrs</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>30–90 min</span></div><div class="fact"><b>Duration</b><span>Peak 2–4 hrs • Total 8–12 hrs • Afterglow next day for some</span></div></div>
+    <h4>Effects</h4><ul><li>Visual patterns, altered thought/time, euphoria or anxiety, introspection, dilated pupils, restlessness.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Swallowed / held under tongue as blotter, liquid, or gel tab.</li></ul>
+    <div class="odbox"><b>When to get help:</b> Physical overdose is rare, but panic, dangerous behaviour, overheating, rigidity/fever (serotonin syndrome — especially with MAOIs/tramadol/DXM), or injury needs 911.<br><button class="textlink" data-go="s-psych">Open psychedelic help →</button> • <button class="textlink" data-go="s-stop">Stop a bad trip →</button></div>
+    <h4>Harm reduction</h4><ul><li>Set &amp; setting, sober sitter, test with reagent if possible (watch for NBOMe sold as LSD — bitter/metallic, numbing). Don&rsquo;t mix casually — check the <button class="textlink" data-go="s-check">mix checker →</button>.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-shrooms"><summary><span class="dname">Psilocybin Mushrooms</span><span class="dmeta">Psychedelic • 4–6 hrs</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>20–40 min eaten • Faster as tea</span></div><div class="fact"><b>Duration</b><span>Peak 1–2 hrs • Total 4–6 hrs</span></div></div>
+    <h4>Effects</h4><ul><li>Visual distortion, giggling, euphoria, introspection, nausea early on, altered time/body sense.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Eaten dried/fresh, brewed as tea, capsules of ground mushroom, lemon tek (faster/stronger).</li></ul>
+    <div class="odbox"><b>When to get help:</b> Severe panic, dangerous behaviour, vomiting that won&rsquo;t stop, or if a toxic lookalike mushroom may have been eaten (delayed stomach illness + liver symptoms = ER).<br><button class="textlink" data-go="s-psych">Open psychedelic help →</button></div>
+    <h4>Harm reduction</h4><ul><li>Correct ID is critical for wild mushrooms. Start low — potency varies. Sober sitter, safe space, don&rsquo;t mix with MAOIs without expert knowledge.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-dmt"><summary><span class="dname">DMT &amp; 5-MeO-DMT</span><span class="dmeta">Psychedelic • Smoked 5–20 min • Oral (ayahuasca) 4–6 hrs</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Smoked: seconds • Oral with MAOI: 30–60 min</span></div><div class="fact"><b>Duration</b><span>Smoked DMT 5–20 min • 5-MeO-DMT 15–45 min • Ayahuasca 4–6 hrs</span></div></div>
+    <h4>Effects</h4><ul><li>Rapid, immersive visionary state, ego dissolution, intense emotion; 5-MeO is often described as whiteout / total surrender with little visual content.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Vaporised/smoked (DMT, 5-MeO), drunk as ayahuasca (DMT + MAOI plants), snorted in some traditional preparations.</li></ul>
+    <div class="odbox"><b>When to get help:</b> Injury/fall during loss of control, prolonged distress, high fever/rigidity with MAOIs or serotonergic meds.<br><button class="textlink" data-go="s-psych">Open psychedelic help →</button></div>
+    <h4>Harm reduction</h4><ul><li>Always a sober sitter, lying/sitting down, clear space. Never combine 5-MeO-DMT with MAOIs — documented near-fatalities. Screen medications (SSRIs/MAOIs) before ayahuasca.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-ketamine"><summary><span class="dname">Ketamine</span><span class="dmeta">Dissociative • 45–90 min</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Snorted 5–15 min • Injected minutes • Swallowed 20–30 min</span></div><div class="fact"><b>Duration</b><span>45–90 min main effects • After-effects 2–4 hrs</span></div></div>
+    <h4>Effects</h4><ul><li>Detachment from body/environment, dreamlike state, analgesia, impaired movement/speech; high dose: &ldquo;K-hole&rdquo; — immobile, unresponsive-feeling.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Snorted (most common), injected, swallowed, gummed.</li></ul>
+    <div class="odbox"><b>Signs of overdose:</b> Unresponsive, slow/shallow breathing, vomiting while unconscious, injury while detached.<br><button class="textlink" data-go="s-dissoc">Open dissociatives protocol →</button> • If opioid co-use is possible, <button class="textlink" data-go="s-narcan">give Narcan →</button></div>
+    <h4>Harm reduction</h4><ul><li>Safe, soft space, sitter, recovery position if out cold. Don&rsquo;t mix with alcohol/GHB/opioids. Frequent use harms bladder — stop if urinary symptoms appear and seek care.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-dxm"><summary><span class="dname">DXM (Dextromethorphan)</span><span class="dmeta">Dissociative • 6–8 hrs, dose-dependent plateaus</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>30–60 min</span></div><div class="fact"><b>Duration</b><span>6–8 hrs • Higher plateaus longer and more impairing</span></div></div>
+    <h4>Effects</h4><ul><li>Low doses: mild stimulation/euphoria. Higher: dissociation, robot-like movement, slurred speech, nausea, confusion.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Swallowed as cough syrup, gels, or pure powder. Products often contain other actives (acetaminophen, guaifenesin, antihistamines) that are harmful at high doses.</li></ul>
+    <div class="odbox"><b>Signs of overdose / serotonin syndrome:</b> Very hot, rigid/twitching, racing heart, severe confusion, seizure — especially with SSRIs, MAOIs, tramadol, MDMA.<br><button class="textlink" data-go="s-dissoc">Open dissociatives protocol →</button></div>
+    <h4>Harm reduction</h4><ul><li>Only use products where DXM is the sole active ingredient. Never combine with SSRIs/MAOIs. Check the <button class="textlink" data-go="s-check">mix checker →</button> before any combo.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-cannabis"><summary><span class="dname">Cannabis (incl. edibles &amp; concentrates)</span><span class="dmeta">• Smoked 2–3 hrs • Edibles 6–8+ hrs</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Smoked: minutes • Edibles: 30–120 min (peak much later)</span></div><div class="fact"><b>Duration</b><span>Smoked 2–3 hrs • Edibles 6–8+ hrs, stronger body effects</span></div></div>
+    <h4>Effects</h4><ul><li>Relaxation, euphoria, altered time/senses, increased appetite; high doses: anxiety, paranoia, racing heart, nausea (&ldquo;greening out&rdquo;).</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Smoked, vaporised, edibles/drinks, concentrates/dabs (much higher THC), tinctures.</li></ul>
+    <div class="odbox"><b>When to get help:</b> Vomiting that won&rsquo;t stop, chest pain, severe panic, or a child who ate an edible (ER / Poison Control).<br>Synthetic cannabinoids (&ldquo;spice/K2&rdquo;) are a different, far more dangerous drug — seizures and psychosis are more common.</div>
+    <h4>Harm reduction</h4><ul><li>With edibles: start 2.5–5 mg THC, wait 2 full hours before more. Don&rsquo;t drive. If too high: quiet room, water, snack, time — see <button class="textlink" data-go="s-stop">Stop a bad trip →</button>.</li></ul>
+  </details>
+
+  <details class="drug" id="guide-nitrous"><summary><span class="dname">Nitrous Oxide</span><span class="dmeta">Dissociative / inhalant • 1–5 min per inhalation</span></summary>
+    <div class="factgrid"><div class="fact"><b>Onset</b><span>Seconds</span></div><div class="fact"><b>Duration</b><span>1–5 min per hit • Repeated use extends session, not safety</span></div></div>
+    <h4>Effects</h4><ul><li>Brief euphoria, giggling, dissociation, sound distortion, light-headedness.</li></ul>
+    <h4>Methods of consumption</h4><ul><li>Inhaled from a balloon filled from a charger/canister or tank. Never directly from a pressurised canister (frostbite, lung injury).</li></ul>
+    <div class="odbox"><b>Signs of harm:</b> Passing out/falls, frostbite to lips/airway, oxygen deprivation if inhaled continuously without air. Long-term heavy use: B12 deficiency — tingling, numbness, walking difficulty (needs medical care).</div>
+    <h4>Harm reduction</h4><ul><li>Always sit down, take breaths of air between hits, never use a mask/bag over the face, never use alone standing up. Stop and seek care for persistent tingling/numbness.</li></ul>
+  </details>
+
+  <div class="note" style="margin-top:18px"><strong>Mixing?</strong> A drug that&rsquo;s low-risk alone can be dangerous in a mix. <button class="textlink" data-go="s-check">Check your mix →</button> &nbsp;•&nbsp; <strong>Emergency?</strong> Go back to the home tiles for step-by-step protocols.</div>
+</section>
+
 <!-- ============ INSTALL ============ -->
 <section class="screen" id="s-install" tabindex="-1">
   <button class="backbtn" data-go="s-home">Back</button>
@@ -563,13 +784,21 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
 </footer>
 
 <script>
-var SCREENS=['s-home','s-opioid','s-stim','s-sedative','s-psych','s-dissoc','s-unknown','s-check','s-stop','s-numbers','s-after','s-narcan','s-getnarcan','s-install'];
+var SCREENS=['s-home','s-opioid','s-stim','s-sedative','s-psych','s-dissoc','s-unknown','s-check','s-stop','s-numbers','s-after','s-narcan','s-getnarcan','s-guide','s-install'];
 function go(id){
   SCREENS.forEach(function(s){document.getElementById(s).classList.toggle('active',s===id);});
   var el=document.getElementById(id); window.scrollTo(0,0); el.focus({preventScroll:true});
   try{history.pushState({screen:id},'');}catch(e){}
 }
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});
+function openGuide(id){
+  go('s-guide');
+  setTimeout(function(){
+    var el=document.getElementById(id);
+    if(el){ el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); var s=el.querySelector('summary'); if(s) s.focus(); }
+  },60);
+}
+document.querySelectorAll('[data-guide]').forEach(function(b){b.addEventListener('click',function(){openGuide(b.getAttribute('data-guide'));});});
 if(document.documentElement.dataset.hatchTarget==='display_glasses'){var firstTile=document.querySelector('#s-home .tile'); if(firstTile){firstTile.focus();}}
 window.addEventListener('popstate',function(e){ if(e.state&&e.state.screen) go(e.state.screen); else go('s-home'); });
 
@@ -834,7 +1063,7 @@ document.getElementById('checkBtn').addEventListener('click',function(){
 });
 
 /* ---------- Voice navigation ---------- */
-var VOICE_MAP=[['install','s-install'],['using narcan','s-narcan'],['get narcan','s-getnarcan'],['free narcan','s-getnarcan'],['test strip','s-getnarcan'],['opioid','s-opioid'],['fentanyl','s-opioid'],['narcan','s-narcan'],['naloxone','s-narcan'],['stimulant','s-stim'],['cocaine','s-stim'],['meth','s-stim'],['mdma','s-stim'],['overheat','s-stim'],['alcohol','s-sedative'],['sedative','s-sedative'],['benzo','s-sedative'],['ghb','s-sedative'],['psychedelic','s-psych'],['bad trip','s-stop'],['stop a','s-stop'],['come down','s-stop'],['dissociat','s-dissoc'],['ketamine','s-dissoc'],['dxm','s-dissoc'],['don\'t know','s-unknown'],['dont know','s-unknown'],['not sure','s-unknown'],['check','s-check'],['mix','s-check'],['combin','s-check'],['number','s-numbers'],['call','s-numbers'],['poison','s-numbers'],['after','s-after'],['home','s-home']];
+var VOICE_MAP=[['install','s-install'],['using narcan','s-narcan'],['get narcan','s-getnarcan'],['free narcan','s-getnarcan'],['test strip','s-getnarcan'],['drug guide','s-guide'],['guide','s-guide'],['effects','s-guide'],['how long','s-guide'],['opioid','s-opioid'],['fentanyl','s-opioid'],['narcan','s-narcan'],['naloxone','s-narcan'],['stimulant','s-stim'],['cocaine','s-stim'],['meth','s-stim'],['mdma','s-stim'],['overheat','s-stim'],['alcohol','s-sedative'],['sedative','s-sedative'],['benzo','s-sedative'],['ghb','s-sedative'],['psychedelic','s-psych'],['bad trip','s-stop'],['stop a','s-stop'],['come down','s-stop'],['dissociat','s-dissoc'],['ketamine','s-dissoc'],['dxm','s-dissoc'],['don\'t know','s-unknown'],['dont know','s-unknown'],['not sure','s-unknown'],['check','s-check'],['mix','s-check'],['combin','s-check'],['number','s-numbers'],['call','s-numbers'],['poison','s-numbers'],['after','s-after'],['home','s-home']];
 var vBtn=document.getElementById('voiceBtn');
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){vBtn.textContent='🎙 Voice n/a';}
