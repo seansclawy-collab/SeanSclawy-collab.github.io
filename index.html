@@ -56,6 +56,16 @@ a{color:var(--blue)}
 .topbar .brand small{display:block;color:var(--muted);font-weight:600;font-size:13px}
 .voicebtn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
 .topbar .top-actions{display:flex;gap:8px;align-items:center;justify-self:center}
+.top-left{display:flex;align-items:center;gap:10px;min-width:0}
+.menubtn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;min-width:52px}
+.menubtn svg{display:block}
+.menu-panel{position:absolute;top:100%;left:0;width:min(320px,calc(100vw - 12px));max-height:calc(100dvh - 96px);overflow-y:auto;background:var(--panel);border:2px solid var(--line);border-top:none;border-radius:0 0 var(--radius) 0;padding:8px 0 12px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.menu-panel.open{display:block}
+.menu-group{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--dim);margin:16px 16px 4px}
+.menu-group:first-of-type{margin-top:8px}
+.menu-item{display:block;width:100%;text-align:left;background:none;border:none;color:#fff;font-size:19px;font-weight:700;padding:12px 16px;cursor:pointer;font-family:inherit;min-height:52px}
+.menu-item:hover{background:var(--panel2)}
+@media(max-width:360px){.top-left{gap:6px}.menubtn{padding:10px 10px;min-width:48px}}
 @media(max-width:360px){.voicebtn{padding:10px 12px;font-size:15px}.langbtn{padding:10px 10px;font-size:14px}.topbar{padding:10px 10px;gap:8px}.topbar .top-actions{gap:6px}}
 
 main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
@@ -250,6 +260,9 @@ html[data-hatch-target="display_glasses"] .hero-unknown .t{font-size:19px}
 html[data-hatch-target="display_glasses"] .hero-unknown .s{display:none}
 html[data-hatch-target="display_glasses"] .qr-card{display:none}
 html[data-hatch-target="display_glasses"] .langbtn{padding:8px 10px;font-size:14px}
+html[data-hatch-target="display_glasses"] .menubtn{padding:8px 10px;min-width:48px;min-height:48px}
+html[data-hatch-target="display_glasses"] .menu-panel{width:min(300px,calc(100vw - 12px));max-height:calc(100dvh - 70px)}
+html[data-hatch-target="display_glasses"] .menu-item{padding:8px 14px;min-height:48px;font-size:18px}
 html[data-hatch-target="display_glasses"] .redose-timer .rt-time{font-size:40px}
 html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px}
 
@@ -303,7 +316,33 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
 <body>
 
 <div class="topbar">
-  <div class="brand">Harm Reduction<small>Overdose help — fast</small></div>
+  <div class="top-left">
+    <button class="menubtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="brand">Harm Reduction<small>Overdose help — fast</small></div>
+  </div>
+  <nav class="menu-panel" id="menuPanel" aria-label="Sections">
+    <button class="menu-item" type="button" data-go="s-home">Home</button>
+    <p class="menu-group">Emergency</p>
+    <button class="menu-item" type="button" data-go="s-opioid">Opioids</button>
+    <button class="menu-item" type="button" data-go="s-stim">Stimulants</button>
+    <button class="menu-item" type="button" data-go="s-sedative">Alcohol &amp; sedatives</button>
+    <button class="menu-item" type="button" data-go="s-psych">Psychedelics</button>
+    <button class="menu-item" type="button" data-go="s-dissoc">Dissociatives</button>
+    <button class="menu-item" type="button" data-go="s-unknown">Don&rsquo;t know</button>
+    <p class="menu-group">Tools</p>
+    <button class="menu-item" type="button" data-go="s-check">Check a mix</button>
+    <button class="menu-item" type="button" data-go="s-pillid">Pill ID</button>
+    <button class="menu-item" type="button" data-go="s-guide">Drug Guide</button>
+    <button class="menu-item" type="button" data-go="s-breathe">Rescue breathing pacer</button>
+    <p class="menu-group">Resources</p>
+    <button class="menu-item" type="button" data-go="s-narcan">Using Narcan</button>
+    <button class="menu-item" type="button" data-go="s-getnarcan">Get Narcan &amp; test strips free</button>
+    <button class="menu-item" type="button" data-go="s-numbers">Numbers to call</button>
+    <button class="menu-item" type="button" data-go="s-after">After it&rsquo;s over</button>
+    <button class="menu-item" type="button" data-go="s-stop">Stop a bad trip</button>
+    <button class="menu-item" type="button" data-go="s-install">Install this app</button>
+    <button class="menu-item" type="button" data-go="s-voicelaunch">Launch by voice</button>
+  </nav>
   <div class="top-actions">
     <button class="voicebtn" id="voiceBtn" type="button" aria-label="Use voice command">🎙 Voice</button>
     <button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español / Switch to Spanish">ES</button>
@@ -328,66 +367,15 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
     <button class="tile blue" data-go="s-psych"><span class="t">Psychedelics</span><span class="s">LSD, mushrooms, DMT — panic or bad trip</span></button>
     <button class="tile teal" data-go="s-dissoc"><span class="t">Dissociatives</span><span class="s">Ketamine, DXM, PCP — out cold or detached</span></button>
     <button class="tile red" data-go="s-unknown"><span class="t">Don&rsquo;t know</span><span class="s">Not sure what they took — start here</span></button>
-    <button class="tile teal" data-go="s-pillid" style="grid-column:1/-1"><span class="t">Pill ID</span><span class="s">Identify by imprint — plus lab results for pressed pills</span></button>
   </div>
 
   <div class="disclaimer"><strong>If someone is unresponsive, not breathing, seizing, or turning blue: call 911 first, then act.</strong> In California, Good Samaritan laws protect people who call for help in an overdose — you and the person overdosing are protected from drug-possession charges when you seek help.</div>
-
-  <!-- MIX — its own section -->
-  <div class="section-block mix">
-    <p class="section-kicker" style="color:var(--amber)">Mixing</p>
-    <h3>Check a Mix</h3>
-    <p class="desc">Mixing is where most overdoses happen. Check up to 4 substances at once — every pair is rated, and the most dangerous pair sets the verdict.</p>
-    <button class="navbtn" data-go="s-check" style="background:#000;border-color:var(--amber);width:100%"><span class="t">🔀 Open the Mix Checker →</span><span class="s">Say &ldquo;Check a mix&rdquo; — ratings from established combination references: Dangerous / Unsafe / Caution / Low Risk</span></button>
-    <p style="font-size:15px;color:var(--muted);margin:10px 0 0">In the checker you can also jump to each drug&rsquo;s full guide — effects, how it&rsquo;s taken, how long it lasts, and overdose signs. Guide facts are drawn from established harm-reduction references.</p>
-  </div>
-
-  <!-- RESOURCES — its own section -->
-  <div class="section-block resources">
-    <p class="section-kicker" style="color:var(--blue)">Resources</p>
-    <h3>Help, Narcan &amp; Support</h3>
-    <p class="desc">Directions, free supplies, phone numbers, and what to do after. Not the mix checker — that&rsquo;s above.</p>
-    <div class="navgrid" style="margin-bottom:0">
-      <button class="navbtn" data-go="s-narcan"><span class="t">Using Narcan</span><span class="s">Step-by-step nasal spray &amp; injectable — tap any &ldquo;Give Narcan&rdquo; anywhere in this app to jump here</span></button>
-      <button class="navbtn" data-go="s-getnarcan"><span class="t">Get Narcan &amp; test strips free</span><span class="s">Free by mail, free near you, CalRx $19, how to read a strip</span></button>
-      <button class="navbtn" data-go="s-numbers"><span class="t">Numbers to call</span><span class="s">911, Poison Control, Never Use Alone, SAMHSA, 988</span></button>
-      <button class="navbtn" data-go="s-after"><span class="t">After it&rsquo;s over</span><span class="s">Re-sedation watch, when to go to ER, prevention kit</span></button>
-      <button class="navbtn" data-go="s-stop"><span class="t">Stop a bad trip</span><span class="s">Calm a trip or come down — psychedelics, stimulants, MDMA, alcohol, cannabis</span></button>
-      <button class="navbtn" data-go="s-install"><span class="t">Install this app</span><span class="s">Free, on your home screen, works offline</span></button>
-      <button class="navbtn" data-go="s-voicelaunch"><span class="t">Launch by voice</span><span class="s">Say &ldquo;Dr Wren, someone is in trouble&rdquo; — set up a Siri Shortcut or Android routine in about a minute</span></button>
-    </div>
-  </div>
-
 
     <div class="qr-card">
       <div class="qt">Share this app — point a camera, save it</div>
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACQUlEQVR4nO2bT6qkMBCHv+oIbxlhDvCOojeYIw3vZnqUuUFcNkRqFqnY+lbywDHQlYW05lv8oKjUv7QoJ9f8OEuCo446+oBFbI2sIuMiwtyvIiIddatrROubo6imoKqqyqCqEDPA/ltBptu1OlpQ857FHqoJZCyvIjJeLsDRU6s7vK2iADJMT9H5M/8HAY7+2FrA/DuhEFSgO5jrdq2OFlRVLVqV82+WDoYEEFV1ulyAo6fRteR95cOQQP6kuj+LiEh/rQBHT64O4lYgL6u8dnTuA/va+Xatjj5gqWXVGC1O6RSfAjHXjWsFOHp67cqqCUryzpCCAvbweqsV1KxlKyiD1kRwSLZbllvrfrQ4k04xo1PpYGR0iqoQrbWhU3RrNYFunadcU/bNwUrTafvl1roftbPOfAvzI00vwONWOyjfLAMEM145IsF9qxl08y1VnQgWrYYUdg+PW62g3ycmrzBmZ6LHrTZR/erXOpIkaPkl8qE2SmlJ61ujMi4i++5gv4rq349aiMV8sQBHzy1L+GKmnn95q4lrDeZxqxG0WMtyi8O43+Ykrzzxdq2OdsUyAMrSo7OErCwdAiHD0te+/O1aHd3XW5tvWS5P0NLf8JywEfSQwSdgd/S92hget1pC7c4TWOd9YhWGtJaxsSWLjWh9Z/R4iyZkICND+pWZx5CBVZgl5Aa0OnpE1zIn1q/PDMRnvabr9VZLqN15ilr6FjJitz9fzflmtL4zesgJ037ctZudeE7YCCr+jyBHHb0E/QfzLsxspFSCqQAAAABJRU5ErkJggg==" alt="QR code linking to https://seansclawy-collab.github.io/ — scan to open and save this app">
       <div class="qs"><strong>seansclawy-collab.github.io</strong><br>Scan with any phone camera to open Dr. Wren, then Add to Home Screen. Made for camp boards, event tables, and bathroom mirrors — pass it on.</div>
     </div>
-
-  <!-- DRUG GUIDE -->
-  <div class="section-block guide">
-    <p class="section-kicker" style="color:#2dd4bf">Knowledge — Know what you&rsquo;re taking</p>
-    <h3>Drug Guide: Effects, Use, Duration &amp; Overdose Signs</h3>
-    <p class="desc">For each drug: what it feels like, how people take it, how long it lasts, signs of overdose, and how to stay safer. Facts cross-checked against established harm-reduction references. Tap a drug to open its full card.</p>
-    <button class="navbtn" data-go="s-guide" style="background:#000;border-color:#2dd4bf;width:100%"><span class="t">📖 Open the Full Drug Guide →</span><span class="s">Say &ldquo;Drug guide&rdquo; — 14 drugs, each expandable</span></button>
-    <div class="drugchips" aria-label="Quick links to drug guide entries">
-      <button data-guide="guide-opioids">Opioids</button>
-      <button data-guide="guide-cocaine">Cocaine</button>
-      <button data-guide="guide-meth">Meth</button>
-      <button data-guide="guide-mdma">MDMA</button>
-      <button data-guide="guide-alcohol">Alcohol</button>
-      <button data-guide="guide-benzos">Benzos</button>
-      <button data-guide="guide-ghb">GHB</button>
-      <button data-guide="guide-lsd">LSD</button>
-      <button data-guide="guide-shrooms">Mushrooms</button>
-      <button data-guide="guide-dmt">DMT</button>
-      <button data-guide="guide-ketamine">Ketamine</button>
-      <button data-guide="guide-dxm">DXM</button>
-      <button data-guide="guide-cannabis">Cannabis</button>
-      <button data-guide="guide-nitrous">Nitrous</button>
-    </div>
-  </div>
 
   <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;using Narcan,&rdquo; &ldquo;get Narcan free,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;drug guide,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo;</p>
 </section>
@@ -1044,6 +1032,21 @@ function go(id){
   try{history.pushState({screen:id},'');}catch(e){}
 }
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});
+/* ---------- Top-left section menu ---------- */
+(function(){
+  var menuBtn=document.getElementById('menuBtn'), menuPanel=document.getElementById('menuPanel');
+  if(!menuBtn||!menuPanel) return;
+  function closeMenu(){ if(menuPanel.classList.contains('open')){ menuPanel.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } }
+  menuBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=menuPanel.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menuPanel.addEventListener('click',function(e){ e.stopPropagation(); });
+  menuPanel.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',closeMenu); });
+  document.addEventListener('click',function(){ closeMenu(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menuPanel.classList.contains('open')){ closeMenu(); menuBtn.focus(); } });
+})();
 function openGuide(id){
   go('s-guide');
   setTimeout(function(){
@@ -1586,6 +1589,8 @@ var ES5={"Launch by voice":"Abrir por voz","Say “Dr Wren, someone is in troubl
 for(var k in ES5){ ES[k]=ES5[k]; }
 var ES6={"Pill ID": "Identificar pastillas", "Identify by imprint — plus lab results for pressed pills": "Identifica por el grabado — más resultados de laboratorio para pastillas prensadas", "A match tells you what a pill is supposed to be — never what’s actually in it. Counterfeits copy imprints and stamps exactly. Test before you trust it.": "Una coincidencia te dice lo que una pastilla debería ser, nunca lo que realmente contiene. Las falsificaciones copian los grabados y sellos exactamente. Hazle una prueba antes de confiar en ella.", "Where to get test strips": "Dónde conseguir tiras de prueba", "Pharmacy pill — search by imprint": "Pastilla de farmacia — busca por el grabado", "Every US pharmacy pill carries a unique imprint code. Type the letters and numbers stamped on the pill — check both sides.": "Toda pastilla de farmacia en EE. UU. lleva un código grabado único. Escribe las letras y números impresos en la pastilla; revisa ambos lados.", "Imprint": "Grabado", "Color": "Color", "Any color": "Cualquier color", "White": "Blanco", "Black": "Negro", "Blue": "Azul", "Brown": "Marrón", "Gray": "Gris", "Green": "Verde", "Orange": "Naranja", "Pink": "Rosa", "Purple": "Morado", "Red": "Rojo", "Tan": "Beige", "Yellow": "Amarillo", "Shape": "Forma", "Any shape": "Cualquier forma", "Round": "Redonda", "Oval": "Ovalada", "Capsule": "Cápsula", "Rectangle": "Rectangular", "Square": "Cuadrada", "Diamond": "Diamante", "Triangle": "Triangular", "Pentagon": "Pentagonal", "Hexagon": "Hexagonal", "Other": "Otra", "Search": "Buscar", "Photograph your pill": "Fotografía tu pastilla", "Your photo never leaves this device. Use it to read the imprint and compare with the label photos — this app does not identify pills from a photo.": "Tu foto nunca sale de este dispositivo. Úsala para leer el grabado y comparar con las fotos de la etiqueta: esta app no identifica pastillas a partir de una foto.", "Pressed pill — check lab results": "Pastilla prensada — revisa resultados de laboratorio", "Pressed pills — ecstasy and counterfeits — aren’t in pharmacy records. Drug-checking services publish what labs actually found in pills like yours. Search by the pill’s name or stamp.": "Las pastillas prensadas (éxtasis y falsificaciones) no están en los registros de farmacia. Los servicios de análisis publican lo que los laboratorios realmente encontraron en pastillas como la tuya. Busca por el nombre o el sello de la pastilla.", "Search DrugsData": "Buscar en DrugsData", "Lab results for 20,000+ submitted samples — pressed pills, powders and more, searchable by name or stamp.": "Resultados de laboratorio de más de 20 000 muestras enviadas: pastillas prensadas, polvos y más, con búsqueda por nombre o sello.", "Europe’s drug-checking alerts in one database — tens of thousands of lab-tested samples with photos, searchable by logo, colour, substance, country and date.": "Las alertas europeas de análisis de drogas en una sola base de datos: decenas de miles de muestras analizadas, con fotos y búsqueda por logo, color, sustancia, país y fecha.", "US lab results (GC-MS) from harm-reduction programs across the country — 23,000+ anonymous samples, published and searchable.": "Resultados de laboratorio en EE. UU. (GC-MS) de programas de reducción de daños de todo el país: más de 23 000 muestras anónimas, publicadas y con búsqueda.", "Wales’ government drug-checking project — every sample result published publicly, searchable by reference or substance.": "El proyecto gubernamental de análisis de drogas de Gales: todos los resultados de muestras se publican y se pueden buscar.", "Free drug checking in Vancouver, in person or by mail — a public archive of what each tested sample actually contained.": "Análisis gratuito de drogas en Vancouver, en persona o por correo: un archivo público de lo que realmente contenía cada muestra analizada.", "Free, confidential drug checking in Victoria, BC and across Vancouver Island, including by mail — results by anonymous code, testing by FTIR and mass spectrometry, with published reports.": "Análisis de drogas gratuito y confidencial en Victoria, BC y en toda la isla de Vancouver, también por correo: resultados mediante código anónimo, análisis por FTIR y espectrometría de masas, con informes publicados.", "Type the imprint first.": "Primero escribe el grabado.", "Searching FDA label data…": "Buscando en los datos de la FDA…", "No matches for that imprint. Double-check the letters and numbers, and try both sides of the pill.": "Sin coincidencias para ese grabado. Revisa bien las letras y los números, y prueba con ambos lados de la pastilla.", "Search needs an internet connection. Check your connection and try again.": "La búsqueda necesita conexión a internet. Revisa tu conexión e inténtalo de nuevo.", "Matches from FDA label data. A match is not a guarantee — compare your pill with the photos on the label page.": "Coincidencias de los datos de etiquetas de la FDA. Una coincidencia no es una garantía: compara tu pastilla con las fotos de la página de la etiqueta.", "Matches your color/shape": "Coincide con tu color/forma", "Full label & photos": "Etiqueta completa y fotos", "Matches found: ": "Coincidencias encontradas: ", "e.g. M365": "ej. M365", "Pill name or stamp (e.g. Tesla, Punisher)": "Nombre o sello de la pastilla (ej. Tesla, Punisher)"};
 for(var k in ES6){ ES[k]=ES6[k]; }
+var ES7={"Home":"Inicio","Emergency":"Emergencia","Tools":"Herramientas"};
+for(var k in ES7){ ES[k]=ES7[k]; }
 var curLang='en';
 var langBtn=document.getElementById('langBtn');
 function walkText(fn){
