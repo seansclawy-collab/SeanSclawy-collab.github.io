@@ -40,6 +40,7 @@
   --red:#ff3b30; --red-bg:#3d0a08; --amber:#ffb340; --amber-bg:#3a2803;
   --green:#34e07a; --green-bg:#07331a; --blue:#4db8ff; --blue-bg:#082f4d;
   --purple:#c77dff; --purple-bg:#2d1245;
+  --pink:#ff5da2; --pink-bg:#3d0a24;
   --radius:18px;
 }
 *{box-sizing:border-box}
@@ -54,9 +55,8 @@ a{color:var(--blue)}
 .topbar .brand{font-weight:800;font-size:17px;line-height:1.15;flex:1;min-width:0;overflow-wrap:break-word}
 .topbar .brand small{display:block;color:var(--muted);font-weight:600;font-size:13px}
 .voicebtn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
-.topbar .voicebtn{justify-self:center}
-.topbar .langbtn{justify-self:end}
-@media(max-width:360px){.voicebtn{padding:10px 12px;font-size:15px}.topbar{padding:10px 10px;gap:8px}}
+.topbar .top-actions{display:flex;gap:8px;align-items:center;justify-self:center}
+@media(max-width:360px){.voicebtn{padding:10px 12px;font-size:15px}.langbtn{padding:10px 10px;font-size:14px}.topbar{padding:10px 10px;gap:8px}.topbar .top-actions{gap:6px}}
 
 main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 .screen{display:none}
@@ -90,6 +90,7 @@ h3{font-size:22px;margin:22px 0 8px;font-weight:800}
   .tile .s{font-size:14px}
 }
 .tile.red{background:#8f120c;border:3px solid var(--red)}
+.tile.pink{background:#6d0f38;border:3px solid var(--pink)}
 .tile.orange{background:#7a3a00;border:3px solid #ff8a3d}
 .tile.purple{background:#3d1470;border:3px solid var(--purple)}
 .tile.blue{background:#0b3d66;border:3px solid var(--blue)}
@@ -241,20 +242,20 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
 .hero-unknown .s{font-size:17px;font-weight:600;opacity:.95;display:block;margin-top:6px}
 .langbtn{background:var(--amber);color:#1a1000;border:none;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:900;cursor:pointer;flex-shrink:0;white-space:nowrap;font-family:inherit}
 /* One colour per category — protocol headers match tiles */
-#s-opioid h2{border-bottom:6px solid var(--red);padding-bottom:8px}
+#s-opioid h2{border-bottom:6px solid var(--pink);padding-bottom:8px}
 #s-stim h2{border-bottom:6px solid #ff8a3d;padding-bottom:8px}
 #s-sedative h2{border-bottom:6px solid var(--purple);padding-bottom:8px}
 #s-psych h2{border-bottom:6px solid var(--blue);padding-bottom:8px}
 #s-dissoc h2{border-bottom:6px solid #2dd4bf;padding-bottom:8px}
-#s-unknown h2{border-bottom:6px solid var(--amber);padding-bottom:8px}
+#s-unknown h2{border-bottom:6px solid var(--red);padding-bottom:8px}
 #s-narcan h2{border-bottom:6px solid var(--purple);padding-bottom:8px}
 /* Guide cards share the same category colour */
-#guide-opioids{border-left:8px solid var(--red)} #guide-cocaine,#guide-meth,#guide-mdma{border-left:8px solid #ff8a3d}
+#guide-opioids{border-left:8px solid var(--pink)} #guide-cocaine,#guide-meth,#guide-mdma{border-left:8px solid #ff8a3d}
 #guide-alcohol,#guide-benzos,#guide-ghb{border-left:8px solid var(--purple)}
 #guide-lsd,#guide-shrooms,#guide-dmt{border-left:8px solid var(--blue)}
 #guide-ketamine,#guide-dxm,#guide-nitrous{border-left:8px solid #2dd4bf}
 #guide-cannabis{border-left:8px solid #5a6b5a}
-.drugchips button[data-guide="guide-opioids"]{border-color:var(--red)} .drugchips button[data-guide="guide-cocaine"],.drugchips button[data-guide="guide-meth"],.drugchips button[data-guide="guide-mdma"]{border-color:#ff8a3d}
+.drugchips button[data-guide="guide-opioids"]{border-color:var(--pink)} .drugchips button[data-guide="guide-cocaine"],.drugchips button[data-guide="guide-meth"],.drugchips button[data-guide="guide-mdma"]{border-color:#ff8a3d}
 .drugchips button[data-guide="guide-alcohol"],.drugchips button[data-guide="guide-benzos"],.drugchips button[data-guide="guide-ghb"]{border-color:var(--purple)}
 .drugchips button[data-guide="guide-lsd"],.drugchips button[data-guide="guide-shrooms"],.drugchips button[data-guide="guide-dmt"]{border-color:var(--blue)}
 .drugchips button[data-guide="guide-ketamine"],.drugchips button[data-guide="guide-dxm"],.drugchips button[data-guide="guide-nitrous"]{border-color:#2dd4bf}
@@ -286,8 +287,10 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
 
 <div class="topbar">
   <div class="brand">Harm Reduction<small>Overdose help — fast</small></div>
-  <button class="voicebtn" id="voiceBtn" type="button" aria-label="Use voice command">🎙 Voice</button>
-  <button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español / Switch to Spanish">ES</button>
+  <div class="top-actions">
+    <button class="voicebtn" id="voiceBtn" type="button" aria-label="Use voice command">🎙 Voice</button>
+    <button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español / Switch to Spanish">ES</button>
+  </div>
 </div>
 
 <main>
@@ -302,12 +305,12 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
     <span class="s">Don&rsquo;t know what they took? This works for any overdose — wake check, 911, breathing, Narcan.</span>
   </button>
   <div class="tiles">
-    <button class="tile red" data-go="s-opioid"><span class="t">Opioids</span><span class="s">Heroin, fentanyl, oxycodone, morphine, pills</span></button>
+    <button class="tile pink" data-go="s-opioid"><span class="t">Opioids</span><span class="s">Heroin, fentanyl, oxycodone, morphine, pills</span></button>
     <button class="tile orange" data-go="s-stim"><span class="t">Stimulants</span><span class="s">Cocaine, meth, MDMA / ecstasy, amphetamines</span></button>
     <button class="tile purple" data-go="s-sedative"><span class="t">Alcohol &amp; sedatives</span><span class="s">Alcohol, benzos (Xanax, Valium), GHB, sleep meds</span></button>
     <button class="tile blue" data-go="s-psych"><span class="t">Psychedelics</span><span class="s">LSD, mushrooms, DMT — panic or bad trip</span></button>
     <button class="tile teal" data-go="s-dissoc"><span class="t">Dissociatives</span><span class="s">Ketamine, DXM, PCP — out cold or detached</span></button>
-    <button class="tile grey" data-go="s-unknown"><span class="t">Don&rsquo;t know</span><span class="s">Not sure what they took — start here</span></button>
+    <button class="tile red" data-go="s-unknown"><span class="t">Don&rsquo;t know</span><span class="s">Not sure what they took — start here</span></button>
   </div>
 
   <div class="disclaimer"><strong>If someone is unresponsive, not breathing, seizing, or turning blue: call 911 first, then act.</strong> In California, Good Samaritan laws protect people who call for help in an overdose — you and the person overdosing are protected from drug-possession charges when you seek help.</div>
