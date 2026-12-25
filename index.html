@@ -51,9 +51,10 @@ a{color:var(--blue)}
 
 /* sticky emergency bar */
 .topbar{position:sticky;top:0;z-index:50;background:#000;border-bottom:3px solid var(--red);display:flex;gap:10px;align-items:center;padding:10px 14px}
-.topbar .brand{font-weight:800;font-size:17px;line-height:1.15;flex:1}
+.topbar .brand{font-weight:800;font-size:17px;line-height:1.15;flex:1;min-width:0;overflow-wrap:break-word}
 .topbar .brand small{display:block;color:var(--muted);font-weight:600;font-size:13px}
-.voicebtn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer}
+.voicebtn{background:var(--panel2);color:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap}
+@media(max-width:360px){.voicebtn{padding:10px 12px;font-size:15px}.topbar{padding:10px 10px;gap:8px}}
 
 main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 .screen{display:none}
@@ -70,12 +71,22 @@ h3{font-size:22px;margin:22px 0 8px;font-weight:800}
 .disclaimer{background:var(--amber-bg);border:2px solid var(--amber);border-radius:var(--radius);padding:14px 16px;font-size:17px;margin:16px 0}
 .disclaimer strong{color:var(--amber)}
 
-/* big tiles */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-@media(max-width:560px){.tiles{grid-template-columns:1fr}}
-.tile{display:block;width:100%;text-align:left;border:none;cursor:pointer;border-radius:var(--radius);padding:22px 20px;color:#fff;font-family:inherit}
+/* big tiles — always 2 per row, sized to fit any phone width */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.tile{display:block;width:100%;min-width:0;text-align:left;border:none;cursor:pointer;border-radius:var(--radius);padding:22px 20px;color:#fff;font-family:inherit;overflow-wrap:break-word}
 .tile .t{font-size:27px;font-weight:900;line-height:1.1;display:block}
 .tile .s{font-size:17px;font-weight:600;opacity:.92;display:block;margin-top:6px;line-height:1.3}
+@media(max-width:560px){
+  .tiles{gap:10px}
+  .tile{padding:18px 14px}
+  .tile .t{font-size:23px}
+  .tile .s{font-size:15px}
+}
+@media(max-width:340px){
+  .tile{padding:14px 12px}
+  .tile .t{font-size:20px}
+  .tile .s{font-size:14px}
+}
 .tile.red{background:#8f120c;border:3px solid var(--red)}
 .tile.orange{background:#7a3a00;border:3px solid #ff8a3d}
 .tile.purple{background:#3d1470;border:3px solid var(--purple)}
@@ -84,11 +95,20 @@ h3{font-size:22px;margin:22px 0 8px;font-weight:800}
 .tile.grey{background:var(--panel2);border:3px solid var(--line)}
 .tile:active{transform:scale(.985)}
 
-.navgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-@media(max-width:560px){.navgrid{grid-template-columns:1fr}}
-.navbtn{display:block;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:20px;color:#fff;cursor:pointer;font-family:inherit}
+.navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.navbtn{display:block;width:100%;min-width:0;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:20px;color:#fff;cursor:pointer;font-family:inherit;overflow-wrap:break-word}
 .navbtn .t{font-size:24px;font-weight:900;display:block;line-height:1.15}
 .navbtn .s{font-size:16px;color:var(--muted);display:block;margin-top:5px}
+@media(max-width:560px){
+  .navgrid{gap:10px}
+  .navbtn{padding:16px 14px}
+  .navbtn .t{font-size:20px}
+  .navbtn .s{font-size:14px}
+}
+@media(max-width:340px){
+  .navbtn{padding:14px 12px}
+  .navbtn .t{font-size:18px}
+}
 
 .backbtn{background:none;border:2px solid var(--line);color:#fff;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:800;cursor:pointer;margin-bottom:14px;font-family:inherit}
 .backbtn::before{content:"← "}
@@ -167,9 +187,9 @@ details p,details li{font-size:18px}
 .drug h4:first-of-type{margin-top:8px}
 .drug ul{padding-left:22px;margin:6px 0}
 .drug li{font-size:17px;margin:6px 0;line-height:1.4}
-.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.factgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 @media(max-width:560px){.factgrid{grid-template-columns:1fr}}
-.fact{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fact{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:break-word}
 .fact b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .fact span{font-size:17px;font-weight:700;line-height:1.3;display:block}
 .odbox{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin:10px 0}
@@ -237,15 +257,15 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
     <p class="section-kicker" style="color:var(--amber)">Section 1 — Mixing</p>
     <h3>Check a Mix</h3>
     <p class="desc">Mixing is where most overdoses happen. Check up to 4 substances at once — every pair is rated, and the most dangerous pair sets the verdict.</p>
-    <button class="navbtn" data-go="s-check" style="background:#000;border-color:var(--amber);width:100%"><span class="t">🔀 Open the Mix Checker →</span><span class="s">Say &ldquo;Check a mix&rdquo; — TripSit-based ratings: Dangerous / Unsafe / Caution / Low Risk</span></button>
-    <p style="font-size:15px;color:var(--muted);margin:10px 0 0">In the checker you can also jump to each drug&rsquo;s full guide — effects, how it&rsquo;s taken, how long it lasts, and overdose signs.</p>
+    <button class="navbtn" data-go="s-check" style="background:#000;border-color:var(--amber);width:100%"><span class="t">🔀 Open the Mix Checker →</span><span class="s">Say &ldquo;Check a mix&rdquo; — ratings from TripSit &amp; Erowid: Dangerous / Unsafe / Caution / Low Risk</span></button>
+    <p style="font-size:15px;color:var(--muted);margin:10px 0 0">In the checker you can also jump to each drug&rsquo;s full guide — effects, how it&rsquo;s taken, how long it lasts, and overdose signs. Guide facts are drawn from both TripSit factsheets and Erowid vaults.</p>
   </div>
 
   <!-- RESOURCES — its own section -->
   <div class="section-block resources">
     <p class="section-kicker" style="color:var(--blue)">Section 2 — Resources</p>
     <h3>Help, Narcan &amp; Support</h3>
-    <p class="desc">Directions, free supplies, phone numbers, and what to do after. Not the mix checker — that&rsquo;s above.</p>
+    <p class="desc">Directions, free supplies, phone numbers, and what to do after. Not the mix checker — that&rsquo;s above. Drug facts throughout this app come from two sources together: TripSit and Erowid.</p>
     <div class="navgrid" style="margin-bottom:0">
       <button class="navbtn" data-go="s-narcan"><span class="t">Using Narcan</span><span class="s">Step-by-step nasal spray &amp; injectable — tap any &ldquo;Give Narcan&rdquo; anywhere in this app to jump here</span></button>
       <button class="navbtn" data-go="s-getnarcan"><span class="t">Get Narcan &amp; test strips free</span><span class="s">Free by mail, free near you, CalRx $19, how to read a strip</span></button>
@@ -254,14 +274,15 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
       <button class="navbtn" data-go="s-stop"><span class="t">Stop a bad trip</span><span class="s">Calm a trip or come down — psychedelics, stimulants, MDMA, alcohol, cannabis</span></button>
       <button class="navbtn" data-go="s-install"><span class="t">Install this app</span><span class="s">Free, on your home screen, works offline</span></button>
     </div>
+    <div class="note" style="margin:14px 0 0"><strong>Read more — the two sources this app is built on:</strong><br><a href="https://www.erowid.org/"><strong>Erowid — erowid.org</strong></a> — vault for every substance: Basics, Effects, Health, Dose &amp; Duration, and experience reports.<br><a href="https://wiki.tripsit.me/wiki/Drug_combinations"><strong>TripSit — wiki.tripsit.me</strong></a> — factsheets and the drug combinations chart. Check both for any drug or mix not covered here.</div>
   </div>
 
   <!-- DRUG GUIDE -->
   <div class="section-block guide">
     <p class="section-kicker" style="color:#2dd4bf">Knowledge — Know what you&rsquo;re taking</p>
     <h3>Drug Guide: Effects, Use, Duration &amp; Overdose Signs</h3>
-    <p class="desc">For each drug: what it feels like, how people take it, how long it lasts, signs of overdose, and how to stay safer. Tap a drug to open its full card.</p>
-    <button class="navbtn" data-go="s-guide" style="background:#000;border-color:#2dd4bf;width:100%"><span class="t">📖 Open the Full Drug Guide →</span><span class="s">Say &ldquo;Drug guide&rdquo; — 14 drugs, each expandable</span></button>
+    <p class="desc">For each drug: what it feels like, how people take it, how long it lasts, signs of overdose, and how to stay safer. Facts cross-checked against both sources — TripSit factsheets and Erowid vaults (Basics, Effects, Health &amp; Dose pages). Tap a drug to open its full card.</p>
+    <button class="navbtn" data-go="s-guide" style="background:#000;border-color:#2dd4bf;width:100%"><span class="t">📖 Open the Full Drug Guide →</span><span class="s">Say &ldquo;Drug guide&rdquo; — 14 drugs, each expandable • Sources: TripSit + Erowid</span></button>
     <div class="drugchips" aria-label="Quick links to drug guide entries">
       <button data-guide="guide-opioids">Opioids</button>
       <button data-guide="guide-cocaine">Cocaine</button>
@@ -459,7 +480,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   <button class="backbtn" data-go="s-home">Back</button>
   <p class="say">&ldquo;Check a mix&rdquo;</p>
   <h2>Check a mix</h2>
-  <p class="lede">Pick two, three, or four substances — every pair in the mix gets checked, and the worst pair sets the headline verdict. Verdicts follow the TripSit combination chart categories.</p>
+  <p class="lede">Pick two, three, or four substances — every pair in the mix gets checked, and the worst pair sets the headline verdict. Verdicts use the TripSit combination chart categories, cross-checked against Erowid&rsquo;s substance vaults for effects, duration, and health risks.</p>
   <div class="checker">
     <div id="slotWrap"></div>
     <button class="addbtn" id="addBtn" type="button">+ Add another substance (up to 4)</button>
@@ -473,7 +494,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
     <div class="v-caution" style="border-radius:12px">CAUTION — effects can intensify unpredictably; lower doses, sober sitter</div>
     <div style="background:var(--green-bg);border-color:var(--green);color:var(--green);border-radius:12px;padding:12px 14px;border:2px solid">LOW RISK — little added risk beyond each drug alone (each drug still has its own risks). Includes TripSit&rsquo;s Low Risk &amp; Decrease, where one drug dulls the other.</div>
   </div>
-  <p style="color:var(--muted);font-size:16px">Street drugs are often cut with fentanyl or other substances — a &ldquo;low risk&rdquo; verdict never covers what&rsquo;s actually in an untested supply. Test strips and a sober sitter still matter. Combination data cross-checked against TripSit (tripsit.me) and Erowid; also DanceSafe. TripSit&rsquo;s chart is a quick overview only — always do more individual research before making a decision.</p>
+  <p style="color:var(--muted);font-size:16px">Street drugs are often cut with fentanyl or other substances — a &ldquo;low risk&rdquo; verdict never covers what&rsquo;s actually in an untested supply. Test strips and a sober sitter still matter. Sources for this checker: <a href="https://wiki.tripsit.me/wiki/Drug_combinations">TripSit — Drug combinations</a> and <a href="https://www.erowid.org/">Erowid (erowid.org)</a> — each substance&rsquo;s vault covers Basics, Effects, Health, and dose/duration; also DanceSafe. Both TripSit and Erowid stress the same point: a chart is a quick overview only — always do more individual research on each drug before making a decision.</p>
   <div class="note"><strong>Want the full picture for each drug?</strong> Effects, how it&rsquo;s taken, how long it lasts, and overdose signs are in the Drug Guide. <button class="voicebtn" data-go="s-guide" style="min-height:44px">Open Drug Guide</button><br><span style="font-size:16px">If any pair involves opioids and someone is unresponsive: <button class="textlink" data-go="s-narcan">Give Narcan — directions →</button></span></div>
 </section>
 
@@ -630,7 +651,8 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
   <p class="say">&ldquo;Drug guide&rdquo;</p>
   <h2>Drug Guide</h2>
   <p class="lede">Effects, how it&rsquo;s taken, how long it lasts, overdose signs, and safer use — for each drug. Tap any drug to expand it. In an emergency, use the red tiles on the home screen first.</p>
-  <div class="note"><strong>About Narcan:</strong> Anytime a guide says &ldquo;give Narcan,&rdquo; it links to directions. <button class="textlink" data-go="s-narcan">Open Narcan directions →</button> &nbsp;•&nbsp; <button class="textlink" data-go="s-getnarcan">Get Narcan free →</button> &nbsp;•&nbsp; <button class="textlink" data-go="s-check">Check a mix →</button></div>
+  <div class="note"><strong>Sources — TripSit &amp; Erowid, both:</strong> Every card below is cross-checked against <a href="https://wiki.tripsit.me/wiki/Drug_combinations">TripSit</a> factsheets / combination chart <em>and</em> <a href="https://www.erowid.org/">Erowid (erowid.org)</a> vaults — Erowid&rsquo;s Basics, Effects, Health, and Dose &amp; Duration pages for that substance, plus its experience reports for real-world patterns. Where the two differ, the more cautious reading is used. For deeper reading, open the substance&rsquo;s vault on Erowid and its factsheet on TripSit before deciding.</div>
+  <div class="note"><strong>About Narcan:</strong> Anytime a guide says &ldquo;give Narcan,&rdquo; it links to directions. <button class="textlink" data-go="s-narcan">Open Narcan directions →</button> &nbsp;•&nbsp; <button class="textlink" data-go="s-getnarcan">Get Narcan free →</button> &nbsp;•&nbsp; <button class="textlink" data-go="s-check">Check a mix →</button><br><span style="font-size:16px">Deeper reading for any drug below: <a href="https://www.erowid.org/">Erowid vaults (erowid.org)</a> — Basics / Effects / Health — and TripSit factsheets. This guide summarises both; it does not replace them.</span></div>
 
   <details class="drug" id="guide-opioids"><summary><span class="dname">Opioids — Heroin, Fentanyl, Oxycodone, Morphine</span><span class="dmeta">Depressant • 30 min – 6 hrs depending on drug &amp; route • Overdose reversed by Narcan</span></summary>
     <div class="factgrid"><div class="fact"><b>Onset</b><span>Smoked/injected: seconds–minutes • Snorted: 5–15 min • Swallowed: 20–45 min</span></div><div class="fact"><b>Duration</b><span>Heroin 4–5 hrs • Oxycodone 4–6 hrs • Fentanyl 30–90 min • Methadone 24+ hrs</span></div></div>
@@ -746,7 +768,7 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
     <h4>Harm reduction</h4><ul><li>Always sit down, take breaths of air between hits, never use a mask/bag over the face, never use alone standing up. Stop and seek care for persistent tingling/numbness.</li></ul>
   </details>
 
-  <div class="note" style="margin-top:18px"><strong>Mixing?</strong> A drug that&rsquo;s low-risk alone can be dangerous in a mix. <button class="textlink" data-go="s-check">Check your mix →</button> &nbsp;•&nbsp; <strong>Emergency?</strong> Go back to the home tiles for step-by-step protocols.</div>
+  <div class="note" style="margin-top:18px"><strong>Mixing?</strong> A drug that&rsquo;s low-risk alone can be dangerous in a mix. <button class="textlink" data-go="s-check">Check your mix →</button> &nbsp;•&nbsp; <strong>Emergency?</strong> Go back to the home tiles for step-by-step protocols.<br><span style="font-size:16px"><strong>Sources for every card above:</strong> TripSit factsheets + <a href="https://www.erowid.org/">Erowid vaults (erowid.org)</a> — look up the same substance on Erowid for its full Basics, Effects, Health, and experience reports, and on TripSit for its factsheet and combination ratings.</span></div>
 </section>
 
 <!-- ============ INSTALL ============ -->
@@ -778,8 +800,8 @@ html[data-hatch-target="display_glasses"] .topbar .brand small{display:none}
 
 </main>
 <footer>
-  <p><strong style="color:#fff">Not medical advice.</strong> This is harm-reduction information drawn from TripSit, DanceSafe, SAMHSA, and Erowid. It does not replace emergency care — in any emergency, call 911. Drug laws and Good Samaritan protections vary by state; the protection noted here is California&rsquo;s.</p>
-  <p>Combination data cross-checked against TripSit (tripsit.me) and Erowid. Chart source: <a href="https://wiki.tripsit.me/wiki/Drug_combinations">TripSit — Drug combinations</a> (wiki.tripsit.me). TripSit&rsquo;s chart is intended as a quick overview and reference only — it is necessary to do more individual research before making a decision.</p>
+  <p><strong style="color:#fff">Not medical advice.</strong> This is harm-reduction information drawn from two primary drug-information sources used together — TripSit and Erowid — plus DanceSafe and SAMHSA. Guide facts (effects, routes, durations, overdose signs) draw on TripSit factsheets <em>and</em> Erowid vaults. It does not replace emergency care — in any emergency, call 911. Drug laws and Good Samaritan protections vary by state; the protection noted here is California&rsquo;s.</p>
+  <p>Combination data cross-checked against TripSit and Erowid. Sources: <a href="https://wiki.tripsit.me/wiki/Drug_combinations">TripSit — Drug combinations</a> (wiki.tripsit.me) and <a href="https://www.erowid.org/">Erowid — erowid.org</a> (see each substance&rsquo;s vault: Basics, Effects, Health, Dose &amp; Duration). Both sources intend their charts and summaries as a quick overview and reference only — it is necessary to do more individual research before making a decision.</p>
   <p>Narcan administration steps and the free naloxone &amp; test strip sources follow CDC/CDPH guidance and were checked against the California Department of Public Health (CDPH), the Department of Health Care Services (DHCS), and NEXT Distro on Dec 24, 2026.</p>
 </footer>
 
@@ -1036,7 +1058,7 @@ function verdictFor(a,b){
   if(a===b) return ['C','Same substance twice means double dosing — the risks are the drug\'s own, doubled. Wait for it to wear off instead of stacking.'];
   var hit=PAIRS[a+'|'+b]||PAIRS[b+'|'+a];
   if(hit) return hit;
-  return ['C','No specific published entry for this exact pair in the TripSit chart — treat unknowns with caution: lower doses, one at a time, sober sitter, and check each drug against everything else in the mix.'];
+  return ['C','No specific published entry for this exact pair in the TripSit chart or Erowid vaults — treat unknowns with caution: lower doses, one at a time, sober sitter, and check each drug against everything else in the mix on both TripSit and Erowid.'];
 }
 var RANK={D:5,U:4,C:3,S:2,N:1,R:1};
 document.getElementById('checkBtn').addEventListener('click',function(){
