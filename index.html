@@ -472,6 +472,31 @@ html[data-hatch-target="display_glasses"] .qr-card{display:none}
 html[data-hatch-target="display_glasses"] .home-share{display:none}
 html[data-hatch-target="display_glasses"] .home-links{display:none}
 html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
+
+/* === iOS safe area: keep the sticky header below the status bar ===
+   The viewport meta sets viewport-fit=cover, so the page draws edge to
+   edge, and standalone mode uses a translucent status bar — on notched
+   iPhones (e.g. iPhone 11 Plus) the sticky header would otherwise render
+   underneath the time, signal and battery icons. Add env(safe-area-
+   inset-top) on top of each breakpoint's own top padding so the whole
+   header sits fully below the status bar, in Safari and installed alike.
+   The inset is 0 on phones without a notch and on desktop, so nothing
+   changes there; the glasses rules above keep their compact 6px header
+   (their inset is 0 too, and these rules don't target them). Placed last
+   so they win over every topbar padding shorthand above. */
+.topbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+@media (max-width:719px){
+  html:not([data-hatch-target="display_glasses"]) .topbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+}
+@media (max-width:359px){
+  html:not([data-hatch-target="display_glasses"]) .topbar{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+}
+@media (orientation:landscape) and (max-height:560px){
+  html:not([data-hatch-target="display_glasses"]) .topbar{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+}
+/* The dropdown menu hangs from the header, so its max height shrinks by
+   the same inset to stay inside the viewport. */
+.menu-panel{max-height:calc(100dvh - 96px - env(safe-area-inset-top,0px))}
 </style>
 
 </head>
