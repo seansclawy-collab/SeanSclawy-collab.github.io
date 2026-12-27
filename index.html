@@ -82,6 +82,34 @@ h3{font-size:22px;margin:22px 0 8px;font-weight:800}
 .say::before{content:"🎙 Say: "}
 .disclaimer{background:var(--amber-bg);border:2px solid var(--amber);border-radius:var(--radius);padding:14px 16px;font-size:17px;margin:16px 0}
 .disclaimer strong{color:var(--amber)}
+/* Voice launch: setup-first disclaimer + one-tap setup cards */
+.voice-disclaimer{background:var(--amber-bg);border:3px solid var(--amber);border-radius:var(--radius);padding:16px 18px;margin:16px 0;font-size:18px;line-height:1.45}
+.voice-disclaimer .vd-title{font-size:21px;font-weight:900;color:var(--amber);line-height:1.2;margin:0 0 8px}
+.voice-disclaimer p{margin:8px 0}
+.voice-disclaimer p:last-child{margin-bottom:0}
+.voice-home-note{background:var(--amber-bg);border:2px solid var(--amber);border-radius:var(--radius);padding:14px 16px;margin:12px 0;font-size:17px;line-height:1.45}
+.voice-home-note strong{color:var(--amber)}
+.voice-home-note button{margin-top:10px}
+.setup-cards{display:grid;gap:12px;margin:14px 0}
+@media(min-width:720px){.setup-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.setup-card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px}
+.setup-card.iphone{border-color:var(--purple)}
+.setup-card.android{border-color:var(--green)}
+.setup-card.handsfree{border-color:var(--blue)}
+.setup-card.test{border-color:var(--amber)}
+.setup-card .sc-kicker{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--dim);margin:0}
+.setup-card .sc-title{font-size:23px;font-weight:900;line-height:1.15;margin:0}
+.setup-card .sc-desc{font-size:17px;color:var(--muted);margin:0;line-height:1.4}
+.setup-card .sc-say{font-size:18px;font-weight:800;margin:0}
+.setup-card .sc-say span{color:var(--amber)}
+.setup-card ol{margin:4px 0 0;padding-left:22px}
+.setup-card ol li{font-size:16px;margin:6px 0;line-height:1.4}
+.setup-btn{display:block;text-align:center;background:var(--amber);color:#1a1000;font-weight:900;font-size:20px;border-radius:14px;padding:16px 14px;text-decoration:none;margin-top:auto;border:none;cursor:pointer;font-family:inherit;width:100%}
+.setup-btn:active{transform:scale(.985)}
+.setup-btn.secondary{background:var(--panel2);color:#fff;border:2px solid var(--line);font-size:18px}
+.setup-card .sc-note{font-size:15px;color:var(--dim);margin:0;line-height:1.4}
+html[data-hatch-target="display_glasses"] .voice-disclaimer,html[data-hatch-target="display_glasses"] .voice-home-note{display:none}
+html[data-hatch-target="display_glasses"] .setup-cards{grid-template-columns:1fr}
 
 /* big tiles — always 2 per row, sized to fit any phone width */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
@@ -597,6 +625,7 @@ html[data-hatch-target="display_glasses"] .install-pop{display:none !important}
   </div>
 
   <p style="color:var(--muted);font-size:16px">Voice: tap <strong style="color:#fff">🎙 Voice</strong> above and say a heading — &ldquo;opioid overdose,&rdquo; &ldquo;using Narcan,&rdquo; &ldquo;get Narcan free,&rdquo; &ldquo;check a mix,&rdquo; &ldquo;drug guide,&rdquo; &ldquo;stop a bad trip,&rdquo; &ldquo;numbers to call.&rdquo;</p>
+  <div class="voice-home-note"><strong>Launching by voice from outside the app needs setup first.</strong> Saying &ldquo;Hey Siri, Dr Wren&rdquo; or &ldquo;Hey Google, Dr Wren&rdquo; will not work until you create a one-time shortcut — it takes about a minute, in a calm moment, not during an emergency.<br><button class="voicebtn" type="button" data-go="s-voicelaunch" style="min-height:52px">Set up voice launch — one-tap cards →</button></div>
 </section>
 
 <!-- ============ OPIOID ============ -->
@@ -1309,7 +1338,70 @@ html[data-hatch-target="display_glasses"] .install-pop{display:none !important}
   <p class="say">&ldquo;Dr Wren, someone is in trouble&rdquo;</p>
   <h2>Launch Dr. Wren by voice</h2>
   <p class="lede">Say the words, she opens. A web app can&rsquo;t teach Siri or Google a new wake phrase by itself — but a one-time shortcut you make in about a minute does exactly that.</p>
+  <div class="voice-disclaimer" role="note" aria-label="Voice launch setup disclaimer">
+    <p class="vd-title">⚠ Voice launch does not work until you set it up first</p>
+    <p><strong>Shortcuts are not automatic and nothing is pre-installed.</strong> If you have not created the shortcut below, saying &ldquo;Hey Siri, Dr Wren&rdquo; or &ldquo;Hey Google, Dr Wren&rdquo; will not open this app — your phone will search the web, open something else, or say it cannot find it.</p>
+    <p>Set it up once, now, in a calm moment — then test it. Do not try to create a shortcut for the first time during an emergency. In an emergency, call 911 first and tap Dr. Wren on your home screen.</p>
+    <p>Already set up and tested? You are ready. Not set up yet? Use a one-tap card below.</p>
+  </div>
+  <h3 style="margin-top:22px">One-tap setup — pick your phone</h3>
+  <p style="color:var(--muted);font-size:17px;margin:0 0 4px">Each card opens the right app or settings for you. You still confirm the last few taps — phones do not let a website create a Siri or Google shortcut for you — but the card gets you to the exact starting screen in one tap.</p>
+  <div class="setup-cards">
+    <article class="setup-card iphone">
+      <p class="sc-kicker">iPhone · Start here</p>
+      <h4 class="sc-title">1. Create the Siri Shortcut</h4>
+      <p class="sc-desc">Opens Apple Shortcuts ready to create. This is the shortcut that makes voice launch work.</p>
+      <p class="sc-say">You will say: <span>&ldquo;Hey Siri, Dr Wren&rdquo;</span></p>
+      <ol>
+        <li>Tap the button below — Shortcuts opens on the create screen.</li>
+        <li>Tap Add Action, search Open URLs, and tap it.</li>
+        <li>Paste this address: seansclawy-collab.github.io</li>
+        <li>Rename the shortcut Dr Wren and tap Done.</li>
+      </ol>
+      <a class="setup-btn" href="shortcuts://create-shortcut">Create “Dr Wren” in Shortcuts →</a>
+      <p class="sc-note">Button does nothing? Open the Shortcuts app by hand and follow the same steps in the full guide below.</p>
+      <button class="setup-btn secondary" type="button" data-go="s-install">Install Dr. Wren first — do this before the shortcut</button>
+    </article>
+    <article class="setup-card android">
+      <p class="sc-kicker">Android · Start here</p>
+      <h4 class="sc-title">2. Create the Google Routine</h4>
+      <p class="sc-desc">Opens Google Assistant so you can add a routine that opens Dr. Wren when you say the phrase.</p>
+      <p class="sc-say">You will say: <span>&ldquo;Hey Google, Dr Wren, someone is in trouble&rdquo;</span></p>
+      <ol>
+        <li>Tap the button below — Google Assistant opens.</li>
+        <li>Go to Settings → Google Assistant → Routines → New routine.</li>
+        <li>Add the starter phrase above, then add the action to open Dr Wren.</li>
+        <li>Save the routine and test it out loud.</li>
+      </ol>
+      <a class="setup-btn" href="https://assistant.google.com/" target="_blank" rel="noopener">Open Google Assistant →</a>
+      <p class="sc-note">Menus vary by phone maker. If your phone offers no routine that opens a home-screen web app, see the Android note in the full guide below.</p>
+      <button class="setup-btn secondary" type="button" data-go="s-install">Install Dr. Wren first — do this before the routine</button>
+    </article>
+    <article class="setup-card handsfree">
+      <p class="sc-kicker">iPhone · After Card 1</p>
+      <h4 class="sc-title">3. Hands-free — no speaking</h4>
+      <p class="sc-desc">Once the Siri Shortcut exists, you can also open Dr. Wren with a press or a tap on the back of the phone.</p>
+      <ol>
+        <li>Action Button (iPhone 15 Pro and later): Settings → Action Button → Shortcut → Dr Wren.</li>
+        <li>Back Tap: Settings → Accessibility → Touch → Back Tap → Double Tap → Dr Wren.</li>
+      </ol>
+      <a class="setup-btn" href="shortcuts://">Open Shortcuts — check “Dr Wren” exists →</a>
+      <p class="sc-note">Settings cannot be opened to the exact page from a website — follow the paths above after confirming the shortcut exists.</p>
+    </article>
+    <article class="setup-card test">
+      <p class="sc-kicker">Everyone · Finish here</p>
+      <h4 class="sc-title">4. Test it now, before you need it</h4>
+      <p class="sc-desc">Lock your phone, then say your phrase out loud — through AirPods or your phone speaker. Dr. Wren should open to this home screen.</p>
+      <ol>
+        <li>If she opens: you are set. Voice launch is ready.</li>
+        <li>If she does not open: the shortcut was not saved, was named differently, or the phrase does not match — redo Card 1 or 2 and test again.</li>
+        <li>Never rely on voice alone — keep Dr. Wren on your home screen as the backup tap.</li>
+      </ol>
+      <button class="setup-btn secondary" type="button" data-go="s-home">Go to Home — then lock and test →</button>
+    </article>
+  </div>
   <div class="note"><strong>Do this once, use it forever:</strong> install Dr. Wren first, then make the shortcut below. After that, your voice command opens her — even through AirPods. <button class="textlink" data-go="s-install">Install this app first →</button></div>
+  <h3>Full step-by-step guide</h3>
   <div class="steps"><h3>On iPhone — Siri Shortcut</h3>
     <ol>
       <li><strong>Install Dr. Wren first</strong> so she is on your home screen.</li>
@@ -2094,6 +2186,8 @@ var ES10={"⚠ Study warning — coaster tests:":"⚠ Advertencia de un estudio 
 for(var k in ES10){ ES[k]=ES10[k]; }
 var ES11={"Save Dr. Wren to your phone":"Guarda Dr. Wren en tu teléfono","Put her on your home screen — free, no account. Once installed she works with no signal: overdose steps, the mix checker and Narcan directions, one tap away.":"Ponla en tu pantalla de inicio — gratis, sin cuenta. Una vez instalada funciona sin señal: pasos ante una sobredosis, el verificador de mezclas y las instrucciones de Narcan, a un toque.","On iPhone, in Safari:":"En iPhone, en Safari:","Tap Share — the square with an arrow pointing up, at the bottom of the screen.":"Toca Compartir — el cuadrado con una flecha hacia arriba, en la parte inferior de la pantalla.","Tap Add to Home Screen, then tap Add.":"Toca Añadir a pantalla de inicio y luego toca Añadir.","Open Dr. Wren from your home screen — she works with no signal.":"Abre Dr. Wren desde tu pantalla de inicio — funciona sin señal.","Install Dr. Wren":"Instalar Dr. Wren","See how to install":"Ver cómo instalarla","Not now":"Ahora no","Installed. Find Dr. Wren on your home screen, like any other app.":"Instalada. Encuentra Dr. Wren en tu pantalla de inicio, como cualquier otra aplicación."};
 for(var k in ES11){ ES[k]=ES11[k]; }
+var ES12={"⚠ Voice launch does not work until you set it up first":"⚠ Abrir por voz no funciona hasta que lo configuras primero","Shortcuts are not automatic and nothing is pre-installed.":"Los atajos no son automáticos y nada viene preinstalado.","Launching by voice from outside the app needs setup first.":"Abrir por voz desde fuera de la aplicación necesita configuración primero.","One-tap setup — pick your phone":"Configuración en un toque — elige tu teléfono","Create the Siri Shortcut":"Crea el atajo de Siri","Create the Google Routine":"Crea la rutina de Google","Hands-free — no speaking":"Manos libres — sin hablar","Test it now, before you need it":"Pruébalo ahora, antes de necesitarlo","Full step-by-step guide":"Guía completa paso a paso","Set up voice launch — one-tap cards →":"Configurar apertura por voz — tarjetas en un toque →","Create “Dr Wren” in Shortcuts →":"Crear «Dr Wren» en Atajos →","Open Google Assistant →":"Abrir el Asistente de Google →","Open Shortcuts — check “Dr Wren” exists →":"Abrir Atajos — comprueba que «Dr Wren» existe →","Go to Home — then lock and test →":"Ir a Inicio — luego bloquea y prueba →","Install Dr. Wren first — do this before the shortcut":"Instala Dr. Wren primero — haz esto antes del atajo","Install Dr. Wren first — do this before the routine":"Instala Dr. Wren primero — haz esto antes de la rutina"};
+for(var k in ES12){ ES[k]=ES12[k]; }
 var curLang='en';
 var langBtn=document.getElementById('langBtn');
 function walkText(fn){
