@@ -1,7 +1,9 @@
 /* Dr. Wren — Harm Reduction & Overdose Help: service worker. The whole app works offline after first load. */
-const CACHE = 'dr-wren-v22';
+const CACHE = 'dr-wren-v23';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-maskable.svg'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
+/* No skipWaiting: a version found by the page's periodic update check stages
+   as a waiting worker and takes over on the next launch, never mid-session. */
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
