@@ -1,5 +1,5 @@
 /* Dr. Wren — Harm Reduction & Overdose Help: service worker. The whole app works offline after first load. */
-const CACHE = 'dr-wren-v56';
+const CACHE = 'dr-wren-v57';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-maskable.svg'];
 /* No skipWaiting: a version found by the page's periodic update check stages
    as a waiting worker and takes over on the next launch, never mid-session. */
