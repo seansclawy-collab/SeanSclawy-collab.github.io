@@ -607,6 +607,19 @@ svg.ic.vsym{margin-right:8px;margin-inline-end:0}
 .checkrow .cb .ic{width:27px;height:27px;margin-inline-end:0;vertical-align:0}
 .tb-dismiss .ic{margin-inline-end:0;width:20px;height:20px}
 .lang-check .ic{margin-inline-end:0}
+
+/* === v52: learning-moment encouragements ("eggs") — a small mascot toast
+   shown only when someone finishes learning something (a mix check, the
+   test-strip guide, a guide card read through, The Day After). Never on
+   emergency screens, never while the red Narcan banner is up, never while
+   a timer is due. pointer-events:none — it can never block a tap; any tap
+   anywhere dismisses it; it fades on its own. State lives in memory only:
+   nothing is persisted, counted, or sent anywhere. */
+.egg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:65;display:flex;align-items:center;gap:11px;max-width:min(92vw,440px);background:var(--panel);border:2px solid #2dd4bf;border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.egg.show{opacity:1;visibility:visible}
+.egg-img{width:54px;height:54px;flex:none;border-radius:50%;background:#fff;object-fit:cover}
+.egg-text{font-size:16px;font-weight:700;line-height:1.35;color:var(--text)}
+@media (prefers-reduced-motion:reduce){.egg{transition:none}}
 </style>
 
 </head>
@@ -675,7 +688,7 @@ svg.ic.vsym{margin-right:8px;margin-inline-end:0}
     <div class="menu-divider"></div>
     <button class="menu-item" type="button" id="menuCheckUpdates">Check for updates</button>
     <p class="update-status" id="updateStatus" aria-live="polite"></p>
-    <p class="menu-version" id="menuVersionLine">Dr. Wren v51</p>
+    <p class="menu-version" id="menuVersionLine">Dr. Wren v52</p>
   </nav>
   <div class="lang-panel" id="langPanel"></div>
   <div class="top-actions">
@@ -688,6 +701,7 @@ svg.ic.vsym{margin-right:8px;margin-inline-end:0}
   <button type="button" class="tb-main" id="tbMain"><span class="tb-time" id="tbTime">0:00</span><span class="tb-label" id="tbLabel"></span><span class="tb-more" id="tbMore" hidden></span></button>
   <button type="button" class="tb-dismiss" id="tbDismiss" hidden aria-label="Dismiss"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
 </div>
+<div class="egg" id="eggToast" role="status" aria-live="polite"><img class="egg-img" id="eggImg" alt="" width="54" height="54"><span class="egg-text" id="eggText"></span></div>
 
 <main>
 
@@ -3093,6 +3107,7 @@ document.getElementById('checkBtn').addEventListener('click',function(){
   if(top.code==='D'||top.code==='U') html+='<div class="why"><strong>'+tr('If someone has already taken these and is unwell: call 911 or Poison Control 1-800-222-1222.')+'</strong></div>';
   v.innerHTML=html;
   v.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(typeof eggMoment==='function') eggMoment('check');
 });
 
 /* ---------- Voice navigation ---------- */
@@ -3173,9 +3188,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1MSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1Mic7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1MSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1Mic7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
     }).catch(function(){ /* page still works online; install via manifest remains */ }).then(function(registration){
       if(!registration||typeof registration.update!=='function') return;
       function check(){
@@ -5081,6 +5096,32 @@ var V50_TL={"Overdose help & drug-mix checker":"Tulong sa overdose at mix checke
 for(var k in V50_TL){ TL[k]=V50_TL[k]; }
 var V50_KO={"Overdose help & drug-mix checker":"과다복용 도움 및 혼합 검사기","Good Samaritan laws by state and territory":"주와 영토별 선한 사마리아인 법"};
 for(var k in V50_KO){ KO[k]=V50_KO[k]; }
+var V52_ES={"Good checking. Knowing the mix is how people look out for each other.":"Bien hecho al revisar. Conocer la mezcla es una forma de cuidarse entre todos.","Nice work — checking first can change a whole night.":"Buen trabajo — revisar antes puede cambiar toda una noche.","That's the habit that keeps people safe. Well done.":"Ese es el hábito que mantiene a la gente segura. Bien hecho.","Good work. Testing first is taking care of your people.":"Buen trabajo. Hacer la prueba primero es cuidar a tu gente.","You can read a strip now — that's real protection.":"Ya sabes leer una tira — eso es protección de verdad.","Careful and prepared. That's exactly right.":"Con cuidado y preparación. Así es exactamente.","Good reading. Knowing a drug ahead of time is the whole idea.":"Buena lectura. Conocer una droga de antemano es la idea central.","That's knowledge you'll have when it counts. Nice work.":"Es un conocimiento que tendrás cuando cuente. Buen trabajo.","Learning ahead of time is how people stay safe.":"Aprender de antemano es como la gente se mantiene segura.","The day after matters too. Take it gently.":"El día después también importa. Tómalo con calma.","Looking after yourself afterwards is part of the care.":"Cuidarte después también es parte del cuidado.","Rest, food, water, kindness — you're doing it right.":"Descanso, comida, agua, amabilidad — lo estás haciendo bien."};
+for(var k in V52_ES){ ES[k]=V52_ES[k]; }
+var V52_FR={"Good checking. Knowing the mix is how people look out for each other.":"Bien joué. Connaître le mélange, c'est comme ça qu'on veille les uns sur les autres.","Nice work — checking first can change a whole night.":"Beau travail — vérifier d'abord peut changer toute une soirée.","That's the habit that keeps people safe. Well done.":"C'est l'habitude qui garde les gens en sécurité. Bravo.","Good work. Testing first is taking care of your people.":"Beau travail. Tester d'abord, c'est prendre soin de tes proches.","You can read a strip now — that's real protection.":"Tu sais lire une bandelette maintenant — c'est une vraie protection.","Careful and prepared. That's exactly right.":"Prudent et préparé. C'est exactement ça.","Good reading. Knowing a drug ahead of time is the whole idea.":"Bonne lecture. Connaître une drogue à l'avance, c'est tout l'intérêt.","That's knowledge you'll have when it counts. Nice work.":"C'est un savoir que tu auras quand ça comptera. Beau travail.","Learning ahead of time is how people stay safe.":"Apprendre à l'avance, c'est comme ça que les gens restent en sécurité.","The day after matters too. Take it gently.":"Le lendemain compte aussi. Vas-y doucement.","Looking after yourself afterwards is part of the care.":"Prendre soin de toi après fait partie du soin.","Rest, food, water, kindness — you're doing it right.":"Repos, nourriture, eau, douceur — tu fais ce qu'il faut."};
+for(var k in V52_FR){ FR[k]=V52_FR[k]; }
+var V52_PT={"Good checking. Knowing the mix is how people look out for each other.":"Boa verificação. Conhecer a mistura é como as pessoas cuidam umas das outras.","Nice work — checking first can change a whole night.":"Bom trabalho — verificar antes pode mudar uma noite inteira.","That's the habit that keeps people safe. Well done.":"É esse hábito que mantém as pessoas seguras. Muito bem.","Good work. Testing first is taking care of your people.":"Bom trabalho. Testar primeiro é cuidar da sua gente.","You can read a strip now — that's real protection.":"Agora você sabe ler uma fita — isso é proteção de verdade.","Careful and prepared. That's exactly right.":"Cuidado e preparo. É exatamente isso.","Good reading. Knowing a drug ahead of time is the whole idea.":"Boa leitura. Conhecer uma droga antes é a ideia principal.","That's knowledge you'll have when it counts. Nice work.":"É um conhecimento que você terá quando importar. Bom trabalho.","Learning ahead of time is how people stay safe.":"Aprender antes é como as pessoas se mantêm seguras.","The day after matters too. Take it gently.":"O dia seguinte também importa. Vá com calma.","Looking after yourself afterwards is part of the care.":"Cuidar de você depois também faz parte do cuidado.","Rest, food, water, kindness — you're doing it right.":"Descanso, comida, água, gentileza — você está fazendo certo."};
+for(var k in V52_PT){ PT[k]=V52_PT[k]; }
+var V52_ZH={"Good checking. Knowing the mix is how people look out for each other.":"查得好。了解混合用药的影响，正是大家互相照应的方法。","Nice work — checking first can change a whole night.":"做得好——先查一查，能改变一整晚。","That's the habit that keeps people safe. Well done.":"正是这个习惯让大家平安。做得好。","Good work. Testing first is taking care of your people.":"做得好。先检测，就是在照顾你身边的人。","You can read a strip now — that's real protection.":"你现在会看试纸了——这是真正的保护。","Careful and prepared. That's exactly right.":"细心又有准备。完全正确。","Good reading. Knowing a drug ahead of time is the whole idea.":"读得好。提前了解一种药物，正是关键所在。","That's knowledge you'll have when it counts. Nice work.":"这些知识会在关键时刻帮到你。做得好。","Learning ahead of time is how people stay safe.":"提前学习，正是大家保护自己的方法。","The day after matters too. Take it gently.":"第二天同样重要。慢慢来，善待自己。","Looking after yourself afterwards is part of the care.":"事后照顾好自己，也是关怀的一部分。","Rest, food, water, kindness — you're doing it right.":"休息、食物、水、善意——你做得很对。"};
+for(var k in V52_ZH){ ZH[k]=V52_ZH[k]; }
+var V52_AR={"Good checking. Knowing the mix is how people look out for each other.":"أحسنت في التحقق. معرفة الخليط هي طريقة الناس في الاعتناء ببعضهم بعضًا.","Nice work — checking first can change a whole night.":"عمل رائع — التحقق أولًا يمكن أن يغيّر ليلة كاملة.","That's the habit that keeps people safe. Well done.":"هذه هي العادة التي تُبقي الناس آمنين. أحسنت.","Good work. Testing first is taking care of your people.":"عمل رائع. الاختبار أولًا هو اعتناء بأهلك وأصحابك.","You can read a strip now — that's real protection.":"يمكنك الآن قراءة الشريط — هذه حماية حقيقية.","Careful and prepared. That's exactly right.":"حذر ومستعد. هذا هو الصواب تمامًا.","Good reading. Knowing a drug ahead of time is the whole idea.":"قراءة جيدة. معرفة المخدّر مسبقًا هي الفكرة الأساسية.","That's knowledge you'll have when it counts. Nice work.":"هذه معرفة ستكون لديك عندما يهمّ الأمر. عمل رائع.","Learning ahead of time is how people stay safe.":"التعلّم مسبقًا هو كيف يبقى الناس آمنين.","The day after matters too. Take it gently.":"اليوم التالي مهم أيضًا. خذ الأمور برويّة.","Looking after yourself afterwards is part of the care.":"الاعتناء بنفسك بعد ذلك جزء من الرعاية.","Rest, food, water, kindness — you're doing it right.":"الراحة والطعام والماء واللطف — أنت تفعل الصواب."};
+for(var k in V52_AR){ AR[k]=V52_AR[k]; }
+var V52_DE={"Good checking. Knowing the mix is how people look out for each other.":"Gut geprüft. Den Mix zu kennen heißt, aufeinander aufzupassen.","Nice work — checking first can change a whole night.":"Gute Arbeit — vorher prüfen kann eine ganze Nacht verändern.","That's the habit that keeps people safe. Well done.":"Genau diese Gewohnheit hält Menschen sicher. Gut gemacht.","Good work. Testing first is taking care of your people.":"Gute Arbeit. Erst testen heißt, auf deine Leute aufzupassen.","You can read a strip now — that's real protection.":"Du kannst jetzt einen Teststreifen lesen — das ist echter Schutz.","Careful and prepared. That's exactly right.":"Vorsichtig und vorbereitet. Genau richtig.","Good reading. Knowing a drug ahead of time is the whole idea.":"Gut gelesen. Eine Droge vorher zu kennen ist der ganze Sinn.","That's knowledge you'll have when it counts. Nice work.":"Das ist Wissen, das du hast, wenn es zählt. Gute Arbeit.","Learning ahead of time is how people stay safe.":"Vorher lernen — so bleiben Menschen sicher.","The day after matters too. Take it gently.":"Der Tag danach zählt auch. Lass es ruhig angehen.","Looking after yourself afterwards is part of the care.":"Danach auf dich aufzupassen gehört zur Fürsorge dazu.","Rest, food, water, kindness — you're doing it right.":"Ruhe, Essen, Wasser, Freundlichkeit — du machst es richtig."};
+for(var k in V52_DE){ DE[k]=V52_DE[k]; }
+var V52_HI={"Good checking. Knowing the mix is how people look out for each other.":"अच्छी जाँच की। मिश्रण को जानना ही एक-दूसरे का ख्याल रखना है।","Nice work — checking first can change a whole night.":"शाबाश — पहले जाँच करना पूरी रात बदल सकता है।","That's the habit that keeps people safe. Well done.":"यही आदत लोगों को सुरक्षित रखती है। बहुत बढ़िया।","Good work. Testing first is taking care of your people.":"शाबाश। पहले परीक्षण करना अपने लोगों का ख्याल रखना है।","You can read a strip now — that's real protection.":"अब तुम स्ट्रिप पढ़ सकते हो — यह असली सुरक्षा है।","Careful and prepared. That's exactly right.":"सावधान और तैयार। बिल्कुल सही।","Good reading. Knowing a drug ahead of time is the whole idea.":"अच्छा पढ़ा। किसी ड्रग को पहले से जानना ही असली बात है।","That's knowledge you'll have when it counts. Nice work.":"यह ज्ञान तब काम आएगा जब ज़रूरत होगी। शाबाश।","Learning ahead of time is how people stay safe.":"पहले से सीखना ही लोगों को सुरक्षित रखता है।","The day after matters too. Take it gently.":"अगला दिन भी मायने रखता है। आराम से लो।","Looking after yourself afterwards is part of the care.":"बाद में अपना ख्याल रखना भी देखभाल का हिस्सा है।","Rest, food, water, kindness — you're doing it right.":"आराम, खाना, पानी, दया — तुम सही कर रहे हो।"};
+for(var k in V52_HI){ HI[k]=V52_HI[k]; }
+var V52_BN={"Good checking. Knowing the mix is how people look out for each other.":"ভালো যাচাই করেছ। মিশ্রণটা জানাই একে অপরের খেয়াল রাখা।","Nice work — checking first can change a whole night.":"দারুণ কাজ — আগে যাচাই করা পুরো একটা রাত বদলে দিতে পারে।","That's the habit that keeps people safe. Well done.":"এই অভ্যাসটাই মানুষকে নিরাপদ রাখে। খুব ভালো।","Good work. Testing first is taking care of your people.":"দারুণ কাজ। আগে পরীক্ষা করাই তোমার মানুষদের যত্ন নেওয়া।","You can read a strip now — that's real protection.":"এখন তুমি স্ট্রিপ পড়তে পারো — এটাই আসল সুরক্ষা।","Careful and prepared. That's exactly right.":"সতর্ক আর প্রস্তুত। একদম ঠিক।","Good reading. Knowing a drug ahead of time is the whole idea.":"ভালো পড়েছ। কোনো ড্রাগ আগে থেকে জানাই আসল কথা।","That's knowledge you'll have when it counts. Nice work.":"এই জ্ঞান তখন কাজে লাগবে যখন দরকার হবে। দারুণ কাজ।","Learning ahead of time is how people stay safe.":"আগে থেকে শেখাই মানুষকে নিরাপদ রাখে।","The day after matters too. Take it gently.":"পরের দিনটাও গুরুত্বপূর্ণ। ধীরে সুস্থে নাও।","Looking after yourself afterwards is part of the care.":"পরে নিজের যত্ন নেওয়াও যত্নের অংশ।","Rest, food, water, kindness — you're doing it right.":"বিশ্রাম, খাবার, পানি, সদয়তা — তুমি ঠিকই করছ।"};
+for(var k in V52_BN){ BN[k]=V52_BN[k]; }
+var V52_RU={"Good checking. Knowing the mix is how people look out for each other.":"Хорошо, что проверил. Знать сочетание — значит заботиться друг о друге.","Nice work — checking first can change a whole night.":"Отличная работа — проверка заранее может изменить всю ночь.","That's the habit that keeps people safe. Well done.":"Именно эта привычка бережёт людей. Молодец.","Good work. Testing first is taking care of your people.":"Отличная работа. Сначала тест — это забота о своих людях.","You can read a strip now — that's real protection.":"Теперь ты умеешь читать тест-полоску — это настоящая защита.","Careful and prepared. That's exactly right.":"Осторожно и подготовленно. Всё правильно.","Good reading. Knowing a drug ahead of time is the whole idea.":"Хорошо прочитал. Знать вещество заранее — в этом вся суть.","That's knowledge you'll have when it counts. Nice work.":"Эти знания будут у тебя, когда это важно. Отличная работа.","Learning ahead of time is how people stay safe.":"Учиться заранее — так люди остаются в безопасности.","The day after matters too. Take it gently.":"Следующий день тоже важен. Не торопись, береги себя.","Looking after yourself afterwards is part of the care.":"Забота о себе после — тоже часть заботы.","Rest, food, water, kindness — you're doing it right.":"Отдых, еда, вода, доброта — ты всё делаешь правильно."};
+for(var k in V52_RU){ RU[k]=V52_RU[k]; }
+var V52_JA={"Good checking. Knowing the mix is how people look out for each other.":"よく確認しました。組み合わせを知ることが、互いを守ることにつながります。","Nice work — checking first can change a whole night.":"いいですね——先に確認することが、一晩を変えることもあります。","That's the habit that keeps people safe. Well done.":"その習慣こそが、人を安全に保ちます。よくできました。","Good work. Testing first is taking care of your people.":"いいですね。先に検査することが、仲間を守ることです。","You can read a strip now — that's real protection.":"ストリップの読み方が分かりました——これは本当の守りになります。","Careful and prepared. That's exactly right.":"慎重で、準備ができています。その通りです。","Good reading. Knowing a drug ahead of time is the whole idea.":"よく読みました。薬物を事前に知ることが、何より大切です。","That's knowledge you'll have when it counts. Nice work.":"その知識は、いざという時に役立ちます。いいですね。","Learning ahead of time is how people stay safe.":"事前に学ぶことが、人を安全に保ちます。","The day after matters too. Take it gently.":"翌日も大切です。無理をせず、ゆっくり過ごしてください。","Looking after yourself afterwards is part of the care.":"その後に自分のケアをすることも、大切なケアの一部です。","Rest, food, water, kindness — you're doing it right.":"休息、食事、水、思いやり——その調子で大丈夫です。"};
+for(var k in V52_JA){ JA[k]=V52_JA[k]; }
+var V52_VI={"Good checking. Knowing the mix is how people look out for each other.":"Kiểm tra tốt lắm. Hiểu rõ hỗn hợp là cách mọi người chăm sóc lẫn nhau.","Nice work — checking first can change a whole night.":"Làm tốt lắm — kiểm tra trước có thể thay đổi cả một đêm.","That's the habit that keeps people safe. Well done.":"Chính thói quen đó giữ mọi người an toàn. Làm tốt lắm.","Good work. Testing first is taking care of your people.":"Làm tốt lắm. Xét nghiệm trước là chăm sóc người của mình.","You can read a strip now — that's real protection.":"Giờ bạn đã biết đọc que thử — đó là sự bảo vệ thật sự.","Careful and prepared. That's exactly right.":"Cẩn thận và chuẩn bị sẵn. Chính xác như vậy.","Good reading. Knowing a drug ahead of time is the whole idea.":"Đọc tốt lắm. Biết trước về một chất là điều cốt lõi.","That's knowledge you'll have when it counts. Nice work.":"Đó là kiến thức bạn sẽ có khi cần đến. Làm tốt lắm.","Learning ahead of time is how people stay safe.":"Học trước là cách mọi người giữ an toàn.","The day after matters too. Take it gently.":"Ngày hôm sau cũng quan trọng. Hãy nhẹ nhàng thôi.","Looking after yourself afterwards is part of the care.":"Chăm sóc bản thân sau đó cũng là một phần của sự chăm sóc.","Rest, food, water, kindness — you're doing it right.":"Nghỉ ngơi, đồ ăn, nước, sự tử tế — bạn đang làm đúng."};
+for(var k in V52_VI){ VI[k]=V52_VI[k]; }
+var V52_TL={"Good checking. Knowing the mix is how people look out for each other.":"Magandang pagsusuri. Ang pag-alam sa halo ay paraan ng pag-aalaga sa isa't isa.","Nice work — checking first can change a whole night.":"Magaling — ang pagsusuri muna ay maaaring magbago ng buong gabi.","That's the habit that keeps people safe. Well done.":"Iyang ugali ang nagpapanatiling ligtas sa mga tao. Magaling.","Good work. Testing first is taking care of your people.":"Magaling. Ang pag-test muna ay pag-aalaga sa mga tao mo.","You can read a strip now — that's real protection.":"Marunong ka nang magbasa ng strip — tunay na proteksyon iyan.","Careful and prepared. That's exactly right.":"Maingat at handa. Eksakto iyan.","Good reading. Knowing a drug ahead of time is the whole idea.":"Magandang pagbabasa. Ang pag-alam sa droga nang maaga ang buong punto.","That's knowledge you'll have when it counts. Nice work.":"Iyan ay kaalamang magkakaroon ka kapag mahalaga. Magaling.","Learning ahead of time is how people stay safe.":"Ang pagkatuto nang maaga ang nagpapanatiling ligtas sa mga tao.","The day after matters too. Take it gently.":"Mahalaga rin ang kinabukasan. Dahan-dahan lang.","Looking after yourself afterwards is part of the care.":"Ang pag-aalaga sa sarili mo pagkatapos ay bahagi ng pag-aalaga.","Rest, food, water, kindness — you're doing it right.":"Pahinga, pagkain, tubig, kabaitan — tama ang ginagawa mo."};
+for(var k in V52_TL){ TL[k]=V52_TL[k]; }
+var V52_KO={"Good checking. Knowing the mix is how people look out for each other.":"잘 확인했어요. 조합을 아는 것이 서로를 돌보는 방법이에요.","Nice work — checking first can change a whole night.":"잘했어요 — 먼저 확인하는 것이 하룻밤을 바꿀 수 있어요.","That's the habit that keeps people safe. Well done.":"그 습관이 사람들을 안전하게 지켜요. 잘했어요.","Good work. Testing first is taking care of your people.":"잘했어요. 먼저 검사하는 것이 내 사람들을 돌보는 거예요.","You can read a strip now — that's real protection.":"이제 스트립을 읽을 수 있어요 — 진짜 보호가 돼요.","Careful and prepared. That's exactly right.":"조심스럽고 준비됐어요. 정확히 그래요.","Good reading. Knowing a drug ahead of time is the whole idea.":"잘 읽었어요. 약물을 미리 아는 것이 핵심이에요.","That's knowledge you'll have when it counts. Nice work.":"그 지식은 중요할 때 도움이 될 거예요. 잘했어요.","Learning ahead of time is how people stay safe.":"미리 배우는 것이 사람들을 안전하게 해요.","The day after matters too. Take it gently.":"다음 날도 중요해요. 천천히, 무리하지 마세요.","Looking after yourself afterwards is part of the care.":"이후에 자신을 돌보는 것도 돌봄의 일부예요.","Rest, food, water, kindness — you're doing it right.":"휴식, 음식, 물, 다정함 — 잘하고 있어요."};
+for(var k in V52_KO){ KO[k]=V52_KO[k]; }
 var EN={"menu.checkUpdates":"Check for updates","update.checking":"Checking for updates…","update.offline":"You're offline — updates need a connection.","update.reloading":"Loading the latest version…","print.title":"Print your own","print.card":"Save business card","print.banner":"Save banner","print.note":"Print and share — hand them out at events so more people find this."};
 ES["menu.checkUpdates"]="Buscar actualizaciones"; ES["update.checking"]="Buscando actualizaciones…"; ES["update.offline"]="No tienes conexión — las actualizaciones necesitan conexión."; ES["update.reloading"]="Cargando la última versión…";
 FR["menu.checkUpdates"]="Vérifier les mises à jour"; FR["update.checking"]="Vérification des mises à jour…"; FR["update.offline"]="Vous êtes hors ligne — les mises à jour nécessitent une connexion."; FR["update.reloading"]="Chargement de la dernière version…";
@@ -7676,6 +7717,94 @@ document.querySelectorAll('.waittimer').forEach(function(box){
   });
   render();
 });
+
+/* ---------- v52: learning-moment encouragements ("eggs") ----------
+   A small mascot moment when someone finishes LEARNING something: a mix
+   check completed, the test-strip guide read to the end, a Drug Guide
+   card read through, or The Day After opened. The guardrails: those
+   are for the learning, not the emergencies.
+   - NEVER on an Emergency-section screen, NEVER while the red Narcan
+     banner is active, NEVER while any timer is due. When in doubt, the
+     egg does not fire.
+   - Subtle and never blocking: pointer-events none, any tap anywhere
+     dismisses it, and it fades by itself after a few seconds.
+   - No tracking and nothing persisted: the seen-flags and the cooldown
+     live only in this closure's variables. Nothing is written anywhere,
+     nothing is sent anywhere, and there are no analytics hooks.
+   - Each trigger family fires at most once per session, with a cooldown
+     between any two eggs.
+   Read-through proxies (honest, in-session): a guide card counts as
+   read when it is open AND its final block (the Harm reduction list at
+   the card's foot) has scrolled into view; the strip guide counts as
+   finished when its last block (the closing notes at the screen's foot)
+   has scrolled into view. The mascot is the app's own brand portrait,
+   reused from the topbar icon at runtime — no new image bytes. */
+(function(){
+  var EMERGENCY={'s-symptoms':1,'s-opioid':1,'s-stim':1,'s-sedative':1,'s-psych':1,'s-dissoc':1,'s-unknown':1,'s-friend':1,'s-narcan':1,'s-breathe':1,'s-call911':1,'s-heat':1,'s-serotonin':1,'s-stop':1};
+  var LINES={
+    check:["Good checking. Knowing the mix is how people look out for each other.","Nice work — checking first can change a whole night.","That's the habit that keeps people safe. Well done."],
+    strips:["Good work. Testing first is taking care of your people.","You can read a strip now — that's real protection.","Careful and prepared. That's exactly right."],
+    guide:["Good reading. Knowing a drug ahead of time is the whole idea.","That's knowledge you'll have when it counts. Nice work.","Learning ahead of time is how people stay safe."],
+    dayafter:["The day after matters too. Take it gently.","Looking after yourself afterwards is part of the care.","Rest, food, water, kindness — you're doing it right."]
+  };
+  var toast=document.getElementById('eggToast'), img=document.getElementById('eggImg'), txt=document.getElementById('eggText');
+  if(!toast||!txt) return;
+  var brand=document.querySelector('.brand-icon');
+  if(img&&brand&&brand.getAttribute('src')) img.setAttribute('src',brand.getAttribute('src'));
+  var seen={}, lastShown=0, visible=false, fadeTimer=null, watchTimer=null;
+  var GAP=30000, SHOWMS=4600;
+  function activeScreen(){ var s=document.querySelector('section.screen.active'); return s?s.id:''; }
+  function blocked(){
+    if(EMERGENCY[activeScreen()]) return true;
+    try{
+      if(typeof tbEl!=='undefined'&&tbEl&&!tbEl.hidden&&tbEl.classList.contains('narcan')) return true;
+      if(typeof WT_TIMERS!=='undefined'&&WT_TIMERS){ for(var i=0;i<WT_TIMERS.length;i++){ var t=WT_TIMERS[i]; if(t.isDue&&t.isDue()) return true; if(t.narcan&&t.isOn&&t.isOn()) return true; } }
+    }catch(e){}
+    return false;
+  }
+  function hide(){
+    if(!visible) return;
+    visible=false; toast.classList.remove('show');
+    if(fadeTimer){ clearTimeout(fadeTimer); fadeTimer=null; }
+    if(watchTimer){ clearInterval(watchTimer); watchTimer=null; }
+  }
+  function eggMoment(kind){
+    var lines=LINES[kind]; if(!lines) return;
+    if(seen[kind]) return;
+    if(visible) return;
+    if(document.visibilityState&&document.visibilityState!=='visible') return;
+    var now=Date.now();
+    if(lastShown&&now-lastShown<GAP) return;
+    if(blocked()) return;
+    seen[kind]=1; lastShown=now;
+    txt.textContent=tr(lines[Math.floor(Math.random()*lines.length)]);
+    toast.classList.add('show'); visible=true;
+    fadeTimer=setTimeout(hide,SHOWMS);
+    watchTimer=setInterval(function(){ if(blocked()) hide(); },400);
+  }
+  window.eggMoment=eggMoment;
+  document.addEventListener('pointerdown',function(){ if(visible) hide(); },true);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el=en.target;
+        if(el.getAttribute('data-egg')==='strips'){ if(activeScreen()==='s-strips') eggMoment('strips'); }
+        else if(el.getAttribute('data-egg')==='guide'){ var card=el.closest?el.closest('details.drug'):null; if(card&&card.open&&activeScreen()==='s-guide') eggMoment('guide'); }
+      });
+    },{threshold:0.2});
+    var stripsScr=document.getElementById('s-strips');
+    if(stripsScr){ var sk=stripsScr.querySelectorAll('.steps,.note,.warnbox'); if(sk.length){ var lastS=sk[sk.length-1]; lastS.setAttribute('data-egg','strips'); io.observe(lastS); } }
+    document.querySelectorAll('details.drug').forEach(function(card){
+      var kids=card.children; if(!kids.length) return;
+      var lastC=kids[kids.length-1]; lastC.setAttribute('data-egg','guide'); io.observe(lastC);
+    });
+  }
+  var daScr=document.getElementById('s-dayafter');
+  if(daScr&&'MutationObserver' in window){
+    new MutationObserver(function(){ if(daScr.classList.contains('active')) eggMoment('dayafter'); }).observe(daScr,{attributes:true,attributeFilter:['class']});
+  }
+})();
 </script>
 <script data-goatcounter="https://drwren.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
