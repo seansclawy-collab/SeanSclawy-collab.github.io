@@ -73,6 +73,9 @@ html[dir="rtl"] .topbar{direction:ltr}
 .menu-group:first-of-type{margin-top:8px}
 .menu-item{display:block;width:100%;text-align:start;background:none;border:none;color:#fff;font-size:19px;font-weight:700;padding:12px 16px;cursor:pointer;font-family:inherit;min-height:52px}
 .menu-item:hover{background:var(--panel2)}
+.menu-divider{border-top:1px solid var(--line);margin:10px 16px 2px}
+.update-status{margin:4px 16px 0;font-size:15px;font-weight:600;color:var(--dim);min-height:20px}
+.menu-version{margin:10px 16px 2px;font-size:13px;color:var(--dim)}
 @media(max-width:360px){.top-left{gap:6px}.menubtn{padding:10px 10px;min-width:48px}}
 @media(max-width:360px){.voicebtn{padding:10px 12px;font-size:15px}.langbtn{padding:10px 10px;font-size:14px}.topbar{padding:10px 10px;gap:8px}.topbar .top-actions{gap:6px}}
 
@@ -594,6 +597,10 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <button class="menu-item" type="button" data-go="s-share">Share &amp; download — QR code</button>
     <button class="menu-item" type="button" data-go="s-install">Install this app</button>
     <button class="menu-item" type="button" data-go="s-voicelaunch">Launch by voice</button>
+    <div class="menu-divider"></div>
+    <button class="menu-item" type="button" id="menuCheckUpdates">Check for updates</button>
+    <p class="update-status" id="updateStatus" aria-live="polite"></p>
+    <p class="menu-version" id="menuVersionLine">Dr. Wren v33</p>
   </nav>
   <div class="lang-panel" id="langPanel"></div>
   <div class="top-actions">
@@ -1730,6 +1737,34 @@ document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('c
   document.addEventListener('click',function(){ closeMenu(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menuPanel.classList.contains('open')){ closeMenu(); menuBtn.focus(); } });
 })();
+function updText(k){
+  var d=(curLang==='es')?ES:(curLang==='fr')?FR:(curLang==='pt')?PT:(curLang==='zh')?ZH:(curLang==='ar')?AR:(curLang==='de')?DE:(curLang==='hi')?HI:(curLang==='bn')?BN:EN;
+  return (d&&d[k]!==undefined)?d[k]:(EN[k]||k);
+}
+/* ---------- Manual update check (menu) ---------- */
+(function(){
+  var btn=document.getElementById('menuCheckUpdates'), st=document.getElementById('updateStatus');
+  if(!btn||!st) return;
+  btn.addEventListener('click',function(){
+    if(!navigator.onLine){ st.textContent=updText('update.offline'); return; }
+    st.textContent=updText('update.checking');
+    function finish(){
+      st.textContent=updText('update.reloading');
+      function go(){ try{ location.replace(location.pathname+'?u='+Date.now()); }catch(e){ location.reload(); } }
+      var jobs=[];
+      try{
+        if('caches' in window){ jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })); }
+        if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){ jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); }
+      }catch(e){}
+      Promise.all(jobs).then(function(){ setTimeout(go,600); },function(){ setTimeout(go,600); });
+    }
+    try{
+      if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration){
+        navigator.serviceWorker.getRegistration().then(function(r){ if(r&&r.update){ r.update().then(finish,finish); } else { finish(); } },function(){ finish(); });
+      } else { finish(); }
+    }catch(e){ finish(); }
+  });
+})();
 /* ---------- Adaptive sizing: fit the screen actually in hand ----------
    The exact phone model isn't exposed to web pages, so fit is derived
    from what is: live viewport size, devicePixelRatio, orientation,
@@ -2538,9 +2573,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdkci13cmVuLXYxNyc7CnZhciBDT1JFID0gWwogICcuLi8nLAogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9xci1zaGFyZS5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXYzMyc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogSGFybSBSZWR1Y3Rpb24gJiBPdmVyZG9zZSBIZWxwIOKAlCBzZXJ2aWNlIHdvcmtlcgogICBDYWNoZXMgdGhlIHdob2xlIGFwcCAoc2luZ2xlLWZpbGUgc2hlbGwgKyBtYW5pZmVzdCArIGljb25zKSBzbyB0aGUKICAgZW1lcmdlbmN5IHByb3RvY29scyBhbmQgdGhlIGZ1bGwgbWl4IGNoZWNrZXIgd29yayB3aXRoIG5vIHNpZ25hbAogICBhZnRlciB0aGUgZmlyc3QgbG9hZC4gVGhlIGFwcCdzIGRhdGEgaXMgYWxsIGluc2lkZSBpbmRleC5odG1sLCBzbwogICBjYWNoaW5nIHRoZSBzaGVsbCBjYWNoZXMgZXZlcnl0aGluZy4KICAgTk9URTogZm9yIGZ1bGwgY29udHJvbCBvZiB0aGUgYXBwIHJvb3QgdGhpcyBmaWxlIHNob3VsZCBiZSBzZXJ2ZWQKICAgZnJvbSB0aGUgYXBwIHJvb3QgYWxvbmdzaWRlIGluZGV4Lmh0bWwuIEl0IGlzIHNoaXBwZWQgaW4gYXNzZXRzLwogICBmb3IgdGhpcyBzdGF0aWMgaG9zdDsgdGhlIHBhZ2UgcmVnaXN0ZXJzIGl0IG9uIGEgYmVzdC1lZmZvcnQgYmFzaXMuICovCnZhciBDQUNIRSA9ICdkci13cmVuLXYxNyc7CnZhciBDT1JFID0gWwogICcuLi8nLAogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9xci1zaGFyZS5wbmcnLAogICcuL2ljb24tNTEyLnBuZycsCiAgJy4vaWNvbi1tYXNrYWJsZS01MTIucG5nJywKICAnLi9hcHBsZS10b3VjaC1pY29uLnBuZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIC8vIE5hdmlnYXRpb25zOiBjYWNoZS1maXJzdCwgZmFsbCBiYWNrIHRvIHRoZSBjYWNoZWQgc2hlbGwgb2ZmbGluZS4KICBpZiAocmVxLm1vZGUgPT09ICduYXZpZ2F0ZScpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBjYWNoZXMubWF0Y2goJy4uL2luZGV4Lmh0bWwnKS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoJy4uL2luZGV4Lmh0bWwnLCBjb3B5KTsgfSk7CiAgICAgICAgICByZXR1cm4gcmVzOwogICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLy8gRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luOiBjYWNoZS1maXJzdCwgdGhlbiBuZXR3b3JrIChhbmQgY2FjaGUgaXQpLgogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIGlmIChjYWNoZWQpIHJldHVybiBjYWNoZWQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLnN0YXR1cyA9PT0gMjAwICYmIG5ldyBVUkwocmVxLnVybCkub3JpZ2luID09PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXYzMyc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
     }).catch(function(){ /* page still works online; install via manifest remains */ }).then(function(registration){
       if(!registration||typeof registration.update!=='function') return;
       function check(){
@@ -4151,6 +4186,15 @@ for(var k in BN14){ BN[k]=BN14[k]; }
 for(var k in BN15){ BN[k]=BN15[k]; }
 for(var k in BN16){ BN[k]=BN16[k]; }
 for(var k in BN17){ BN[k]=BN17[k]; }
+var EN={"menu.checkUpdates":"Check for updates","update.checking":"Checking for updates…","update.offline":"You're offline — updates need a connection.","update.reloading":"Loading the latest version…"};
+ES["menu.checkUpdates"]="Buscar actualizaciones"; ES["update.checking"]="Buscando actualizaciones…"; ES["update.offline"]="No tienes conexión — las actualizaciones necesitan conexión."; ES["update.reloading"]="Cargando la última versión…";
+FR["menu.checkUpdates"]="Vérifier les mises à jour"; FR["update.checking"]="Vérification des mises à jour…"; FR["update.offline"]="Vous êtes hors ligne — les mises à jour nécessitent une connexion."; FR["update.reloading"]="Chargement de la dernière version…";
+PT["menu.checkUpdates"]="Verificar atualizações"; PT["update.checking"]="Verificando atualizações…"; PT["update.offline"]="Você está offline — as atualizações precisam de conexão."; PT["update.reloading"]="Carregando a versão mais recente…";
+ZH["menu.checkUpdates"]="检查更新"; ZH["update.checking"]="正在检查更新…"; ZH["update.offline"]="您已离线 — 更新需要网络连接。"; ZH["update.reloading"]="正在加载最新版本…";
+AR["menu.checkUpdates"]="التحقق من وجود تحديثات"; AR["update.checking"]="جارٍ التحقق من وجود تحديثات…"; AR["update.offline"]="أنت غير متصل — التحديثات تحتاج إلى اتصال."; AR["update.reloading"]="جارٍ تحميل أحدث إصدار…";
+DE["menu.checkUpdates"]="Nach Updates suchen"; DE["update.checking"]="Suche nach Updates…"; DE["update.offline"]="Du bist offline — Updates brauchen eine Verbindung."; DE["update.reloading"]="Die neueste Version wird geladen…";
+HI["menu.checkUpdates"]="अपडेट की जाँच करें"; HI["update.checking"]="अपडेट की जाँच हो रही है…"; HI["update.offline"]="आप ऑफ़लाइन हैं — अपडेट के लिए कनेक्शन चाहिए।"; HI["update.reloading"]="नवीनतम संस्करण लोड हो रहा है…";
+BN["menu.checkUpdates"]="আপডেটের জন্য পরীক্ষা করুন"; BN["update.checking"]="আপডেটের জন্য পরীক্ষা করা হচ্ছে…"; BN["update.offline"]="আপনি অফলাইনে আছেন — আপডেটের জন্য সংযোগ প্রয়োজন।"; BN["update.reloading"]="সর্বশেষ সংস্করণ লোড হচ্ছে…";
 var curLang='en';
 var langBtn=document.getElementById('langBtn');
 function walkText(fn){
@@ -4231,6 +4275,7 @@ function setLang(code){
   } else {
     document.documentElement.lang=code; curLang=code;
   }
+  var ucb=document.getElementById('menuCheckUpdates'); if(ucb&&typeof updText==='function'){ ucb.textContent=updText('menu.checkUpdates'); }
   renderLangBtn();
   renderLangPanel();
 }
