@@ -1,7 +1,7 @@
 {
-  "name": "Dr. Wren \u2014 Harm Reduction & Overdose Help",
+  "name": "Dr. Wren — Overdose help & drug-mix checker",
   "short_name": "Dr. Wren",
-  "description": "Dr. Wren: a free harm-reduction app. Drug interaction checker and step-by-step overdose response help.",
+  "description": "Overdose help & drug-mix checker — Free • Offline • Anonymous",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
