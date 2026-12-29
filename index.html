@@ -384,6 +384,12 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
 .tb-dismiss[hidden]{display:none}
 .timer-banner.due .tb-time{color:var(--amber);animation:wtpulse 1.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.timer-banner.due .tb-time{animation:none}}
+.timer-banner.narcan{background:var(--red-bg);border-bottom-color:var(--red)}
+.timer-banner.narcan .tb-time{color:#ff8a84}
+.timer-banner.narcan .tb-more{background:var(--red);color:#fff}
+.timer-banner.narcan .tb-dismiss{background:var(--red);color:#fff}
+.timer-banner.narcan.due .tb-time{color:#ff8a84;animation:wtpulse 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.timer-banner.narcan.due .tb-time{animation:none}}
 .rt-btn{background:var(--purple);color:#fff;border:none;border-radius:14px;padding:16px 22px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;width:100%}
 .rt-btn.secondary{background:var(--panel2);border:2px solid var(--line);margin-top:10px}
 /* Breathing pacer */
@@ -643,7 +649,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <div class="menu-divider"></div>
     <button class="menu-item" type="button" id="menuCheckUpdates">Check for updates</button>
     <p class="update-status" id="updateStatus" aria-live="polite"></p>
-    <p class="menu-version" id="menuVersionLine">Dr. Wren v48</p>
+    <p class="menu-version" id="menuVersionLine">Dr. Wren v49</p>
   </nav>
   <div class="lang-panel" id="langPanel"></div>
   <div class="top-actions">
@@ -3108,9 +3114,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0OCc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0OSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0OCc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0OSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
     }).catch(function(){ /* page still works online; install via manifest remains */ }).then(function(registration){
       if(!registration||typeof registration.update!=='function') return;
       function check(){
@@ -3145,7 +3151,7 @@ document.querySelectorAll('.redose-timer').forEach(function(box){
   var startBtn=box.querySelector('.rt-start'), resetBtn=box.querySelector('.rt-reset');
   var iv=null, doses=0, remaining=150;
   function fmt(sec){ var m=Math.floor(sec/60), ss=sec%60; return m+':'+(ss<10?'0':'')+ss; }
-  function render(){ timeEl.textContent=fmt(Math.max(0,remaining)); dosesEl.textContent=doses?(tr('Doses given this incident: ')+doses):''; }
+  function render(){ timeEl.textContent=fmt(Math.max(0,remaining)); dosesEl.textContent=doses?(tr('Doses given this incident: ')+doses):''; if(typeof tbRender==='function') tbRender(); }
   function stopIv(){ if(iv){clearInterval(iv); iv=null;} }
   startBtn.addEventListener('click',function(){
     doses++; stopIv(); remaining=150; box.classList.remove('due');
@@ -3156,13 +3162,27 @@ document.querySelectorAll('.redose-timer').forEach(function(box){
       if(remaining===30) statusEl.textContent=tr('30 seconds left — get the next spray ready, in the other nostril.');
       if(remaining<=0){
         stopIv(); box.classList.add('due');
+        if(typeof tbRender==='function') tbRender();
         statusEl.textContent=tr('⏰ TIME — give the next dose now, in the other nostril. Then tap Start again.');
         startBtn.textContent=tr('▶ Start timer — next dose given now');
         buzz([300,100,300,100,500]); beep(880,0.3,0); beep(880,0.3,0.4); beep(1100,0.45,0.8);
       }
     },1000);
+    render();
   });
-  resetBtn.addEventListener('click',function(){ stopIv(); remaining=150; doses=0; box.classList.remove('due'); statusEl.textContent=tr('Gave a dose? Tap Start the moment you give it. Next dose is due in 2–3 minutes if there\u2019s no response.'); startBtn.textContent=tr('▶ Start timer — dose given now'); render(); });
+  function resetRt(){ stopIv(); remaining=150; doses=0; box.classList.remove('due'); statusEl.textContent=tr('Gave a dose? Tap Start the moment you give it. Next dose is due in 2–3 minutes if there\u2019s no response.'); startBtn.textContent=tr('▶ Start timer — dose given now'); render(); }
+  resetBtn.addEventListener('click',resetRt);
+  var rtLabel=box.querySelector('.rt-label');
+  (window.RT_REG=window.RT_REG||[]).push({
+    box:box, card:null, narcan:true,
+    nameEN:'',
+    headEN:rtLabel?rtLabel.textContent.replace(/\s+/g,' ').trim():'Narcan redose timer',
+    getLeft:function(){ return remaining; },
+    isOn:function(){ return iv!==null||box.classList.contains('due'); },
+    isDue:function(){ return box.classList.contains('due'); },
+    dismiss:function(){ resetRt(); },
+    go:function(){ var scr=box.closest?box.closest('section.screen'):null; if(scr&&scr.id) go(scr.id); setTimeout(function(){ try{ box.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} },220); }
+  });
   render();
 });
 
@@ -7458,8 +7478,16 @@ var wtNotifyOK=('Notification' in window) && ('serviceWorker' in navigator);
    ✕ appears only for a finished timer and runs that card's own reset,
    exactly like the card's Dismiss button. Labels reuse the card's own
    strings (drug name + "Wait before more") through tr(), so they follow
-   the current language with no new dictionary keys. */
+   the current language with no new dictionary keys.
+   v49: the Narcan redose timers (a separate .redose-timer component,
+   present on s-opioid and s-narcan) register into the same system via
+   window.RT_REG, drained into WT_TIMERS below. A Narcan entry outranks
+   every guide timer regardless of remaining time and turns the banner
+   red (the app's emergency red — it runs during an active rescue);
+   guide timers keep the amber treatment. The Narcan banner label is
+   the timer's own card label ("Narcan redose timer") through tr(). */
 var WT_TIMERS=[];
+if(window.RT_REG){ for(var rti=0;rti<window.RT_REG.length;rti++) WT_TIMERS.push(window.RT_REG[rti]); window.RT_REG=[]; }
 var tbEl=document.getElementById('timerBanner');
 var tbMain=document.getElementById('tbMain'), tbTime=document.getElementById('tbTime'),
     tbLabel=document.getElementById('tbLabel'), tbMore=document.getElementById('tbMore'),
@@ -7471,13 +7499,14 @@ function tbRender(){
   if(!tbEl) return;
   var act=[];
   for(var i=0;i<WT_TIMERS.length;i++){ if(WT_TIMERS[i].isOn()) act.push(WT_TIMERS[i]); }
-  if(!act.length){ tbEl.hidden=true; tbCurrent=null; return; }
-  act.sort(function(a,b){ var la=a.isDue()?0:a.getLeft(), lb=b.isDue()?0:b.getLeft(); return la-lb; });
+  if(!act.length){ tbEl.hidden=true; tbEl.classList.remove('narcan'); tbCurrent=null; return; }
+  act.sort(function(a,b){ var an=a.narcan?0:1, bn=b.narcan?0:1; if(an!==bn) return an-bn; var la=a.isDue()?0:a.getLeft(), lb=b.isDue()?0:b.getLeft(); return la-lb; });
   var cur=act[0]; tbCurrent=cur;
   var wasHidden=tbEl.hidden;
   tbEl.hidden=false;
   if(wasHidden) tbPlace();
   tbEl.classList.toggle('due',cur.isDue());
+  tbEl.classList.toggle('narcan',!!cur.narcan);
   tbTime.textContent=tbFmt(cur.isDue()?0:cur.getLeft());
   tbLabel.textContent=(cur.nameEN?tr(cur.nameEN)+' · ':'')+tr(cur.headEN);
   var others=act.length-1;
@@ -7488,6 +7517,7 @@ function tbRender(){
 }
 if(tbMain){ tbMain.addEventListener('click',function(){
   if(!tbCurrent) return;
+  if(tbCurrent.go){ tbCurrent.go(); return; }
   var card=tbCurrent.card, box=tbCurrent.box;
   if(card&&card.id&&typeof openGuide==='function'){
     openGuide(card.id);
