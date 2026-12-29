@@ -395,6 +395,12 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
 #s-drink h2{border-bottom:6px solid var(--amber);padding-bottom:8px}
 #s-getnarcan h2{border-bottom:6px solid var(--green);padding-bottom:8px}
 #s-share .qr-card img{width:min(280px,72vw);height:auto;aspect-ratio:1}
+.print-block{margin-top:28px}
+.print-block h3{margin:0 0 6px;font-size:22px}
+.print-note{color:var(--muted);font-size:17px;margin:0 0 14px}
+.print-item{margin:0 0 20px}
+.print-thumb{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:var(--radius);margin:0 0 10px}
+.print-block a.addbtn{display:block;text-align:center;text-decoration:none;color:#fff;margin-top:0}
 
 /* --- Adaptive scale: driven by --u, set per breakpoint + JS device class --- */
 :root{--u:1;--tap:52px;--pad:14px}
@@ -600,7 +606,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <div class="menu-divider"></div>
     <button class="menu-item" type="button" id="menuCheckUpdates">Check for updates</button>
     <p class="update-status" id="updateStatus" aria-live="polite"></p>
-    <p class="menu-version" id="menuVersionLine">Dr. Wren v34</p>
+    <p class="menu-version" id="menuVersionLine">Dr. Wren v35</p>
   </nav>
   <div class="lang-panel" id="langPanel"></div>
   <div class="top-actions">
@@ -1572,6 +1578,18 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     </ol>
   </div>
   <div class="note"><strong>Printing it?</strong> Download the QR above and put it where people gather — a camp board, an event table, a bathroom mirror. Anyone who scans it gets the emergency steps, the mix checker, and the Drug Guide, free, with no account.</div>
+  <div class="print-block">
+    <h3 id="printTitle">Print your own</h3>
+    <p class="print-note" id="printNote">Print and share — hand them out at events so more people find this.</p>
+    <div class="print-item">
+      <img class="print-thumb" src="print/business-card.png" alt="Dr. Wren business card with the app QR code — print it and hand it out">
+      <a class="addbtn" id="printCardBtn" href="print/business-card.png" download="dr-wren-business-card.png">Save business card</a>
+    </div>
+    <div class="print-item">
+      <img class="print-thumb" src="print/banner.png" alt="Dr. Wren banner with the app QR code — print it for an event table or wall">
+      <a class="addbtn" id="printBannerBtn" href="print/banner.png" download="dr-wren-banner.png">Save banner</a>
+    </div>
+  </div>
 </section>
 
 <!-- ============ INSTALL ============ -->
@@ -2578,9 +2596,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXYzNCc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXYzNSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXYzNCc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXYzNSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
     }).catch(function(){ /* page still works online; install via manifest remains */ }).then(function(registration){
       if(!registration||typeof registration.update!=='function') return;
       function check(){
@@ -4227,7 +4245,7 @@ for(var k in RU14){ RU[k]=RU14[k]; }
 for(var k in RU15){ RU[k]=RU15[k]; }
 for(var k in RU16){ RU[k]=RU16[k]; }
 for(var k in RU17){ RU[k]=RU17[k]; }
-var EN={"menu.checkUpdates":"Check for updates","update.checking":"Checking for updates…","update.offline":"You're offline — updates need a connection.","update.reloading":"Loading the latest version…"};
+var EN={"menu.checkUpdates":"Check for updates","update.checking":"Checking for updates…","update.offline":"You're offline — updates need a connection.","update.reloading":"Loading the latest version…","print.title":"Print your own","print.card":"Save business card","print.banner":"Save banner","print.note":"Print and share — hand them out at events so more people find this."};
 ES["menu.checkUpdates"]="Buscar actualizaciones"; ES["update.checking"]="Buscando actualizaciones…"; ES["update.offline"]="No tienes conexión — las actualizaciones necesitan conexión."; ES["update.reloading"]="Cargando la última versión…";
 FR["menu.checkUpdates"]="Vérifier les mises à jour"; FR["update.checking"]="Vérification des mises à jour…"; FR["update.offline"]="Vous êtes hors ligne — les mises à jour nécessitent une connexion."; FR["update.reloading"]="Chargement de la dernière version…";
 PT["menu.checkUpdates"]="Verificar atualizações"; PT["update.checking"]="Verificando atualizações…"; PT["update.offline"]="Você está offline — as atualizações precisam de conexão."; PT["update.reloading"]="Carregando a versão mais recente…";
@@ -4237,6 +4255,15 @@ DE["menu.checkUpdates"]="Nach Updates suchen"; DE["update.checking"]="Suche nach
 HI["menu.checkUpdates"]="अपडेट की जाँच करें"; HI["update.checking"]="अपडेट की जाँच हो रही है…"; HI["update.offline"]="आप ऑफ़लाइन हैं — अपडेट के लिए कनेक्शन चाहिए।"; HI["update.reloading"]="नवीनतम संस्करण लोड हो रहा है…";
 BN["menu.checkUpdates"]="আপডেটের জন্য পরীক্ষা করুন"; BN["update.checking"]="আপডেটের জন্য পরীক্ষা করা হচ্ছে…"; BN["update.offline"]="আপনি অফলাইনে আছেন — আপডেটের জন্য সংযোগ প্রয়োজন।"; BN["update.reloading"]="সর্বশেষ সংস্করণ লোড হচ্ছে…";
 RU["menu.checkUpdates"]="Проверить обновления"; RU["update.checking"]="Проверка обновлений…"; RU["update.offline"]="Вы не в сети — для обновлений нужно подключение."; RU["update.reloading"]="Загрузка последней версии…";
+ES["print.title"]="Imprime los tuyos"; ES["print.card"]="Guardar tarjeta"; ES["print.banner"]="Guardar pancarta"; ES["print.note"]="Imprime y comparte — repártelos en eventos para que más personas lo encuentren.";
+FR["print.title"]="Imprimez les vôtres"; FR["print.card"]="Enregistrer la carte"; FR["print.banner"]="Enregistrer la bannière"; FR["print.note"]="Imprimez et partagez — distribuez-les lors d'événements pour que plus de gens le trouvent.";
+PT["print.title"]="Imprima os seus"; PT["print.card"]="Salvar cartão"; PT["print.banner"]="Salvar faixa"; PT["print.note"]="Imprima e compartilhe — distribua em eventos para mais pessoas encontrarem.";
+ZH["print.title"]="自行打印"; ZH["print.card"]="保存名片图"; ZH["print.banner"]="保存横幅图"; ZH["print.note"]="打印并分享 — 在活动上发出去，让更多人找到它。";
+AR["print.title"]="اطبع نسختك"; AR["print.card"]="حفظ بطاقة العمل"; AR["print.banner"]="حفظ اللافتة"; AR["print.note"]="اطبع وشارك — وزّعها في الفعاليات حتى يجدها المزيد من الناس.";
+DE["print.title"]="Selbst ausdrucken"; DE["print.card"]="Visitenkarte speichern"; DE["print.banner"]="Banner speichern"; DE["print.note"]="Ausdrucken und teilen — verteile sie auf Events, damit mehr Menschen das finden.";
+HI["print.title"]="खुद प्रिंट करें"; HI["print.card"]="बिज़नेस कार्ड सहेजें"; HI["print.banner"]="बैनर सहेजें"; HI["print.note"]="प्रिंट करें और बाँटें — इवेंट्स में बाँटें ताकि ज़्यादा लोग इसे पा सकें।";
+BN["print.title"]="নিজে প্রিন্ট করুন"; BN["print.card"]="বিজনেস কার্ড সংরক্ষণ করুন"; BN["print.banner"]="ব্যানার সংরক্ষণ করুন"; BN["print.note"]="প্রিন্ট করে ভাগ করুন — ইভেন্টে বিলিয়ে দিন যাতে আরও মানুষ এটি খুঁজে পায়।";
+RU["print.title"]="Распечатайте сами"; RU["print.card"]="Сохранить визитку"; RU["print.banner"]="Сохранить баннер"; RU["print.note"]="Распечатайте и делитесь — раздавайте на мероприятиях, чтобы больше людей нашли это.";
 var curLang='en';
 var langBtn=document.getElementById('langBtn');
 function walkText(fn){
@@ -4322,6 +4349,10 @@ function setLang(code){
     document.documentElement.lang=code; curLang=code;
   }
   var ucb=document.getElementById('menuCheckUpdates'); if(ucb&&typeof updText==='function'){ ucb.textContent=updText('menu.checkUpdates'); }
+  var pt1=document.getElementById('printTitle'); if(pt1&&typeof updText==='function'){ pt1.textContent=updText('print.title'); }
+  var pt2=document.getElementById('printNote'); if(pt2&&typeof updText==='function'){ pt2.textContent=updText('print.note'); }
+  var pt3=document.getElementById('printCardBtn'); if(pt3&&typeof updText==='function'){ pt3.textContent=updText('print.card'); }
+  var pt4=document.getElementById('printBannerBtn'); if(pt4&&typeof updText==='function'){ pt4.textContent=updText('print.banner'); }
   renderLangBtn();
   renderLangPanel();
 }
