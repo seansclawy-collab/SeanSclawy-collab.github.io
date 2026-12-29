@@ -600,10 +600,36 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
    the same inset to stay inside the viewport. */
 .menu-panel{max-height:calc(100dvh - 96px - env(safe-area-inset-top,0px))}
 
+/* === v51: drawn icon set (one stroke weight, 24px grid, currentColor) === */
+.ic{width:1.12em;height:1.12em;flex:none;vertical-align:-.16em;margin-inline-end:.3em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.ic.vsym{margin-right:8px;margin-inline-end:0}
+.bigcall .ic{width:1.05em;height:1.05em}
+.checkrow .cb .ic{width:27px;height:27px;margin-inline-end:0;vertical-align:0}
+.tb-dismiss .ic{margin-inline-end:0;width:20px;height:20px}
+.lang-check .ic{margin-inline-end:0}
 </style>
 
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M8 12h8"/></symbol>
+<symbol id="i-xcirc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.4 12.3 11 14.9 15.6 9.9"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v7"/><path d="M8.8 12.4 12 15.6l3.2-3.2"/></symbol>
+<symbol id="i-checksm" viewBox="0 0 24 24"><path d="M4.5 12.6 9.6 17.7 19.5 6.8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1.5 4 1.5 10 7.5 10"/><path d="M3.6 15a9 9 0 1 0 2.1-9.4L1.5 10"/></symbol>
+<symbol id="i-stopwatch" viewBox="0 0 24 24"><path d="M9.5 2.8h5"/><path d="M12 2.8v3.4"/><circle cx="12" cy="13.8" r="7.4"/><path d="M12 10.2v3.6l2.4 1.7"/></symbol>
+<symbol id="i-alarm" viewBox="0 0 24 24"><path d="M5.8 6.4 3.6 4.2"/><path d="M18.2 6.4l2.2-2.2"/><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.8"/></symbol>
+<symbol id="i-syringe" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M9.3 2.6h5.4"/><path d="M12 2.6v3"/><rect x="9.7" y="5.6" width="4.6" height="9.4" rx="1"/><path d="M10.8 9.2h2.4"/><path d="M12 15v6"/></g></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><rect x="5.8" y="9.2" width="12.4" height="5.6" rx="2.8"/><path d="M12 9.2v5.6"/></g></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4.5c-.9-1-2.6-.9-3.5.2A3.3 3.3 0 0 0 6.4 8 3.5 3.5 0 0 0 5.5 13a3.6 3.6 0 0 0 2.6 3.9c.6 1.1 2 1.8 3.9 2.1z"/><path d="M12 4.5c.9-1 2.6-.9 3.5.2A3.3 3.3 0 0 1 17.6 8 3.5 3.5 0 0 1 18.5 13a3.6 3.6 0 0 1-2.6 3.9c-.6 1.1-2 1.8-3.9 2.1z"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24"><path d="M12 3a2 2 0 0 1 2 2v8.1a4.3 4.3 0 1 1-4 0V5a2 2 0 0 1 2-2z"/><path d="M12 9.5V17"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.8 5.5v13"/><path d="M17.2 5.5v13"/><path d="M3.8 8.5v7"/><path d="M20.2 8.5v7"/><path d="M6.8 12h10.4"/></symbol>
+</defs></svg>
 
 <div class="topbar">
   <div class="top-left">
@@ -649,7 +675,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <div class="menu-divider"></div>
     <button class="menu-item" type="button" id="menuCheckUpdates">Check for updates</button>
     <p class="update-status" id="updateStatus" aria-live="polite"></p>
-    <p class="menu-version" id="menuVersionLine">Dr. Wren v50</p>
+    <p class="menu-version" id="menuVersionLine">Dr. Wren v51</p>
   </nav>
   <div class="lang-panel" id="langPanel"></div>
   <div class="top-actions">
@@ -660,7 +686,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
 
 <div class="timer-banner" id="timerBanner" hidden>
   <button type="button" class="tb-main" id="tbMain"><span class="tb-time" id="tbTime">0:00</span><span class="tb-label" id="tbLabel"></span><span class="tb-more" id="tbMore" hidden></span></button>
-  <button type="button" class="tb-dismiss" id="tbDismiss" hidden aria-label="Dismiss">✕</button>
+  <button type="button" class="tb-dismiss" id="tbDismiss" hidden aria-label="Dismiss"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
 </div>
 
 <main>
@@ -742,7 +768,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <button type="button" class="rt-btn secondary rt-reset">↺ Reset</button>
     <div class="rt-status rt-doses" style="margin-top:10px"></div>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-opioids">Opioids — effects, how they&rsquo;re taken, how long they last &amp; overdose signs →</button></div>
   <div class="note"><strong>No naloxone?</strong> Rescue breathing alone can keep someone alive until medics arrive. Don&rsquo;t leave them to &ldquo;sleep it off.&rdquo; Cold showers, slapping, and injecting other drugs do not work and waste time. To get some free before you need it: <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></div>
 </section>
@@ -771,7 +797,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
       <li>Keep them calm and seated; physical restraint raises overheating and heart risk.</li>
     </ol>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <details class="narcan-inline"><summary>💉 Could opioids also be involved? Give Narcan — tap for directions</summary>
     <p style="font-size:17px">Stimulants are often cut with fentanyl. If the person is unresponsive or breathing slowly, <button class="textlink" data-go="s-narcan">give Narcan →</button> — it won&rsquo;t harm them if no opioid is present.</p>
     <div class="narcan-cta"><button data-go="s-narcan">How to give Narcan</button></div>
@@ -810,7 +836,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
       <div class="narcan-cta"><button data-go="s-narcan">Full Narcan directions</button><button class="secondary" data-go="s-getnarcan">Get Narcan free</button></div>
     </details>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-alcohol">Alcohol →</button> <button class="textlink" data-guide="guide-benzos">Benzos →</button> <button class="textlink" data-guide="guide-ghb">GHB — effects, duration &amp; overdose signs →</button></div>
   <div class="warnbox">There is no home &ldquo;wake-up&rdquo; drug for alcohol, benzos, or GHB. Coffee, cold showers, and walking it off do not prevent alcohol poisoning. Flumazenil (the benzo reversal drug) is hospital-only — it can cause seizures in dependent users.</div>
 </section>
@@ -860,7 +886,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     </ol>
     <details class="narcan-inline"><summary>💉 How to give Narcan — quick steps (tap to expand)</summary><ol><li>Thumb on plunger, tilt head back.</li><li>Nozzle in nostril, press firmly.</li><li>Repeat every 2–3 min if no response.</li></ol><div class="narcan-cta"><button data-go="s-narcan">Full Narcan directions</button></div></details>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Learn more:</strong> <button class="textlink" data-guide="guide-ketamine">Ketamine →</button> <button class="textlink" data-guide="guide-dxm">DXM — effects, duration &amp; overdose signs →</button></div>
 </section>
 
@@ -885,7 +911,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
   <div class="note"><strong>Breathing fine and coming around?</strong> <button class="textlink" data-go="s-after">After it&rsquo;s over — what to watch for next →</button></div>
   <div class="note"><strong>Don&rsquo;t know what to say to 911?</strong> <button class="textlink" data-go="s-call911">What to tell 911 — a script you can read out loud →</button></div>
   <div class="note"><strong>Feel suddenly wrong after a drink?</strong> It may have been spiked. <button class="textlink" data-go="s-spiked">What to do right now →</button></div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
 </section>
 
 <!-- ============ UNKNOWN ============ -->
@@ -908,7 +934,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
       <div class="narcan-cta"><button data-go="s-narcan">Full directions — nasal + injectable</button><button class="secondary" data-go="s-getnarcan">Get Narcan &amp; test strips free</button></div>
     </details>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note">Not sure it&rsquo;s an emergency? Call Poison Control free, 24/7: <a href="tel:18002221222"><strong>1-800-222-1222</strong></a> — they advise on any drug or mix, no judgement.</div>
 </section>
 
@@ -958,7 +984,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     </ol>
   </div>
   <div class="note"><strong>Good Samaritan protection:</strong> in California, the law protects you and the person overdosing from drug-possession charges when you call for help in good faith — and every state and DC has an overdose Good Samaritan law of some form. Medics are there to treat, not to trap you. Do not run, do not hide what was taken, and do not let fear delay the call — the information you give is what lets them save your friend.</div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Know what they took?</strong> Jump to the full protocol: <button class="textlink" data-go="s-opioid">Opioids →</button> <button class="textlink" data-go="s-stim">Stimulants →</button> <button class="textlink" data-go="s-sedative">Alcohol &amp; sedatives →</button> <button class="textlink" data-go="s-unknown">Don&rsquo;t know →</button></div>
 </section>
 
@@ -1000,7 +1026,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
   <li>Details differ by state and change over time. If it matters to you later, look up your state&rsquo;s current law.</li>
   </ul><p><button class="textlink" data-go="s-gslaws">Good Samaritan laws by state and territory</button></p></div>
   <div class="note"><strong>At a festival or event?</strong> If there are on-site medics, send someone to the medic tent or ask any staff member to radio medical — they often reach you faster than an ambulance and will coordinate the 911 call. <button class="textlink" data-go="s-nearby">Find help nearby →</button></div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
 </section>
 
 <!-- ============ HEAT ILLNESS ============ -->
@@ -1028,7 +1054,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     </ol>
   </div>
   <div class="warnbox"><strong>The MDMA water trap:</strong> with MDMA, drinking too much plain water can kill too — MDMA makes the body hold onto water and dilutes the blood&rsquo;s sodium (hyponatremia). <strong>Sip, do not chug:</strong> about a pint (500 mL) per hour at most while dancing, and choose electrolyte drinks or eat salty snacks. Warning signs of too much water: headache, nausea, bloating, confusion, swollen hands — stop drinking, eat something salty, and get medical help if confusion appears.</div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Hot plus rigid or twitching muscles?</strong> That combination can be serotonin syndrome, not just heat — <button class="textlink" data-go="s-serotonin">run the 10-second check →</button> Cooling and 911 are right for both.</div>
   <div class="note"><strong>Stimulant emergency too?</strong> <button class="textlink" data-go="s-stim">Open the stimulant protocol →</button></div>
 </section>
@@ -1040,9 +1066,9 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
   <h2>Serotonin syndrome — the 10-second check</h2>
   <p class="lede">Too much serotonin — from MDMA, tramadol, DXM, MAOIs, antidepressant mixes, and other combinations — can kill. Check the three clusters below. It usually starts within hours of a new drug, a bigger dose, or a mix.</p>
   <h3>Check all three</h3>
-  <div class="checkrow"><span class="cb" aria-hidden="true">🧠</span><span class="ct"><strong>Mind:</strong> agitated, restless, confused, or unusually wired — cannot settle</span></div>
-  <div class="checkrow"><span class="cb" aria-hidden="true">🌡</span><span class="ct"><strong>Body:</strong> very hot and sweating, fast heart, big pupils, diarrhea — temperature climbing past 100.4°F / 38°C</span></div>
-  <div class="checkrow"><span class="cb" aria-hidden="true">🦵</span><span class="ct"><strong>Muscles:</strong> twitching, tremor, stiffness or rigidity — especially jerky, rhythmic bouncing in the legs and ankles (clonus) when the foot is pushed up</span></div>
+  <div class="checkrow"><span class="cb" aria-hidden="true"><svg class="ic" focusable="false"><use href="#i-brain"></use></svg></span><span class="ct"><strong>Mind:</strong> agitated, restless, confused, or unusually wired — cannot settle</span></div>
+  <div class="checkrow"><span class="cb" aria-hidden="true"><svg class="ic" focusable="false"><use href="#i-thermo"></use></svg></span><span class="ct"><strong>Body:</strong> very hot and sweating, fast heart, big pupils, diarrhea — temperature climbing past 100.4°F / 38°C</span></div>
+  <div class="checkrow"><span class="cb" aria-hidden="true"><svg class="ic" focusable="false"><use href="#i-dumbbell"></use></svg></span><span class="ct"><strong>Muscles:</strong> twitching, tremor, stiffness or rigidity — especially jerky, rhythmic bouncing in the legs and ankles (clonus) when the foot is pushed up</span></div>
   <div class="warnbox"><strong>Hot + rigid or twitching + confused = call 911 now.</strong> This is the dangerous pattern. While you wait: cool them (see <button class="textlink" data-go="s-heat">heat illness</button>), keep the space calm and quiet, and do not physically restrain them — struggling against restraint raises temperature and muscle damage. Hospital treatment (sedation with benzodiazepines and aggressive cooling) is what saves people — getting there fast is your job.</div>
   <div class="steps"><h3>Common triggers</h3>
     <ol>
@@ -1052,7 +1078,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
       <li>Starting, raising, or mixing serotonergic medicines and drugs within the same day</li>
     </ol>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Checking a mix before it happens?</strong> The pairs above are exactly what the mix checker flags. <button class="textlink" data-go="s-check">Check a mix →</button></div>
 </section>
 
@@ -1074,7 +1100,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
       <li><strong>Send a runner</strong> to the nearest road, gate, or medic post to wave the team in, while someone stays with the person.</li>
     </ol>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Numbers instead?</strong> Poison Control and the other lines are on <button class="textlink" data-go="s-numbers">Numbers to call →</button></div>
 </section>
 
@@ -1160,7 +1186,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <button type="button" class="addbtn" id="pacerStop">■ Stop pacer</button>
     <p style="color:var(--muted);font-size:17px" id="pacerMeta">Breaths given: 0 • Keep going until they breathe on their own or medics take over. If the chest doesn&rsquo;t rise, re-tilt the head and try again.</p>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Also:</strong> <button class="textlink" data-go="s-narcan">Give Narcan — directions →</button> Give a dose every 2–3 minutes if there&rsquo;s no response — use the redose timer on the Narcan screen.</div>
 </section>
 
@@ -1178,10 +1204,10 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
   </div>
   <h3>What the verdicts mean</h3>
   <div class="legend">
-    <div class="v-danger" style="border-radius:12px"><span class="vsym" aria-hidden="true">⛔</span>DANGEROUS — do not combine; serious harm or death is a real risk</div>
-    <div class="v-unsafe" style="border-radius:12px"><span class="vsym" aria-hidden="true">✕</span>UNSAFE — strong added risk; avoid</div>
-    <div class="v-caution" style="border-radius:12px"><span class="vsym" aria-hidden="true">⚠</span>CAUTION — effects can intensify unpredictably; lower doses, sober sitter</div>
-    <div style="background:var(--green-bg);border-color:var(--green);color:var(--green);border-radius:12px;padding:12px 14px;border:2px solid"><span class="vsym" aria-hidden="true">✓</span>LOW RISK — little added risk beyond each drug alone (each drug still has its own risks). Includes the Low Risk &amp; Decrease category, where one drug dulls the other.</div>
+    <div class="v-danger" style="border-radius:12px"><svg class="ic vsym" aria-hidden="true" focusable="false"><use href="#i-stop"></use></svg>DANGEROUS — do not combine; serious harm or death is a real risk</div>
+    <div class="v-unsafe" style="border-radius:12px"><svg class="ic vsym" aria-hidden="true" focusable="false"><use href="#i-xcirc"></use></svg>UNSAFE — strong added risk; avoid</div>
+    <div class="v-caution" style="border-radius:12px"><svg class="ic vsym" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg>CAUTION — effects can intensify unpredictably; lower doses, sober sitter</div>
+    <div style="background:var(--green-bg);border-color:var(--green);color:var(--green);border-radius:12px;padding:12px 14px;border:2px solid"><svg class="ic vsym" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>LOW RISK — little added risk beyond each drug alone (each drug still has its own risks). Includes the Low Risk &amp; Decrease category, where one drug dulls the other.</div>
   </div>
   <p style="color:var(--muted);font-size:16px">Street drugs are often cut with fentanyl or other substances — a &ldquo;low risk&rdquo; verdict never covers what&rsquo;s actually in an untested supply. Test strips and a sober sitter still matter. DanceSafe and other established references stress the same point: a chart is a quick overview only — always do more individual research on each drug before making a decision.</p>
   <div class="note"><strong>Want the full picture for each drug?</strong> Effects, how it&rsquo;s taken, how long it lasts, and overdose signs are in the Drug Guide. <button class="voicebtn" data-go="s-guide" style="min-height:44px">Open Drug Guide</button><br><span style="font-size:16px">If any pair involves opioids and someone is unresponsive: <button class="textlink" data-go="s-narcan">Give Narcan — directions →</button></span></div>
@@ -1580,7 +1606,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <li>They may wake up agitated or in withdrawal. That is normal and it passes.</li>
     <li><strong>Call 911 if you haven&rsquo;t already</strong> — naloxone is a bridge, not the whole rescue.</li>
   </ul>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
   <div class="note"><strong>Don&rsquo;t have Narcan?</strong> It&rsquo;s free by mail and free near you — and no prescription is needed anywhere. <button class="voicebtn" data-go="s-getnarcan" style="min-height:44px">Get Narcan &amp; test strips free</button></div>
 </section>
 
@@ -1691,7 +1717,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
       <li><strong>Support, 24/7:</strong> RAINN&rsquo;s National Sexual Assault Hotline — <a href="tel:18006564673">1-800-656-4673</a> — free, confidential, in English and Spanish. They can also help you find a hospital that does exams and drug testing.</li>
     </ol>
   </div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
 
   <h3>Get a test kit — free</h3>
   <ul class="big">
@@ -1770,7 +1796,7 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     </ul>
   </div>
   <div class="note"><strong>Test kits, covers, and prevention</strong> that works better than any test: <button class="textlink" data-go="s-drink">Drink spiking — test kits &amp; help →</button></div>
-  <a class="bigcall" href="tel:911">📞 CALL 911 NOW</a>
+  <a class="bigcall" href="tel:911"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> CALL 911 NOW</a>
 </section>
 
 <!-- ============ DRUG GUIDE ============ -->
@@ -2344,6 +2370,39 @@ window.addEventListener('popstate',function(e){ if(e.state&&e.state.screen) go(e
 /* ---------- i18n helper for JS-generated strings (ES dict is defined at the end of this script; lookups happen at event time) ---------- */
 function tr(s){ if(typeof curLang!=='undefined'&&curLang==='es'&&typeof ES!=='undefined'&&ES[s]!==undefined) return ES[s]; if(typeof curLang!=='undefined'&&curLang==='fr'&&typeof FR!=='undefined'&&FR[s]!==undefined) return FR[s]; if(typeof curLang!=='undefined'&&curLang==='pt'&&typeof PT!=='undefined'&&PT[s]!==undefined) return PT[s]; if(typeof curLang!=='undefined'&&curLang==='zh'&&typeof ZH!=='undefined'&&ZH[s]!==undefined) return ZH[s]; if(typeof curLang!=='undefined'&&curLang==='ar'&&typeof AR!=='undefined'&&AR[s]!==undefined) return AR[s]; if(typeof curLang!=='undefined'&&curLang==='de'&&typeof DE!=='undefined'&&DE[s]!==undefined) return DE[s]; if(typeof curLang!=='undefined'&&curLang==='hi'&&typeof HI!=='undefined'&&HI[s]!==undefined) return HI[s]; if(typeof curLang!=='undefined'&&curLang==='bn'&&typeof BN!=='undefined'&&BN[s]!==undefined) return BN[s]; if(typeof curLang!=='undefined'&&curLang==='ru'&&typeof RU!=='undefined'&&RU[s]!==undefined) return RU[s]; if(typeof curLang!=='undefined'&&curLang==='ja'&&typeof JA!=='undefined'&&JA[s]!==undefined) return JA[s]; if(typeof curLang!=='undefined'&&curLang==='vi'&&typeof VI!=='undefined'&&VI[s]!==undefined) return VI[s]; if(typeof curLang!=='undefined'&&curLang==='tl'&&typeof TL!=='undefined'&&TL[s]!==undefined) return TL[s]; if(typeof curLang!=='undefined'&&curLang==='ko'&&typeof KO!=='undefined'&&KO[s]!==undefined) return KO[s]; return s; }
 
+/* ---------- v51: drawn icon set — leading glyphs in functional UI become inline SVG ---------- */
+function icUse(name){ return '<svg class="ic" aria-hidden="true" focusable="false"><use href="#'+name+'"></use></svg>'; }
+function icEsc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function vSym(code){ var m={D:'i-stop',U:'i-xcirc',C:'i-warn',S:'i-check',N:'i-check',R:'i-down'}; return icUse(m[code]||'i-warn').replace('class="ic"','class="ic vsym"'); }
+function vLab(code,txt){ return vSym(code)+icEsc(txt.replace(/^\S+\s+/,'')); }
+var IC_TARGETS=[
+ {sel:'.hero-unknown .t',map:{'⚠':'i-warn'}},
+ {sel:'.rt-label',map:{'⏱':'i-stopwatch'}},
+ {sel:'.rt-start',map:{'▶':'i-play'}},
+ {sel:'.rt-reset',map:{'↺':'i-reset'}},
+ {sel:'.rt-status',map:{'⏰':'i-alarm'},dyn:1},
+ {sel:'.narcan-inline>summary',map:{'💉':'i-syringe','💊':'i-pill'}},
+ {sel:'.warnbox strong',map:{'⚠':'i-warn'}},
+ {sel:'#s-drink li strong',map:{'⚠':'i-warn'}}
+];
+function icOne(el,cfg){
+  if(!el) return;
+  var tn=null,svg=null,i,n;
+  for(i=0;i<el.childNodes.length;i++){ n=el.childNodes[i]; if(n.nodeType===3){ if(n.nodeValue.trim()){ tn=n; break; } } else if(n.nodeType===1 && n.tagName.toLowerCase()!=='svg'){ break; } }
+  for(i=0;i<el.childNodes.length;i++){ n=el.childNodes[i]; if(n.nodeType===1 && n.tagName.toLowerCase()==='svg'){ svg=n; break; } if(n.nodeType===3 && n.nodeValue.trim()) break; }
+  if(!tn) return;
+  var raw=tn.nodeValue, lead=(raw.match(/^\s*/)||[''])[0], rest=raw.slice(lead.length), glyph=null;
+  for(var g in cfg.map){ if(rest.indexOf(g)===0){ glyph=g; break; } }
+  if(glyph){
+    el.setAttribute('data-icfull',raw);
+    tn.nodeValue=lead+rest.slice(glyph.length).replace(/^\s+/,'');
+    if(!svg){ var sp=document.createElement('span'); sp.innerHTML=icUse(cfg.map[glyph]); el.insertBefore(sp.firstChild,el.firstChild); }
+  } else if(svg && cfg.dyn){ svg.parentNode.removeChild(svg); }
+}
+function iconSync(){ IC_TARGETS.forEach(function(cfg){ document.querySelectorAll(cfg.sel).forEach(function(el){ icOne(el,cfg); }); }); }
+function icRestore(){ IC_TARGETS.forEach(function(cfg){ document.querySelectorAll(cfg.sel).forEach(function(el){ var full=el.getAttribute('data-icfull'); if(!full) return; for(var i=0;i<el.childNodes.length;i++){ var n=el.childNodes[i]; if(n.nodeType===3 && n.nodeValue.trim()){ n.nodeValue=full; break; } } }); }); }
+document.addEventListener('DOMContentLoaded',function(){ iconSync(); });
+
 /* ---------- Interaction checker categories ---------- */
 var SUBS=['Alcohol','Benzodiazepines','Opioids','Cocaine','Amphetamines','MDMA','LSD','Psilocybin','Mescaline','DMT','5-MeO-DMT','Ketamine','Cannabis','GHB','Tramadol','SSRIs / Antidepressants','MAOIs (incl. Syrian rue / harmala)','DXM','Nitrous Oxide','Caffeine','2C-B','Kratom','Poppers','Salvia'];
 var slotWrap=document.getElementById('slotWrap');
@@ -2367,7 +2426,7 @@ function makeSlot(preset){
   if(preset) sel.value=preset;
   wrap.appendChild(lab); wrap.appendChild(sel);
   if(idx>=2){
-    var rm=document.createElement('button'); rm.type='button'; rm.className='removebtn'; rm.textContent=tr('✕ Remove this substance');
+    var rm=document.createElement('button'); rm.type='button'; rm.className='removebtn'; rm.innerHTML=icUse('i-x'); rm.appendChild(document.createTextNode(tr('✕ Remove this substance').replace(/^\S+\s+/,'')));
     rm.addEventListener('click',function(){
       slots.splice(slots.indexOf(sel),1);
       slotWrap.removeChild(wrap);
@@ -3022,11 +3081,11 @@ document.getElementById('checkBtn').addEventListener('click',function(){
   var LSET=(typeof curLang!=='undefined'&&curLang==='es')?LABELS_ES:((typeof curLang!=='undefined'&&curLang==='fr')?LABELS_FR:((typeof curLang!=='undefined'&&curLang==='pt')?LABELS_PT:((typeof curLang!=='undefined'&&curLang==='zh')?LABELS_ZH:((typeof curLang!=='undefined'&&curLang==='ar')?LABELS_AR:((typeof curLang!=='undefined'&&curLang==='de')?LABELS_DE:((typeof curLang!=='undefined'&&curLang==='hi')?LABELS_HI:((typeof curLang!=='undefined'&&curLang==='bn')?LABELS_BN:((typeof curLang!=='undefined'&&curLang==='ru')?LABELS_RU:((typeof curLang!=='undefined'&&curLang==='ja')?LABELS_JA:((typeof curLang!=='undefined'&&curLang==='vi')?LABELS_VI:((typeof curLang!=='undefined'&&curLang==='tl')?LABELS_TL:((typeof curLang!=='undefined'&&curLang==='ko')?LABELS_KO:LABELS))))))))))));
   var top=pairs[0],L=LSET[top.code],v=document.getElementById('verdict');
   v.className='verdict show '+L[1];
-  var html='<div class="v">'+L[0]+'</div><div style="font-weight:800;font-size:20px;margin-top:4px">'+chosen.map(function(c){return tr(c);}).join(' + ')+'</div>';
+  var html='<div class="v">'+vLab(top.code,L[0])+'</div><div style="font-weight:800;font-size:20px;margin-top:4px">'+chosen.map(function(c){return tr(c);}).join(' + ')+'</div>';
   html+='<div class="pairlist">';
   pairs.forEach(function(p){
     var pl=LSET[p.code];
-    html+='<div class="pairrow"><span class="chip '+pl[1]+'">'+pl[0]+'</span><div><div class="pairnames">'+tr(p.a)+' + '+tr(p.b)+'</div><div class="why">'+p.why+'</div></div></div>';
+    html+='<div class="pairrow"><span class="chip '+pl[1]+'">'+vLab(p.code,pl[0])+'</span><div><div class="pairnames">'+tr(p.a)+' + '+tr(p.b)+'</div><div class="why">'+p.why+'</div></div></div>';
   });
   html+='</div>';
   if(chosen.indexOf('Poppers')>=0) html+='<div class="why pairnote">'+tr('Poppers warning: never combine poppers with erection pills (Viagra, Cialis) or nitrate heart medication — blood pressure can drop to fatal levels.')+'</div>';
@@ -3114,9 +3173,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1MCc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1MSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1MCc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY1MSc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
     }).catch(function(){ /* page still works online; install via manifest remains */ }).then(function(registration){
       if(!registration||typeof registration.update!=='function') return;
       function check(){
@@ -3165,12 +3224,13 @@ document.querySelectorAll('.redose-timer').forEach(function(box){
         if(typeof tbRender==='function') tbRender();
         statusEl.textContent=tr('⏰ TIME — give the next dose now, in the other nostril. Then tap Start again.');
         startBtn.textContent=tr('▶ Start timer — next dose given now');
+        iconSync();
         buzz([300,100,300,100,500]); beep(880,0.3,0); beep(880,0.3,0.4); beep(1100,0.45,0.8);
       }
     },1000);
     render();
   });
-  function resetRt(){ stopIv(); remaining=150; doses=0; box.classList.remove('due'); statusEl.textContent=tr('Gave a dose? Tap Start the moment you give it. Next dose is due in 2–3 minutes if there\u2019s no response.'); startBtn.textContent=tr('▶ Start timer — dose given now'); render(); }
+  function resetRt(){ stopIv(); remaining=150; doses=0; box.classList.remove('due'); statusEl.textContent=tr('Gave a dose? Tap Start the moment you give it. Next dose is due in 2–3 minutes if there\u2019s no response.'); startBtn.textContent=tr('▶ Start timer — dose given now'); render(); iconSync(); }
   resetBtn.addEventListener('click',resetRt);
   var rtLabel=box.querySelector('.rt-label');
   (window.RT_REG=window.RT_REG||[]).push({
@@ -7375,7 +7435,7 @@ function renderLangPanel(){
     var check=document.createElement('span');
     check.className='lang-check';
     check.setAttribute('aria-hidden','true');
-    check.textContent='✓';
+    check.innerHTML=icUse('i-checksm');
     b.appendChild(check);
     b.addEventListener('click',function(){ setLang(l.code); closeLangPanel(); });
     langPanel.appendChild(b);
@@ -7384,6 +7444,7 @@ function renderLangPanel(){
 function closeLangPanel(){ if(langPanel&&langPanel.classList.contains('open')){ langPanel.classList.remove('open'); if(langBtn) langBtn.setAttribute('aria-expanded','false'); } }
 function closeMenuPanel(){ var mp=document.getElementById('menuPanel'), mb=document.getElementById('menuBtn'); if(mp&&mp.classList.contains('open')){ mp.classList.remove('open'); if(mb) mb.setAttribute('aria-expanded','false'); } }
 function setLang(code){
+  icRestore();
   if(code===curLang){ renderLangBtn(); renderLangPanel(); return; }
   if(curLang!=='en'){
     walkText(function(n){ if(n._en){ n.nodeValue=n._en; delete n._en; } });
@@ -7453,6 +7514,7 @@ function setLang(code){
   var pt3=document.getElementById('printCardBtn'); if(pt3&&typeof updText==='function'){ pt3.textContent=updText('print.card'); }
   var pt4=document.getElementById('printBannerBtn'); if(pt4&&typeof updText==='function'){ pt4.textContent=updText('print.banner'); }
   var bh=document.getElementById('brandHome'); if(bh&&typeof updText==='function'){ bh.setAttribute('aria-label',updText('Home')); }
+  iconSync();
   renderLangBtn();
   renderLangPanel();
 }
@@ -7534,7 +7596,7 @@ function tbRender(){
   tbEl.classList.toggle('due',cur.isDue());
   tbEl.classList.toggle('narcan',!!cur.narcan);
   tbTime.textContent=tbFmt(cur.isDue()?0:cur.getLeft());
-  tbLabel.textContent=(cur.nameEN?tr(cur.nameEN)+' · ':'')+tr(cur.headEN);
+  if(cur.narcan){ tbLabel.innerHTML=icUse('i-stopwatch')+icEsc(tr(cur.headEN).replace(/^\S+\s+/,'')); } else { tbLabel.textContent=(cur.nameEN?tr(cur.nameEN)+' · ':'')+tr(cur.headEN); }
   var others=act.length-1;
   tbMore.hidden=others<=0;
   if(others>0) tbMore.textContent='+'+others;
