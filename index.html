@@ -369,6 +369,21 @@ html[data-hatch-target="display_glasses"] .pacer-circle{width:150px;height:150px
 .wtbtn{background:var(--panel2);color:#fff;font-size:17px;font-weight:800;border:2px solid var(--line);border-radius:12px;padding:12px 18px;cursor:pointer;font-family:inherit;min-height:48px;margin:2px}
 .wt-notify{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
 .wt-notify input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+/* v47: persistent amber timer banner — sticky strip directly under the
+   topbar (its sticky top offset is measured from the topbar in JS) on
+   every screen while a guide wait timer runs. Amber end-to-end, matching
+   the timer-zero alert; red stays reserved for emergencies. In-flow
+   chrome, never an overlay, so it never covers emergency content. */
+.timer-banner{position:sticky;top:72px;z-index:40;display:flex;align-items:stretch;gap:6px;background:var(--amber-bg);border-bottom:2px solid var(--amber);padding:6px 10px}
+.timer-banner[hidden]{display:none}
+.tb-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:none;color:#fff;font:inherit;text-align:start;cursor:pointer;padding:4px 6px;min-height:44px;border-radius:10px}
+.tb-time{font-size:22px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--amber);flex-shrink:0}
+.tb-label{font-size:16px;font-weight:700;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tb-more{flex-shrink:0;font-size:14px;font-weight:900;color:#1a1000;background:var(--amber);border-radius:999px;padding:2px 8px;line-height:1.4}
+.tb-dismiss{flex-shrink:0;align-self:center;background:var(--amber);color:#1a1000;border:none;border-radius:10px;font-size:18px;font-weight:900;line-height:1;min-width:44px;min-height:44px;padding:8px 10px;cursor:pointer;font-family:inherit}
+.tb-dismiss[hidden]{display:none}
+.timer-banner.due .tb-time{color:var(--amber);animation:wtpulse 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.timer-banner.due .tb-time{animation:none}}
 .rt-btn{background:var(--purple);color:#fff;border:none;border-radius:14px;padding:16px 22px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;width:100%}
 .rt-btn.secondary{background:var(--panel2);border:2px solid var(--line);margin-top:10px}
 /* Breathing pacer */
@@ -628,13 +643,18 @@ html[data-hatch-target="display_glasses"] #s-share .steps{display:none}
     <div class="menu-divider"></div>
     <button class="menu-item" type="button" id="menuCheckUpdates">Check for updates</button>
     <p class="update-status" id="updateStatus" aria-live="polite"></p>
-    <p class="menu-version" id="menuVersionLine">Dr. Wren v46</p>
+    <p class="menu-version" id="menuVersionLine">Dr. Wren v47</p>
   </nav>
   <div class="lang-panel" id="langPanel"></div>
   <div class="top-actions">
     <button class="voicebtn voice-ui" id="voiceBtn" type="button" aria-label="Use voice command">🎙 Voice</button>
     <button class="langbtn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel" aria-label="Language / Idioma">🇺🇸 EN</button>
   </div>
+</div>
+
+<div class="timer-banner" id="timerBanner" hidden>
+  <button type="button" class="tb-main" id="tbMain"><span class="tb-time" id="tbTime">0:00</span><span class="tb-label" id="tbLabel"></span><span class="tb-more" id="tbMore" hidden></span></button>
+  <button type="button" class="tb-dismiss" id="tbDismiss" hidden aria-label="Dismiss">✕</button>
 </div>
 
 <main>
@@ -3079,9 +3099,9 @@ if('serviceWorker' in navigator){
        whole app. Fall back to the assets/ copy if the root file is not
        served by this host. */
     navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0Nic7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0Nyc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK',{scope:'./'});
     }).catch(function(){
-      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0Nic7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
+      return navigator.serviceWorker.register('data:application/javascript;base64,LyogRHIuIFdyZW4g4oCUIEhhcm0gUmVkdWN0aW9uICYgT3ZlcmRvc2UgSGVscDogc2VydmljZSB3b3JrZXIuIFRoZSB3aG9sZSBhcHAgd29ya3Mgb2ZmbGluZSBhZnRlciBmaXJzdCBsb2FkLiAqLwpjb25zdCBDQUNIRSA9ICdkci13cmVuLXY0Nyc7CmNvbnN0IEFTU0VUUyA9IFsnLi8nLCAnLi9pbmRleC5odG1sJywgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLCAnLi9pY29ucy9pY29uLnN2ZycsICcuL2ljb25zL2ljb24tbWFza2FibGUuc3ZnJ107Ci8qIE5vIHNraXBXYWl0aW5nOiBhIHZlcnNpb24gZm91bmQgYnkgdGhlIHBhZ2UncyBwZXJpb2RpYyB1cGRhdGUgY2hlY2sgc3RhZ2VzCiAgIGFzIGEgd2FpdGluZyB3b3JrZXIgYW5kIHRha2VzIG92ZXIgb24gdGhlIG5leHQgbGF1bmNoLCBuZXZlciBtaWQtc2Vzc2lvbi4gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7IGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoQVNTRVRTKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4geyBlLndhaXRVbnRpbChjYWNoZXMua2V5cygpLnRoZW4oa3MgPT4gUHJvbWlzZS5hbGwoa3MuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkudGhlbigoKSA9PiBzZWxmLmNsaWVudHMuY2xhaW0oKSkpOyB9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAnR0VUJykgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwge2lnbm9yZVNlYXJjaDogdHJ1ZX0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oYyA9PiBjLnB1dChlLnJlcXVlc3QsIGNvcHkpKTsgcmV0dXJuIHJlczsKICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKSkpOwp9KTsK');
     }).catch(function(){ /* page still works online; install via manifest remains */ }).then(function(registration){
       if(!registration||typeof registration.update!=='function') return;
       function check(){
@@ -7394,6 +7414,59 @@ document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='visible' && wtActive>0){ wtLock=null; wtLockWant(); }
 });
 var wtNotifyOK=('Notification' in window) && ('serviceWorker' in navigator);
+/* ---------- v47: persistent amber timer banner ----------
+   Mirrors the guide wait timers in a slim strip pinned under the topbar
+   on every screen, so a running timer never has to be hunted for. Shows
+   the soonest-ending timer (a finished one counts as 0 and wins); "+N"
+   flags any others. Tapping the strip jumps to that timer's card. The
+   banner never stops a running timer — stopping stays on the card; its
+   ✕ appears only for a finished timer and runs that card's own reset,
+   exactly like the card's Dismiss button. Labels reuse the card's own
+   strings (drug name + "Wait before more") through tr(), so they follow
+   the current language with no new dictionary keys. */
+var WT_TIMERS=[];
+var tbEl=document.getElementById('timerBanner');
+var tbMain=document.getElementById('tbMain'), tbTime=document.getElementById('tbTime'),
+    tbLabel=document.getElementById('tbLabel'), tbMore=document.getElementById('tbMore'),
+    tbDismiss=document.getElementById('tbDismiss');
+var tbCurrent=null;
+function tbFmt(s){ s=Math.max(0,s); var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60; function p2(n){ return (n<10?'0':'')+n; } return h>0?(h+':'+p2(m)+':'+p2(ss)):(m+':'+p2(ss)); }
+function tbPlace(){ var bar=document.querySelector('.topbar'); if(tbEl&&bar){ tbEl.style.top=bar.offsetHeight+'px'; } }
+function tbRender(){
+  if(!tbEl) return;
+  var act=[];
+  for(var i=0;i<WT_TIMERS.length;i++){ if(WT_TIMERS[i].isOn()) act.push(WT_TIMERS[i]); }
+  if(!act.length){ tbEl.hidden=true; tbCurrent=null; return; }
+  act.sort(function(a,b){ var la=a.isDue()?0:a.getLeft(), lb=b.isDue()?0:b.getLeft(); return la-lb; });
+  var cur=act[0]; tbCurrent=cur;
+  var wasHidden=tbEl.hidden;
+  tbEl.hidden=false;
+  if(wasHidden) tbPlace();
+  tbEl.classList.toggle('due',cur.isDue());
+  tbTime.textContent=tbFmt(cur.isDue()?0:cur.getLeft());
+  tbLabel.textContent=(cur.nameEN?tr(cur.nameEN)+' · ':'')+tr(cur.headEN);
+  var others=act.length-1;
+  tbMore.hidden=others<=0;
+  if(others>0) tbMore.textContent='+'+others;
+  tbDismiss.hidden=!cur.isDue();
+  if(cur.isDue()) tbDismiss.setAttribute('aria-label',tr('Dismiss'));
+}
+if(tbMain){ tbMain.addEventListener('click',function(){
+  if(!tbCurrent) return;
+  var card=tbCurrent.card, box=tbCurrent.box;
+  if(card&&card.id&&typeof openGuide==='function'){
+    openGuide(card.id);
+    setTimeout(function(){ try{ box.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} },220);
+  }
+}); }
+if(tbDismiss){ tbDismiss.addEventListener('click',function(e){
+  e.stopPropagation();
+  if(tbCurrent&&tbCurrent.isDue()) tbCurrent.dismiss();
+}); }
+window.addEventListener('resize',tbPlace,{passive:true});
+window.addEventListener('orientationchange',function(){ setTimeout(tbPlace,160); },{passive:true});
+tbPlace(); setTimeout(tbPlace,400);
+setInterval(function(){ if(tbEl&&!tbEl.hidden) tbRender(); },1000);
 document.querySelectorAll('.waittimer').forEach(function(box){
   var total=parseInt(box.getAttribute('data-minutes'),10)*60;
   var disp=box.querySelector('.wt-disp'), st=box.querySelector('.wt-status');
@@ -7408,7 +7481,7 @@ document.querySelectorAll('.waittimer').forEach(function(box){
   }); }
   function p2(n){ return (n<10?'0':'')+n; }
   function fmt(s){ var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60; return h>0?(h+':'+p2(m)+':'+p2(ss)):(m+':'+p2(ss)); }
-  function render(){ disp.textContent=fmt(Math.max(0,left)); }
+  function render(){ disp.textContent=fmt(Math.max(0,left)); tbRender(); }
   function stopIv(){ if(iv){ clearInterval(iv); iv=null; } }
   function setActive(on){ if(on&&!active){ active=true; wtSetActive(true); } else if(!on&&active){ active=false; wtSetActive(false); } }
   function reset(){ stopIv(); left=total; box.classList.remove('due'); st.textContent=''; startB.hidden=false; stopB.hidden=true; disB.hidden=true; setActive(false); render(); }
@@ -7416,13 +7489,14 @@ document.querySelectorAll('.waittimer').forEach(function(box){
     stopIv(); left=total; box.classList.remove('due');
     st.textContent=tr('Timer running.');
     startB.hidden=true; stopB.hidden=false; disB.hidden=true; render(); beep(660,0.12,0); buzz(40);
-    setActive(true);
+    setActive(true); tbRender();
     iv=setInterval(function(){
       left--; render();
       if(left<=0){
         stopIv(); box.classList.add('due');
         st.textContent=tr("Time's up. If you take more, use less than the first dose — and stay with people who can help.");
         startB.hidden=true; stopB.hidden=true; disB.hidden=false;
+        tbRender();
         buzz([300,100,300,100,500]); beep(880,0.3,0); beep(880,0.3,0.4); beep(1100,0.45,0.8);
         if(nbox && nbox.checked && typeof Notification!=='undefined' && Notification.permission==='granted'){
           try{
@@ -7434,6 +7508,19 @@ document.querySelectorAll('.waittimer').forEach(function(box){
   });
   stopB.addEventListener('click',function(){ reset(); });
   disB.addEventListener('click',function(){ reset(); });
+  var wtCard=box.closest?box.closest('details.drug'):null;
+  var wtBox=box.closest?box.closest('.waitbox'):null;
+  var wtH=wtBox?wtBox.querySelector('h4'):null;
+  var wtN=wtCard?wtCard.querySelector('.dname'):null;
+  WT_TIMERS.push({
+    box:box, card:wtCard,
+    nameEN:wtN?wtN.textContent.replace(/\s+/g,' ').trim():'',
+    headEN:wtH?wtH.textContent.replace(/\s+/g,' ').trim():'Wait before more',
+    getLeft:function(){ return left; },
+    isOn:function(){ return active||box.classList.contains('due'); },
+    isDue:function(){ return box.classList.contains('due'); },
+    dismiss:function(){ reset(); }
+  });
   render();
 });
 </script>
